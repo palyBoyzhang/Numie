@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-09",
+  "scope": "Native App code and Xcode test target cleanup only; backend untouched",
+  "removed_files": [
+    "Numie/ViewController.h",
+    "Numie/ViewController.m",
+    "Numie/Base.lproj/Main.storyboard",
+    "Numie-App/Numie/DesignSystem/NMLoadingPreview.m",
+    "Numie-App/Numie/Core/Commerce/NMPurchasesThreadPreview.m",
+    "NumieUITests/Info.plist",
+    "NumieUITests/NMNavigationTests.m",
+    "scripts/test_apple_credentials.m",
+    "scripts/test_apple_credentials.sh"
+  ],
+  "removed_wrappers": [
+    "consumeCoins:reason:requestID:completion:",
+    "products: (unused convenience overload)"
+  ],
+  "preserved": [
+    "System, delegate, notification and property setter entry points",
+    "Five-second business video call UI",
+    "51 native routes and 36 design assets",
+    "Release networking/authentication/StoreKit behavior"
+  ],
+  "checks": [
+    "Release build succeeded",
+    "Release static analysis succeeded without analyzer issues",
+    "Single Numie target and scheme confirmed",
+    "Native resource and explicit-refresh checks passed",
+    "No test launch switches, local-code display or local endpoint fallback in App sources",
+    "Existing-session Release launch loaded online homepage"
+  ],
+  "limitation": "Simulator system Apple account verification prompt prevented further interaction; no account settings changed. No claim of a new full UI regression after UI test removal.",
+  "api": "https://numieapi.numiesprout.store"
+}

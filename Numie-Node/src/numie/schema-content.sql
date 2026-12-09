@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS event_photo_posts(photo_id INTEGER PRIMARY KEY REFERENCES event_photos(id) ON DELETE CASCADE,user_id INTEGER NOT NULL REFERENCES users(id),client_id VARCHAR(64) NOT NULL,caption VARCHAR(500) NOT NULL DEFAULT '',UNIQUE(user_id,client_id));
+CREATE TABLE IF NOT EXISTS user_reports(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER NOT NULL REFERENCES users(id),entity_type VARCHAR(20) NOT NULL,entity_id INTEGER NOT NULL,reason VARCHAR(80) NOT NULL,body TEXT NOT NULL,client_id VARCHAR(64) NOT NULL,status VARCHAR(20) NOT NULL DEFAULT 'pending',admin_note TEXT NOT NULL DEFAULT '',reviewed_by INTEGER REFERENCES admin_accounts(id),created_at VARCHAR(40) NOT NULL,updated_at VARCHAR(40) NOT NULL,UNIQUE(user_id,client_id));
+CREATE INDEX IF NOT EXISTS user_reports_status ON user_reports(status,id);
+INSERT OR IGNORE INTO schema_migrations(version) VALUES(10);

@@ -1,0 +1,87 @@
+{
+  "device": "iOS Simulator",
+  "measurement": "Router dispatch only; excludes frame rendering, network and UIKit transition duration",
+  "samples": [
+    {
+      "route": "profile",
+      "dispatch_ms": 0.7,
+      "controller": "NMProfileViewController"
+    },
+    {
+      "route": "notifications",
+      "dispatch_ms": 1.1,
+      "controller": "NMNotificationsViewController"
+    },
+    {
+      "route": "profile",
+      "dispatch_ms": 0.5,
+      "controller": "NMProfileViewController"
+    },
+    {
+      "route": "notifications",
+      "dispatch_ms": 1.4,
+      "controller": "NMNotificationsViewController"
+    },
+    {
+      "route": "profile",
+      "dispatch_ms": 0.7,
+      "controller": "NMProfileViewController"
+    },
+    {
+      "route": "notifications",
+      "dispatch_ms": 1.2,
+      "controller": "NMNotificationsViewController"
+    },
+    {
+      "route": "profile",
+      "dispatch_ms": 0.4,
+      "controller": "NMProfileViewController"
+    },
+    {
+      "route": "notifications",
+      "dispatch_ms": 1.2,
+      "controller": "NMNotificationsViewController"
+    },
+    {
+      "route": "profile",
+      "dispatch_ms": 0.6,
+      "controller": "NMProfileViewController"
+    },
+    {
+      "route": "notifications",
+      "dispatch_ms": 1.0,
+      "controller": "NMNotificationsViewController"
+    },
+    {
+      "route": "profile",
+      "dispatch_ms": 0.4,
+      "controller": "NMProfileViewController"
+    },
+    {
+      "route": "notifications",
+      "dispatch_ms": 0.9,
+      "controller": "NMNotificationsViewController"
+    },
+    {
+      "route": "profile",
+      "dispatch_ms": 0.6,
+      "controller": "NMProfileViewController"
+    },
+    {
+      "route": "notifications",
+      "dispatch_ms": 2.8,
+      "controller": "NMNotificationsViewController"
+    },
+    {
+      "route": "profile",
+      "dispatch_ms": 2.1,
+      "controller": "NMProfileViewController"
+    }
+  ],
+  "summary": {
+    "count": 15,
+    "min_ms": 0.4,
+    "max_ms": 2.8,
+    "p95_ms": 2.8
+  }
+}

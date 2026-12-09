@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-07",
+  "native_ui": {
+    "calendar_plans": "passed",
+    "system_editor_cancel_confirmation": "passed",
+    "system_editor_saved_callback": "passed",
+    "calendar_file_share": "passed",
+    "registration_guests_ticket_pdf_regression": "passed"
+  },
+  "backend": {
+    "passed": 30,
+    "skipped_default": 10,
+    "failed": 0,
+    "real_mysql_calendar": "passed",
+    "administrative_schedule_changes": "passed; same UID and current times"
+  },
+  "normal_runtime": {
+    "schema": 11,
+    "migration_required": false,
+    "native_routes": 37,
+    "resource_integrity": "passed",
+    "build_install_launch": "passed; existing app data preserved",
+    "health": 200,
+    "admin": 200,
+    "calendar_export": 200,
+    "personal_calendar_unauthenticated": 401,
+    "retired_app": 404
+  },
+  "privacy": "iOS 17+ isolated EventKitUI without calendar read permission; personal system calendar content is not uploaded",
+  "limitations": [
+    "Calendar copies do not automatically update after a change or cancellation",
+    "Repeated adds can create another copy",
+    "System editor follows the device language; Numie business pages remain English",
+    "Personal plans inspect the 200 most recent candidate events",
+    "iOS 16 permission branch and physical-device validation pending"
+  ]
+}

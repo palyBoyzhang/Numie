@@ -1,0 +1,58 @@
+import {lockActiveUser} from './auth.js';
+const parse=v=>typeof v==='string'?JSON.parse(v):v||{};
+const fail=(status,message,zh='操作失败，请刷新后重试。')=>{throw Object.assign(new Error(message),{status,adminMessage:zh});};
+const now=()=>new Date().toISOString();
+export function createGroupManagement(db,{community,media,access}){
+ if(!access)throw new Error('Group admission service is required');
+ async function group(id,actor={},manage=false){if(!Number.isSafeInteger(id)||id<1)fail(422,'Invalid group.','群组编号无效。');const g=await db.prepare('SELECT * FROM groups WHERE id=?').get(id);if(!g)fail(404,'Group not found.','群组不存在。');if(!actor.admin&&await db.prepare("SELECT entity_id FROM moderation_states WHERE entity_type='group' AND entity_id=? AND status='disabled'").get(id))fail(404,'This group is unavailable.','该群组已停用。');if(manage&&!actor.admin&&g.owner_id!==actor.user?.id)fail(403,'Only the group organizer can manage members.','仅群主可以管理成员。');return g;}
+ async function log(id,target,actor,action,details={}){await db.prepare('INSERT INTO group_management_log(group_id,user_id,actor_user_id,actor_admin_id,action,detail_json,created_at) VALUES(?,?,?,?,?,?,?)').run(id,target,actor.user?.id||null,actor.admin?.id||null,action,JSON.stringify(details),now());}
+ async function roster(id,actor,{tab='members',page=1,q=''}={}){
+  const g=await group(id,actor,true);if(!['members','banned'].includes(tab)||!Number.isSafeInteger(page)||page<1||page>10000||typeof q!=='string'||q.length>120)fail(422,'Invalid member filter.','成员筛选参数无效。');
+  const banned=tab==='banned',from=(banned?'group_bans':'group_members')+' m JOIN users u ON u.id=m.user_id WHERE m.group_id=?'+(q?' AND CAST(u.profile_json AS CHAR) LIKE ?':''),args=[id,...(q?['%'+q+'%']:[])];
+  const total=Number((await db.prepare('SELECT COUNT(*) AS n FROM '+from).get(...args)).n),rows=await db.prepare('SELECT u.id,u.profile_json,'+(banned?'m.reason,m.created_at':"CASE WHEN m.role='owner' THEN 'owner' WHEN EXISTS(SELECT 1 FROM group_staff s WHERE s.group_id=m.group_id AND s.user_id=m.user_id) THEN 'coorganizer' ELSE 'member' END AS role")+' FROM '+from+(!banned?" ORDER BY CASE WHEN m.role='owner' THEN 0 ELSE 1 END,u.id":" ORDER BY m.created_at DESC,m.user_id")+' LIMIT 30 OFFSET ?').all(...args,(page-1)*30);
+  const people=rows.map(r=>({id:r.id,name:parse(r.profile_json).name||'',avatar:parse(r.profile_json).avatar||'',avatarPreset:parse(r.profile_json).avatarPreset||0,role:r.role||'banned',reason:r.reason||'',createdAt:r.created_at||null}));
+  const audit=(await db.prepare('SELECT id,user_id,action,detail_json,created_at FROM group_management_log WHERE group_id=? ORDER BY id DESC LIMIT 30').all(id)).map(r=>({...r,details:parse(r.detail_json),detail_json:undefined}));
+  const members=Number((await db.prepare('SELECT COUNT(*) AS n FROM group_members WHERE group_id=?').get(id)).n),bans=Number((await db.prepare('SELECT COUNT(*) AS n FROM group_bans WHERE group_id=?').get(id)).n);
+  return {group:{id:g.id,name:g.name,ownerId:g.owner_id},people,total,page,hasMore:page*30<total,members,banned:bans,audit};
+ }
+ async function mutate(id,target,action,data,actor){
+  if(!Number.isSafeInteger(target)||target<1||!['remove','ban','unban','transfer','grant-role','revoke-role'].includes(action))fail(422,'Choose a valid member action.','请选择有效成员和操作。');if(data.reason!=null&&(typeof data.reason!=='string'||data.reason.length>500))fail(422,'Keep the note within 500 characters.','操作说明最多500字。');const reason=data.reason?.trim()||'';const files=[];
+  try{await db.withTransaction(async()=>{
+   if(files.length){await media.removeDetachedFiles(files);files.length=0;}
+   if(actor.user)await lockActiveUser(db,actor.user.id);await db.lockRow('groups',id);const g=await group(id,actor,true);
+   if(g.owner_id===target)fail(409,'The organizer cannot be removed or banned.','不能对当前群主执行此操作。');
+   const account=await db.lockRow('users',target);if(!account)fail(404,'Member not found.','用户不存在。');
+   if(['grant-role','revoke-role'].includes(action)){
+    if(action==='grant-role'){await lockActiveUser(db,target);if(!await db.prepare('SELECT user_id FROM group_members WHERE group_id=? AND user_id=?').get(id,target)||await db.prepare('SELECT user_id FROM group_bans WHERE group_id=? AND user_id=?').get(id,target))fail(409,'Choose an existing unrestricted member.','请选择现有且未受限制的成员。');const result=await db.prepare('INSERT OR IGNORE INTO group_staff(group_id,user_id,created_at) VALUES(?,?,?)').run(id,target,now());if(result.changes){await log(id,target,actor,'role_granted',{reason});await community.notify(target,'group_role','Co-organizer role granted','You can review join requests, invite friends and manage event attendance in '+g.name+'.','groupAccess',{id});}}
+    else{const result=await db.prepare('DELETE FROM group_staff WHERE group_id=? AND user_id=?').run(id,target);await db.prepare("UPDATE group_invitations SET status='cancelled',updated_at=? WHERE group_id=? AND sender_id=? AND status='pending'").run(now(),id,target);if(result.changes){await log(id,target,actor,'role_revoked',{reason});await community.notify(target,'group_role','Co-organizer role removed','You are still a member of '+g.name+'. Pending invitations you sent have been revoked.','group',{id});}}
+    return;
+   }
+   if(action==='transfer'){
+    if(g.owner_id)await db.lockRow('users',g.owner_id);
+    if(data.confirmation!=='TRANSFER')fail(422,'Confirm the ownership transfer.','请确认群主转让。');await lockActiveUser(db,target);
+    if(!await db.prepare('SELECT user_id FROM group_members WHERE group_id=? AND user_id=?').get(id,target)||await db.prepare('SELECT user_id FROM group_bans WHERE group_id=? AND user_id=?').get(id,target))fail(409,'Choose an existing unrestricted member as the new organizer.','请选择现有且未被限制的群成员。');
+    const events=await db.prepare('SELECT id FROM events WHERE group_id=? ORDER BY id').all(id);const entities=await db.prepare("SELECT entity_type,entity_id,detail_json FROM entity_details WHERE (entity_type='group' AND entity_id=?) OR (entity_type='event' AND entity_id IN (SELECT id FROM events WHERE group_id=?)) ORDER BY CASE WHEN entity_type='group' THEN 0 ELSE 1 END,entity_id").all(id,id),clones=new Map();
+    // Copy only this group's referenced covers; other groups keep their original assets.
+    for(const entity of entities){const details=parse(entity.detail_json);if(!details.coverURL?.startsWith('/media/covers/'))continue;let clone=clones.get(details.coverURL);if(!clone){clone=await media.cloneGroupCover(target,details.coverURL);clones.set(details.coverURL,clone);if(clone.filename)files.push({filename:clone.filename});}await community.saveDetails(entity.entity_type,entity.entity_id,{...details,coverURL:clone.coverURL});}
+    await db.prepare('DELETE FROM group_staff WHERE group_id=? AND user_id=?').run(id,target);
+    if(g.owner_id)await db.prepare("UPDATE group_invitations SET status='cancelled',updated_at=? WHERE group_id=? AND sender_id=? AND status='pending'").run(now(),id,g.owner_id);
+    await db.prepare('UPDATE groups SET owner_id=? WHERE id=?').run(target,id);await db.prepare("UPDATE group_members SET role='member' WHERE group_id=? AND role='owner'").run(id);await db.prepare("UPDATE group_members SET role='owner' WHERE group_id=? AND user_id=?").run(id,target);await db.prepare('UPDATE events SET host_id=? WHERE group_id=?').run(target,id);
+    await log(id,target,actor,'ownership_transferred',{previousOwnerId:g.owner_id,newOwnerId:target,events:events.length,reason});
+    // Notify members and event participants in one statement, without exposing addresses.
+    await db.prepare("INSERT INTO notifications(user_id,type,title,body,route,params_json,created_at) SELECT DISTINCT r.user_id,?,?,?,?,?,? FROM (SELECT user_id FROM group_members WHERE group_id=? UNION SELECT x.user_id FROM registrations x JOIN events e ON e.id=x.event_id WHERE e.group_id=? UNION SELECT x.user_id FROM event_waitlist x JOIN events e ON e.id=x.event_id WHERE e.group_id=?) r").run('group_owner_changed','Group organizer changed',parse(account.profile_json).name+' now organizes '+g.name+'.','group',JSON.stringify({id,name:g.name}),now(),id,id,id);
+   }else{
+    if(['remove','ban'].includes(action)){await db.prepare('DELETE FROM group_staff WHERE group_id=? AND user_id=?').run(id,target);await db.prepare("UPDATE group_invitations SET status='cancelled',updated_at=? WHERE group_id=? AND sender_id=? AND status='pending'").run(now(),id,target);}
+    if(action==='remove'){const existing=await db.prepare('SELECT user_id FROM group_members WHERE group_id=? AND user_id=?').get(id,target);if(!existing)return;await db.prepare('DELETE FROM group_members WHERE group_id=? AND user_id=?').run(id,target);await log(id,target,actor,'member_removed',{reason});await community.notify(target,'group_membership','Group membership updated','You are no longer a member of '+g.name+'. Existing event tickets remain valid.','group',{id,name:g.name});}
+    if(action==='ban'){await db.prepare("UPDATE group_join_requests SET status='cancelled',updated_at=? WHERE group_id=? AND user_id=? AND status='pending'").run(now(),id,target);await db.prepare("UPDATE group_invitations SET status='cancelled',updated_at=? WHERE group_id=? AND user_id=? AND status='pending'").run(now(),id,target);const previous=await db.prepare('SELECT user_id,reason FROM group_bans WHERE group_id=? AND user_id=?').get(id,target);await db.prepare('INSERT INTO group_bans(group_id,user_id,reason,created_at) VALUES(?,?,?,?) ON CONFLICT(group_id,user_id) DO UPDATE SET reason=excluded.reason').run(id,target,reason,now());await db.prepare('DELETE FROM group_members WHERE group_id=? AND user_id=?').run(id,target);await db.prepare('DELETE FROM event_waitlist WHERE user_id=? AND event_id IN (SELECT id FROM events WHERE group_id=?)').run(target,id);if(!previous||previous.reason!==reason)await log(id,target,actor,'member_banned',{reason,previousReason:previous?.reason||''});if(!previous){await community.notify(target,'group_restriction','Group membership restricted','The organizer has restricted new membership and bookings in '+g.name+'. Existing tickets remain valid.','group',{id,name:g.name});}}
+    if(action==='unban'){const result=await db.prepare('DELETE FROM group_bans WHERE group_id=? AND user_id=?').run(id,target);if(result.changes){await log(id,target,actor,'member_unbanned',{reason});await community.notify(target,'group_restriction','Group restriction lifted','You can join '+g.name+' again.','group',{id,name:g.name});}}
+   }
+  });}catch(error){await media.removeDetachedFiles(files);throw error;}
+ }
+ return {roster,mutate,async handle({path,method,user,input,reply,url,snapshot}){
+  const membershipMatch=/^\/api\/v1\/groups\/(\d+)\/membership$/.exec(path),manage=/^\/api\/v1\/groups\/(\d+)\/manage$/.exec(path),action=/^\/api\/v1\/groups\/(\d+)\/members\/(\d+)\/(remove|ban|unban|transfer|grant-role|revoke-role)$/.exec(path);
+  if(!membershipMatch&&!manage&&!action)return false;if(!user)fail(401,'Please log in to continue.');
+  if(membershipMatch&&['PUT','DELETE'].includes(method)){const welcome=await access.membership(Number(membershipMatch[1]),user,method==='PUT');reply(200,{...await snapshot(user),...(welcome?{welcome}:{})});return true;}
+  if(manage&&method==='GET'){reply(200,await roster(Number(manage[1]),{user},{tab:url.searchParams.get('tab')||'members',page:Number(url.searchParams.get('page')||1),q:url.searchParams.get('q')||''}));return true;}
+  if(action&&method==='POST'){await mutate(Number(action[1]),Number(action[2]),action[3],await input(),{user});reply(200,{saved:true,...await snapshot(user)});return true;}return false;
+ }};
+}

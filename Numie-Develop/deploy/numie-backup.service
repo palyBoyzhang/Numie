@@ -1,0 +1,7 @@
+[Unit]
+Description=Numie database and files backup
+After=mysqld.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/numie-backup
+UMask=0077

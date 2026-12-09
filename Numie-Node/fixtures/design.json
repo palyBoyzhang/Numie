@@ -1,0 +1,114 @@
+{
+  "events": [
+    {
+      "id": 1,
+      "title": "26th Anniversary Picnic (Manhattan)",
+      "cover": 7,
+      "group": "Neverwinter Free Parties",
+      "date": "Saturday, July 11, 2026",
+      "time": "12:30 PM – 2:30 PM EDT",
+      "location": "William Tecumseh Sherman Monument",
+      "count": 326,
+      "category": "Social Activities",
+      "description": "This is a free event and only rain can stop us.\n\nPlease bring a picnic blanket, something to eat, and a drink to share. As always we will exchange languages, ideas and stories. Everyone is welcome, whether this is your first Numie or your hundredth.\n\nFind us by the monument. Come on your own or bring a friend — we look forward to meeting you!"
+    },
+    {
+      "id": 3,
+      "title": "Cookbook Exchange",
+      "cover": 1,
+      "group": "New York Reading Club",
+      "date": "Thursday, July 2, 2026",
+      "time": "9:06 PM – 9:36 PM EDT",
+      "location": "Central Park",
+      "count": 12,
+      "category": "Hobbies",
+      "hosted": true,
+      "description": "Bring your fav cookbooks and trade with others for the month! We will update each other what meals we cooked!"
+    },
+    {
+      "id": 2,
+      "title": "Socialize & make new friends",
+      "cover": 13,
+      "group": "20s 30s Socializing & Language exchange",
+      "date": "Friday, July 10, 2026",
+      "time": "7:00 PM – 10:00 PM EDT",
+      "location": "The Green Room",
+      "count": 48,
+      "category": "Social Activities",
+      "description": "Join a friendly evening of conversations, drinks, and new connections. Meet people from around the world in a relaxed setting."
+    },
+    {
+      "id": 4,
+      "title": "Bookworms @ Bronx Bookcafe",
+      "cover": 2,
+      "group": "Silent Book Club NYC",
+      "date": "Wednesday, July 8, 2026",
+      "time": "8:00 PM – 10:00 PM EDT",
+      "location": "Bronx Bookcafe",
+      "count": 12,
+      "category": "Reading",
+      "description": "Bring a book, grab a drink, and settle in for an hour of quiet reading. No assigned book, no homework. Just good company and great stories."
+    },
+    {
+      "id": 5,
+      "title": "Sunset Picnic at Dolores Park",
+      "cover": 15,
+      "group": "Have Fun Make Friends SF",
+      "date": "Thursday, July 2, 2026",
+      "time": "6:00 PM – 8:00 PM PDT",
+      "location": "Dolores Park",
+      "count": 20,
+      "category": "Outdoors",
+      "description": "Enjoy the sunset with new friends. Bring a blanket and your favorite snacks."
+    },
+    {
+      "id": 6,
+      "title": "Media & Creative Professionals Numie",
+      "cover": 9,
+      "group": "NY Media Adventures",
+      "date": "Tuesday, July 7, 2026",
+      "time": "6:30 PM – 8:30 PM EDT",
+      "location": "New York, NY",
+      "count": 24,
+      "category": "Career",
+      "description": "Meet fellow creatives, share what you are working on, and find your next collaborator."
+    }
+  ],
+  "groups": [
+    {
+      "name": "New York Reading Club",
+      "cover": 2,
+      "members": 7
+    },
+    {
+      "name": "Neverwinter Free Parties",
+      "cover": 6,
+      "members": 14928
+    },
+    {
+      "name": "[30000+ members] New York Social",
+      "cover": 13,
+      "members": 30218
+    },
+    {
+      "name": "NY Media Adventures",
+      "cover": 9,
+      "members": 4872
+    },
+    {
+      "name": "20s 30s Socializing & Language exchange",
+      "cover": 13,
+      "members": 0
+    },
+    {
+      "name": "Silent Book Club NYC",
+      "cover": 2,
+      "members": 0
+    },
+    {
+      "name": "Have Fun Make Friends SF",
+      "cover": 15,
+      "members": 0
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-07",
+  "scope": "Native migration phase 5",
+  "native_routes": 31,
+  "registered_routes": 31,
+  "message_refresh_policy": {
+    "on_entry": true,
+    "on_send": true,
+    "manual_refresh": true,
+    "polling": false,
+    "websocket": false,
+    "background_fetch": false
+  },
+  "ui": {
+    "passed_distinct_scenarios": 4,
+    "final_visual_retests_passed": 3,
+    "cases": [
+      "testNativeChatDraftGuardAndReturnRefresh",
+      "testNativeLiveCatalogFiltersAndRoom",
+      "testNativeMessagingSendReadAndNoPolling",
+      "testNativeSettingsPersistenceWalletAndLogout"
+    ],
+    "logs": [
+      "/tmp/numie-native-phase5-ui.log",
+      "/tmp/numie-native-phase5-ui-final.log"
+    ],
+    "no_polling_check": "An incoming server message did not appear during a 6-second stay; it appeared after send. Re-entry also reloads. Source has no message timers."
+  },
+  "backend": {
+    "passed": 25,
+    "skipped": 7,
+    "failed": 0,
+    "log": "/tmp/numie-native-phase5-backend.log",
+    "syntax_check": "passed"
+  },
+  "mysql": {
+    "communication_flow": "passed",
+    "log": "/tmp/numie-native-phase5-mysql.log",
+    "database": "numie_test",
+    "assertions": [
+      "205-message cursor pagination",
+      "latest conversation survives more than 200 newer messages elsewhere",
+      "unread counts only change for returned messages",
+      "idempotent retry",
+      "blocked contact exclusion",
+      "live feed city/friend/category filters",
+      "settings persistence and session revocation"
+    ]
+  },
+  "web": {
+    "typecheck": "passed",
+    "build": "passed",
+    "message_polling_removed": true
+  },
+  "normal_runtime": {
+    "build": "passed",
+    "install_and_launch": "passed",
+    "app_data_reset": false,
+    "health": 200,
+    "admin": 200,
+    "live_catalog": 200,
+    "unauthenticated_inbox": 401,
+    "port": 3401,
+    "server_log": "/tmp/numie-native-phase5-normal-server.log"
+  },
+  "limitations": [
+    "Simulator verification only; physical-device, accessibility and full-app acceptance pending",
+    "Streaming and audio/video calls are not implemented",
+    "Archive, calendar, support and account-deletion services are not implemented",
+    "Apple credentials and product setup deferred; real StoreKit purchase verification pending",
+    "Live catalog is capped at 100 entries; inbox at 500 conversations; chat uses 100-message pages"
+  ]
+}

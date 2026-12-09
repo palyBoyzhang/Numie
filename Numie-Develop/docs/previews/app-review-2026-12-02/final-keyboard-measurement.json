@@ -1,0 +1,14 @@
+{
+  "before": {
+    "frames": 665,
+    "header_y_min": 32.3,
+    "header_y_max": 45.4,
+    "excursion_pt": 26.19
+  },
+  "preventscroll": {
+    "frames": 1131,
+    "header_y_min": 45.4,
+    "header_y_max": 45.4,
+    "excursion_pt": 0.0
+  }
+}

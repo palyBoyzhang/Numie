@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-08",
+  "design": "Compared with supplied chat screenshot and original ZIP chat CSS styles",
+  "passed": [
+    "testNativeChatDesignAndModeration: regular and small screen",
+    "testNativeMessagingSendReadAndNoPolling",
+    "testNativeChatDraftGuardAndReturnRefresh"
+  ],
+  "data": "Only isolated in-memory API accounts/messages used for UI checks; normal database untouched",
+  "pending": "RTC video calls remain unavailable; no fake call UI"
+}

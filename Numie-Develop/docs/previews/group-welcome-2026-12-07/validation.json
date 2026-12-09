@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-07",
+  "schema": 16,
+  "native_routes": 43,
+  "backend": {
+    "default_suite": "36 passed, 16 intentionally skipped, 0 failed",
+    "mysql": "real numie_test welcome flow passed, 56.6s",
+    "coverage": [
+      "concurrent idempotent join/approval/accept",
+      "recipient-only history",
+      "owner/admin-only draft",
+      "max length and control characters",
+      "clearing future messages preserves history",
+      "rejoin receives current text",
+      "read status and disabled groups"
+    ]
+  },
+  "native": {
+    "build": "passed",
+    "cases": [
+      {
+        "name": "testNativeGroupWelcomeEditor",
+        "seconds": 61.869,
+        "status": "passed"
+      },
+      {
+        "name": "testNativeGroupWelcomeInvitationAndHistory",
+        "seconds": 64.744,
+        "status": "passed"
+      },
+      {
+        "name": "testNativeDirectJoinWelcomeReturnsToOriginalGroup",
+        "seconds": 45.827,
+        "status": "passed"
+      },
+      {
+        "name": "testNativeGroupInvitationAcceptance",
+        "seconds": 44.675,
+        "status": "passed"
+      }
+    ],
+    "post_test_polish": "Silent successful mark-read keeps the reader footer stable; final build passed",
+    "visual_review": "editor, preview, reader, history, joined group; English UI",
+    "preserved_session": true
+  },
+  "admin": {
+    "build": "passed",
+    "browser_smoke": "passed; ephemeral SQLite only",
+    "visual_review": "Chinese welcome editor and preview"
+  },
+  "refresh_audit": "passed; no scheduled data fetch",
+  "normal_runtime": {
+    "health": 200,
+    "admin": 200,
+    "bootstrap": 200,
+    "unauthenticated_welcome": 401,
+    "api": "default local 3401",
+    "business_data": "existing group configuration and members retained; no welcome backfill",
+    "launch": "passed, normal App target with existing session"
+  },
+  "limitations": [
+    "Physical-device and complete App UI regression are pending; no APNs/SMTP integration added"
+  ]
+}

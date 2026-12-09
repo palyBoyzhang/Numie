@@ -1,0 +1,43 @@
+# Local metadata and dependencies
+.DS_Store
+**/node_modules/
+**/dist/
+**/coverage/
+**/__pycache__/
+*.pyc
+npm-debug.log*
+
+# Xcode user state and generated build / upload output
+**/DerivedData/
+**/xcuserdata/
+*.xcuserstate
+Numie-App/build/
+Numie-App/artifacts/
+Numie-App/output/
+*.ipa
+*.xcarchive/
+*.dSYM/
+*.dSYM.zip
+*.xcresult/
+
+# Runtime data and secrets; only public environment templates are committed
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.production.example
+**/PRIVATE-HANDOFF.md
+**/private/**
+!**/private/
+!**/private/README.md
+Numie-Node/data/
+Numie-node/node-system/data/
+Numie-Java/node-system/data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileprovision

@@ -1,0 +1,34 @@
+{
+  "backendRegression": {
+    "discovered": 75,
+    "passed": 50,
+    "skipped": 25,
+    "failed": 0
+  },
+  "dedicatedFinancialCases": [
+    "consent and fixed server fee",
+    "rollback on insufficient balance and validation failure",
+    "six duplicate requests: one fee and one entity",
+    "different operations compete for final 20 coins",
+    "free draft preserves request ID",
+    "free edit, publishing fee not refunded on cancellation",
+    "admin ledger matches business IDs"
+  ],
+  "realMySQL": "isolated numie_test on MySQL 8; core duplicate, rollback and contention passed",
+  "nativeReleaseBuild": true,
+  "nativeStaticAnalysis": true,
+  "nativeResourceAudit": true,
+  "noScheduledRefreshAudit": true,
+  "adminBuild": true,
+  "deviceUIAndSandboxPurchase": "not performed in this batch",
+  "production": {
+    "release": "20261209-coins",
+    "schema": 21,
+    "unchangedUsers": 11,
+    "unchangedGroups": 6,
+    "unchangedEvents": 18,
+    "unchangedCoinTotal": 0,
+    "testFinancialEntriesAddedToProduction": 0
+  },
+  "pending": "physical attendance fees: user selection of free registration or external payment"
+}

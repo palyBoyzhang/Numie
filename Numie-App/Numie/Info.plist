@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneConfigurationName</key>
+					<string>Default Configuration</string>
+					<key>UISceneDelegateClassName</key>
+					<string>SceneDelegate</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>NumieAPIBaseURL</key>
+	<string>$(NUMIE_API_BASE_URL)</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+	</array>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Numie uses the camera for your local video call preview, taking profile or event photos, and scanning event tickets as their organizer.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Numie requests photo library access when you choose a profile photo, a group or event cover, or photos to share with an event.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>On iOS 16, Numie requests calendar access only when you choose to add an event to your calendar.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>Numie adds the events you choose to your calendar. It does not read your existing calendar events.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Numie requests microphone access when you open a video call preview or choose an audio feature. The call preview does not record or send audio.</string>
+</dict>
+</plist>

@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-04",
+  "native_routes": 19,
+  "legacy_routes": 12,
+  "ui_tests": [
+    {
+      "test": "testFriendsDesignAndRequests",
+      "result": "passed",
+      "log": "/tmp/numie-native-phase3-friends-final.log"
+    },
+    {
+      "test": "testNativePersonMutationsAndPrivacy",
+      "result": "passed",
+      "log": "/tmp/numie-native-phase3-verified.log"
+    },
+    {
+      "test": "testNativeExploreSearchFiltersAndFavorite",
+      "result": "passed",
+      "log": "/tmp/numie-native-phase3-explore-delivery.log"
+    },
+    {
+      "test": "testNativeManagementDataSync",
+      "result": "passed",
+      "log": "/tmp/numie-native-phase3-management-final.log"
+    },
+    {
+      "test": "testNativeQuickSearchAndEntries",
+      "result": "passed",
+      "log": "/tmp/numie-native-phase3-final-entry.log"
+    }
+  ],
+  "backend": {
+    "passed": 24,
+    "skipped": 6,
+    "failed": 0,
+    "log": "/tmp/numie-native-phase3-backend-final.log"
+  },
+  "mysql_admin": "passed",
+  "mysql_public_profile_and_media": "passed",
+  "normal_build": "passed; API 3401; installed and launched without data reset",
+  "backend_health": 200,
+  "admin_page": 200,
+  "normal_database_mutations_for_test": false,
+  "notes": [
+    "Individual targeted tests passed across separate runs; not a full-app UI suite",
+    "Rapid Explore search opened and returned three consecutive times",
+    "Management-created/edited/hidden activities and edited profiles verified in native UI",
+    "Physical-device and accessibility regression pending",
+    "Friends discovery limit 100; connections limit 500; Explore reuses bootstrap snapshot"
+  ],
+  "normal_build_log": "/tmp/numie-native-phase3-final-build.log"
+}

@@ -1,0 +1,31 @@
+import {fundedFetch} from './support/funded-fetch.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';import {createApp} from '../src/app.js';import {startDatabaseTunnel} from '../src/numie/ssh-tunnel.js';
+async function flow(mysql=false){let app,tunnel;try{
+ if(mysql){assert.equal(process.env.MYSQL_DATABASE,'numie_test');tunnel=await startDatabaseTunnel();}app=createApp(mysql?{}:{databasePath:':memory:'});const {db}=await app.ready;await new Promise(r=>app.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${app.address().port}/api/v1`;
+ const req=async(path,method='GET',body,token)=>{const r=await fundedFetch(app,base+path,{method,headers:{'content-type':'application/json','x-numie-client':'ios',...(token?{authorization:'Bearer '+token}:{})},body:body===undefined?undefined:JSON.stringify(body)});return {status:r.status,data:await r.json()};};
+ const account=async name=>(await req('/auth/register','POST',{email:randomUUID()+'@test.invalid',password:'password-123',profile:{birthdate:'1990-06-15',gender:'Prefer not to say',interests:['Reading'],name,city:'New York'}})).data;
+ const owner=await account('Organizer'),a=await account('Alex'),b=await account('River'),c=await account('Casey'),outsider=await account('Unrelated');const t=owner.sessionToken,ta=a.sessionToken;
+ const create=async()=> (await req('/groups','POST',{name:'Readers '+randomUUID(),city:'New York',description:'Books and good company'},t)).data.id;const id=await create(),other=await create();
+ const patch=(data,token=t)=>req(`/groups/${id}/access`,'PATCH',data,token),get=(suffix='',token=ta)=>req(`/groups/${id}/welcome${suffix}`,'GET',undefined,token);
+ const count=async user=>Number((await db.prepare("SELECT COUNT(*) AS n FROM notifications WHERE user_id=? AND type='group_welcome' AND JSON_EXTRACT(params_json,'$.id')=?").get(user,id)).n);
+ for(const welcome of ['x'.repeat(2001),123,'a\u0000b'])assert.equal((await patch({welcome})).status,422);
+ assert.equal((await patch({welcome:'x'.repeat(2000)})).status,200);
+ const text='Welcome, readers!\nBring a book, say hello, and make yourself at home. ✨';assert.equal((await patch({welcome:'  '+text+'  '})).status,200);assert.equal((await patch({welcome:'Unauthorized edit'},ta)).status,403);
+ assert.equal((await req(`/groups/${id}/access`,'GET',undefined,t)).data.group.welcome,text);
+ for(const token of [undefined,t,ta])assert.ok(!Object.hasOwn((await req('/bootstrap','GET',undefined,token)).data.groups.find(g=>g.id===id),'welcome'));
+ assert.ok(!Object.hasOwn((await req(`/groups/${id}/access`,'GET',undefined,ta)).data.group,'welcome'));assert.equal((await req(`/groups/${id}/welcome`)).status,401);assert.equal((await get()).status,404);
+ const joined=await req(`/groups/${id}/membership`,'PUT',{},ta);assert.equal(joined.status,200);const original=joined.data.welcome.notificationId;assert.ok(original);
+ await Promise.all([1,2].map(()=>req(`/groups/${id}/membership`,'PUT',{},ta)));assert.equal(await count(a.userId),1);assert.equal((await get()).data.body,text);
+ assert.equal((await get(`?notificationId=${original}`,outsider.sessionToken)).status,404);assert.equal((await req(`/groups/${other}/welcome?notificationId=${original}`,'GET',undefined,ta)).status,404);assert.equal((await get('?notificationId=-1')).status,422);
+ await req(`/notifications/${original}/read`,'PATCH',{},ta);assert.ok((await get()).data.readAt);
+ await patch({welcome:'A new note for new members.'});assert.equal(await count(a.userId),1);assert.equal((await get()).data.body,text);
+ await req(`/groups/${id}/membership`,'DELETE',{},ta);assert.equal((await get()).data.body,text);await req(`/groups/${id}/membership`,'PUT',{},ta);assert.equal(await count(a.userId),2);assert.equal((await get()).data.body,'A new note for new members.');assert.equal((await get(`?notificationId=${original}`)).data.body,text);
+ await patch({approval:true});await req(`/groups/${id}/membership`,'PUT',{},b.sessionToken);assert.equal(await count(b.userId),0);
+ const approved=await Promise.all([1,2].map(()=>req(`/groups/${id}/requests/${b.userId}/approve`,'POST',{},t)));approved.forEach(r=>assert.equal(r.status,200));assert.equal(await count(b.userId),1);
+ await req(`/groups/${id}/members/${b.userId}/grant-role`,'POST',{reason:'Help with membership'},t);assert.equal((await patch({welcome:'Helper edit'},b.sessionToken)).status,403);assert.ok(!Object.hasOwn((await req(`/groups/${id}/access`,'GET',undefined,b.sessionToken)).data.group,'welcome'));
+ await db.prepare("INSERT INTO friend_requests(sender_id,recipient_id,status) VALUES(?,?,'accepted')").run(owner.userId,c.userId);await req(`/groups/${id}/invitations/${c.userId}/invite`,'POST',{},t);assert.equal(await count(c.userId),0);
+ const accepts=await Promise.all([1,2].map(()=>req(`/groups/${id}/invitations/${c.userId}/accept`,'POST',{},c.sessionToken)));accepts.forEach(r=>assert.equal(r.status,200));assert.equal(await count(c.userId),1);assert.ok(accepts.some(r=>r.data.welcome?.notificationId));
+ await patch({welcome:'  ',approval:false});const blank=await req(`/groups/${id}/membership`,'PUT',{},outsider.sessionToken);assert.equal(blank.status,200);assert.ok(!blank.data.welcome);assert.equal(await count(outsider.userId),0);assert.equal((await get(`?notificationId=${original}`)).data.body,text);
+ await db.prepare("INSERT INTO moderation_states(entity_type,entity_id,status,reason,updated_at) VALUES('group',?,'disabled','Review',?)").run(id,new Date().toISOString());assert.equal((await get()).status,404);
+ }finally{if(app){const n=await app.ready;await n.close();await new Promise(r=>app.close(r));}tunnel?.close();}}
+test('group welcome: exact-once membership, immutable delivery, recipient privacy, approvals, invitations and disabling',{skip:process.env.NUMIE_MYSQL_TEST==='1'},()=>flow());test('real MySQL group welcome',{skip:process.env.NUMIE_MYSQL_TEST!=='1'},()=>flow(true));

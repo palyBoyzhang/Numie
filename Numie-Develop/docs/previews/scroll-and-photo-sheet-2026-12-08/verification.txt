@@ -1,0 +1,6 @@
+2026-12-08
+Passed small-screen native UI: calendar button drag, RSVP image drag, profile action row drag, photo source custom sheet cancellation/reopen/PHPicker.
+Passed notification custom bottom-sheet regression and Home collection horizontal/vertical drag with fixed navigation.
+Backend: 44 tests passed, 21 environment-gated skipped; real MySQL event blocking passed in numie_test.
+Normal simulator rebuilt/installed/launched with existing session/data; API /health and /admin/ return 200.
+Passed RSVP event options → block → backend persistence → Settings unblock → restored row → native event details.

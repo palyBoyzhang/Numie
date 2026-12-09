@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-07",
+  "scope": "Email/password account security",
+  "native_routes": 32,
+  "database_schema": 9,
+  "code_delivery": {
+    "smtp": false,
+    "mode": "explicit local response",
+    "digits": 6,
+    "expires_seconds": 600,
+    "resend_seconds": 60,
+    "max_attempts": 5,
+    "single_use": true,
+    "plaintext_in_database": false,
+    "production_mode_forbidden": true,
+    "forwarded_requests_rejected": true,
+    "release_app_code_display": false
+  },
+  "implemented": [
+    "Email verification",
+    "Forgot/reset password with old sessions revoked",
+    "Password change with current device credential rotation",
+    "Password or email-code account deletion",
+    "Owned group closure and event cancellation notifications",
+    "Uploaded file removal and deleted-account visibility exclusion",
+    "Admin deleted/verified status and no restore"
+  ],
+  "validation": {
+    "native_ui": {
+      "passed": 2,
+      "failed": 0,
+      "cases": [
+        "testNativeAccountVerifyChangeAndDelete",
+        "testNativeForgotPasswordCodeAndLogin"
+      ]
+    },
+    "backend": {
+      "passed": 27,
+      "skipped": 8,
+      "failed": 0
+    },
+    "real_mysql_security": "passed",
+    "admin_browser_smoke": "passed",
+    "admin_build": "passed",
+    "normal_build": "passed",
+    "test_schema_migration": "passed",
+    "normal_schema_migration": "passed; no existing business rows changed"
+  },
+  "logs": {
+    "ui": "/tmp/numie-account-security-ui.log",
+    "backend": "/tmp/numie-account-security-backend-final.log",
+    "mysql": "/tmp/numie-account-security-mysql-final.log",
+    "admin": "/tmp/numie-account-security-admin.log",
+    "normal_build": "/tmp/numie-account-security-normal-build.log"
+  },
+  "limits": [
+    "Codes are intentionally returned only for local development; no email delivery provider connected",
+    "Apple accounts without email still need an Apple reauthorization/token-revocation deletion branch",
+    "Financial reconciliation records and anonymized user ID are retained",
+    "Real-device and full-app acceptance remain pending"
+  ],
+  "normal_runtime": {
+    "health": 200,
+    "admin": 200,
+    "unauthenticated_security": 401,
+    "empty_reset_request": 422,
+    "installed_and_launched": true,
+    "app_data_reset": false,
+    "code_delivery": "local loopback only, no SMTP"
+  }
+}

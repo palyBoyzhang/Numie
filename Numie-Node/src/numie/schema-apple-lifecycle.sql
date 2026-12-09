@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS session_auth(token_hash TEXT PRIMARY KEY REFERENCES sessions(token_hash) ON DELETE CASCADE,method VARCHAR(12) NOT NULL,apple_subject VARCHAR(255),authenticated_at BIGINT NOT NULL);
+CREATE TABLE IF NOT EXISTS apple_identity_states(subject_hash VARCHAR(64) PRIMARY KEY,user_id INTEGER REFERENCES users(id),status VARCHAR(30) NOT NULL,revoked_at BIGINT NOT NULL DEFAULT 0,status_event_at BIGINT NOT NULL DEFAULT 0,email_forwarding VARCHAR(12) NOT NULL DEFAULT 'unknown',email_event_at BIGINT NOT NULL DEFAULT 0,updated_at VARCHAR(40) NOT NULL);
+CREATE TABLE IF NOT EXISTS apple_identity_events(jti_hash VARCHAR(64) PRIMARY KEY,payload_hash VARCHAR(64) NOT NULL,subject_hash VARCHAR(64) NOT NULL,user_id INTEGER REFERENCES users(id),type VARCHAR(40) NOT NULL,event_at BIGINT NOT NULL,received_at VARCHAR(40) NOT NULL,applied INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS apple_identity_events_user ON apple_identity_events(user_id);
+INSERT OR IGNORE INTO schema_migrations(version) VALUES(18);

@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-08",
+  "scope": [
+    "Member and owner group detail design",
+    "Home group collection and event filter proportions"
+  ],
+  "layout": {
+    "home": "54-point rounded group covers; one-line names; 76×78 reusable cells; tighter section gaps and compact visual filters within 44-point controls",
+    "group": "Fixed navigation, black more, full-width cover, rounded body, actual member avatar preview, organizer card, compact event rows, gradient Joined footer",
+    "owner": "Cover edit pencil; mint New event and blue Contact tiles; owner management actions only"
+  },
+  "data": "Existing server data and mutations; no production fixture insertion or schema change. Member previews, organizer name, attendance, saved state and counts are actual records. No invented Super Organizer badge.",
+  "navigation": "See all group events uses native table with Upcoming/Past. Related topics open query-filtered Explore with visible Back. Friends can message organizer; others open organizer profile.",
+  "fix": "Popular location New York, NY now matches legacy bare-city New York records; explicit region values still retain region filtering.",
+  "tests": [
+    {
+      "case": "testNativeMemberGroupDesignAndCompactHome",
+      "device": "regular",
+      "result": "passed"
+    },
+    {
+      "case": "testNativeOwnerGroupDetailDesign",
+      "device": "regular",
+      "result": "passed"
+    },
+    {
+      "case": "testNativeMemberGroupDesignAndCompactHome",
+      "device": "small",
+      "result": "passed including topic navigation"
+    },
+    {
+      "case": "testNativePrivateGroupAndPhotoAdmission",
+      "device": "regular",
+      "result": "passed after city compatibility fix"
+    },
+    {
+      "case": "testNativeExploreSearchFiltersAndFavorite",
+      "device": "regular",
+      "result": "passed"
+    }
+  ],
+  "checks": [
+    "Simulator build succeeded",
+    "Native-only audit: 51 routes, 36 original media files, no web bundle",
+    "Shared loading/no scheduled refresh audit passed",
+    "git diff --check passed"
+  ],
+  "privacy": "Private non-members do not display member previews or protected content; photo admission and pending request workflow retained.",
+  "screenshots": [
+    "regular-home.png",
+    "small-home.png",
+    "regular-member-group.png",
+    "small-member-group.png",
+    "regular-owner-group.png",
+    "regular-group-events.png",
+    "small-group-events.png",
+    "regular-all-events.png"
+  ]
+}

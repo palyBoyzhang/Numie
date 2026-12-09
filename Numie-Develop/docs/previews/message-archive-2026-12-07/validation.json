@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-07",
+  "native": "passed: swipe archive, archive listing, app relaunch persistence, chat options unarchive, swipe unarchive, native push/pop",
+  "backend": {
+    "passed": 28,
+    "skipped_default": 9,
+    "failed": 0,
+    "mysql_communication": "passed",
+    "mysql_account_deletion_archive_cleanup": "passed"
+  },
+  "admin": "build and browser test passed; archivedConversationCount matches database",
+  "normal": {
+    "schema": 11,
+    "native_routes": 36,
+    "resource_check": "passed",
+    "build_install_launch": "passed; existing App data preserved",
+    "health": 200,
+    "admin": 200,
+    "bootstrap": 200,
+    "unauthenticated_conversations": 401,
+    "retired_app": 404
+  },
+  "message_refresh_policy": "entry, manual refresh and send only; no polling",
+  "device_scope": "iOS Simulator; physical-device validation remains pending"
+}

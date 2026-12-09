@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-07",
+  "device": "Numie Small Screen QA / iPhone SE (3rd generation)",
+  "device_id": "B6E8BFFC-50A7-4692-ABEB-079FA8E24544",
+  "database": "numie_test only; no schema or normal-data mutations",
+  "native_build": "passed",
+  "cases": [
+    {
+      "name": "testLoginEntry",
+      "seconds": 21.579,
+      "status": "passed"
+    },
+    {
+      "name": "testSmallScreenLongBioDoneAndPersistence",
+      "seconds": 36.096,
+      "status": "passed"
+    },
+    {
+      "name": "testBirthdaySheetAndRegistrationPassword",
+      "seconds": 23.934,
+      "status": "passed"
+    },
+    {
+      "name": "testNativeRegistrationCompletes",
+      "seconds": 25.238,
+      "status": "passed"
+    }
+  ],
+  "corrected_finding": "Registration New Password overlay could interrupt manual input while username was blank; defer generated-password hints until a valid username, preserving manually entered text",
+  "visual_review": "Long bio/caret above keyboard and English birthday sheet inspected",
+  "refresh_audit": "passed, no scheduled data fetch",
+  "remaining": [
+    "Physical-device and full App regression pending",
+    "18+ rules and Apple/missing-DOB onboarding remain a separate follow-up"
+  ],
+  "normal_app": "Final build installed and launched; default normal API, existing session retained"
+}

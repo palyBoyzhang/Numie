@@ -1,0 +1,140 @@
+{
+  "appPolicies": {
+    "eula": "",
+    "policies": [
+      {
+        "locale": "en_US",
+        "policyText": "",
+        "policyURL": ""
+      }
+    ]
+  },
+  "identifier": "DDF2D5AB",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "9A60EA60-EEC6-41DE-ADE2-1E434C5F4055",
+      "localizations": [
+        {
+          "description": "20 Numie coins for groups and events.",
+          "displayName": "20 Numie Coins",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.numieapps.cn.coins20",
+      "referenceName": "Numie Coins 20",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "B96FF63C-072C-4863-BEAB-53335AC9FE83",
+      "localizations": [
+        {
+          "description": "60 Numie coins for groups and events.",
+          "displayName": "60 Numie Coins",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.numieapps.cn.coins60",
+      "referenceName": "Numie Coins 60",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "A4D5C196-D474-4E73-A87B-6D213FDFCD2B",
+      "localizations": [
+        {
+          "description": "120 Numie coins for groups and events.",
+          "displayName": "120 Numie Coins",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.numieapps.cn.coins120",
+      "referenceName": "Numie Coins 120",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "97D93EE1-DD53-4AE4-924F-100CB97A7CD6",
+      "localizations": [
+        {
+          "description": "300 Numie coins for groups and events.",
+          "displayName": "300 Numie Coins",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.numieapps.cn.coins300",
+      "referenceName": "Numie Coins 300",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "526FD1D4-3435-444E-A2F3-B404DAE85526",
+      "localizations": [
+        {
+          "description": "650 Numie coins for groups and events.",
+          "displayName": "650 Numie Coins",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.numieapps.cn.coins650",
+      "referenceName": "Numie Coins 650",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "49.99",
+      "familyShareable": false,
+      "internalID": "E664A546-9BD7-4983-A905-2E9B026F6C56",
+      "localizations": [
+        {
+          "description": "1,800 Numie coins for groups and events.",
+          "displayName": "1,800 Numie Coins",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.numieapps.cn.coins1800",
+      "referenceName": "Numie Coins 1800",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "99.99",
+      "familyShareable": false,
+      "internalID": "16BAD0A1-3C07-4F63-A259-19AE49FA198D",
+      "localizations": [
+        {
+          "description": "4,000 Numie coins for groups and events.",
+          "displayName": "4,000 Numie Coins",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.numieapps.cn.coins4000",
+      "referenceName": "Numie Coins 4000",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_askToBuyEnabled": false,
+    "_billingGracePeriodEnabled": false,
+    "_billingIssuesEnabled": false,
+    "_disableDialogs": false,
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_renewalBillingIssuesEnabled": false,
+    "_storefront": "USA",
+    "_storeKitErrors": [],
+    "_timeRate": 0
+  },
+  "subscriptionBundleGroups": [],
+  "subscriptionGroups": [],
+  "subscriptionSuiteGroups": [],
+  "version": {
+    "major": 6,
+    "minor": 3
+  }
+}

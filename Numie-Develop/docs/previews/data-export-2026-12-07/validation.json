@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-07",
+  "backend": {
+    "passed": 33,
+    "skipped_default": 13,
+    "failed": 0,
+    "real_mysql_export": "passed, isolated numie_test, final run 33.1s",
+    "cases": [
+      "own JSON and uploaded media bytes in ZIP",
+      "current password required; wrong password denied",
+      "other account cannot list/status/download export",
+      "no private credential fields or other private profiles in archive",
+      "download grant required and replaced on reauthorization",
+      "one-time verification-code replay denied",
+      "password rotation invalidates old export",
+      "cancelled copy inaccessible",
+      "missing original photo reported explicitly",
+      "expired file inaccessible",
+      "admin task list omits access/credential hashes"
+    ]
+  },
+  "native_ui": "one end-to-end scenario passed: password verification, async preparation, download SHA-256, iOS share sheet, revoke; 40.3s; QA simulator only",
+  "admin": "TypeScript/Vite build and full isolated Chrome smoke passed, including new task search and revoke",
+  "normal_runtime": {
+    "schema": 14,
+    "build_install_launch": "passed, existing login/data retained",
+    "health": 200,
+    "admin": 200,
+    "unauthenticated_app_exports": 401,
+    "unauthenticated_admin_exports": 401,
+    "retired_app": 404,
+    "native_routes": 41,
+    "original_image_assets": 36,
+    "bundled_web_frontend": false
+  },
+  "limits": [
+    "single API/worker process per database; persistent private disk required",
+    "Apple no-email/password reauthorization pending",
+    "production SMTP not connected; local codes only",
+    "iOS physical-device file-protection and system share acceptance pending"
+  ]
+}

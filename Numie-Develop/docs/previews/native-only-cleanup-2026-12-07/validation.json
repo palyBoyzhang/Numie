@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-07",
+  "scope": "Remove migrated App H5 code and switch to unconditional UIKit routes",
+  "removed": [
+    "web/ source, toolchain and node_modules",
+    "Numie/Web/ HTML, JS, CSS and browser assets",
+    "NMWebViewController.h/.m and JavaScript bridge",
+    "Native/H5 rollout flags and router fallback",
+    "H5 overlay integration with TabBar",
+    "Backend /app/ static hosting and its sample configuration",
+    "H5 App browser tests; separate admin browser tests retained"
+  ],
+  "preserved": [
+    "Objective-C/UIKit features and navigation",
+    "StoreKit 1, Apple sign-in, media permissions and uploads",
+    "Node API, MySQL records and upload storage",
+    "Chinese admin application",
+    "36 original media files with SHA-256 integrity"
+  ],
+  "native_routes": 31,
+  "resource_directory": "Numie-App/Numie/NativeResources/Media",
+  "resources": {
+    "count": 36,
+    "bytes": 6086748,
+    "checksums": "passed against original design ZIP",
+    "bundled_html_js_css_woff": 0
+  },
+  "validation": {
+    "source_and_bundle_check": "passed",
+    "fresh_QA_build": "passed",
+    "normal_build": "passed",
+    "normal_install_launch": "passed; original app data retained",
+    "backend": {
+      "passed": 26,
+      "skipped": 7,
+      "failed": 0
+    },
+    "admin_browser_smoke": "passed",
+    "native_UI_regression": {
+      "passed": 5,
+      "failed": 0,
+      "cases": [
+        "testDesignTabBar",
+        "testNativeCommunityCreateEditAndDraft",
+        "testNativeMessagingSendReadAndNoPolling",
+        "testNativeSampleAndProfileState",
+        "testNativeSettingsPersistenceWalletAndLogout"
+      ]
+    },
+    "binary_dependencies": "No WebKit or JavaScriptCore direct dependency"
+  },
+  "normal_service": {
+    "api": 200,
+    "health": 200,
+    "admin": 200,
+    "retired_app_frontend": 404
+  },
+  "logs": {
+    "build": "/tmp/numie-native-only-final-build.log",
+    "normal_build": "/tmp/numie-native-only-normal-build.log",
+    "ui": "/tmp/numie-native-only-ui.log",
+    "backend": "/tmp/numie-native-only-backend-final.log",
+    "admin": "/tmp/numie-native-only-admin-final.log",
+    "normal_server": "/tmp/numie-native-only-normal-server.log"
+  },
+  "notes": [
+    "Resources directory was renamed NativeResources after a code signing conflict; final fresh builds signed successfully.",
+    "No business schema or normal database records were changed.",
+    "Physical-device and full-app acceptance remain outside this cleanup verification."
+  ]
+}

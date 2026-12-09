@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-08",
+  "backend": {
+    "regression": "72 tests: 48 passed, 24 conditional skipped",
+    "focused": "wallet delivery, admin ledger visibility, eligibility passed",
+    "mysql": "numie_test real MySQL delivery and concurrent debit passed; no normal database purchase fixtures"
+  },
+  "native": {
+    "regular": "testUnifiedStoreKitThreadCallbacks + testNativeSettingsPersistenceWalletAndLogout passed",
+    "small": "same 2 tests passed",
+    "assertion": "background success/failure delegates and duplicate callbacks exercise NMAppStore main-thread assertion without adding coins",
+    "build": "generic simulator build passed",
+    "routes": 49
+  },
+  "limits": [
+    "No real App Store purchase exercised: Apple products and signing/account configuration deferred by owner.",
+    "Reference USD prices only until localized StoreKit products resolve.",
+    "Client-reported purchase delivery intentionally does not authenticate transaction authenticity with Apple.",
+    "Debit API and native repository are ready; no new gift, paid event or other spending feature has been enabled."
+  ]
+}

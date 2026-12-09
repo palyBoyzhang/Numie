@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS account_security(user_id BIGINT UNSIGNED PRIMARY KEY,verified_email VARCHAR(254),verified_at VARCHAR(40),deleted_at VARCHAR(40),FOREIGN KEY(user_id) REFERENCES users(id)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS account_codes(id VARCHAR(36) PRIMARY KEY,user_id BIGINT UNSIGNED,email VARCHAR(254) NOT NULL,purpose VARCHAR(30) NOT NULL,code_hash VARCHAR(64) NOT NULL,credential_hash VARCHAR(64) NOT NULL,expires_at BIGINT NOT NULL,attempts INT NOT NULL DEFAULT 0,consumed_at BIGINT,created_at BIGINT NOT NULL,INDEX account_codes_user(user_id,purpose,created_at),FOREIGN KEY(user_id) REFERENCES users(id)) ENGINE=InnoDB;
+INSERT IGNORE INTO schema_migrations(version) VALUES(9);

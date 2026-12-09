@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-04",
+  "native_routes": 14,
+  "legacy_routes": 17,
+  "database": "isolated MySQL test instance on port 3402; normal data untouched",
+  "tests": [
+    {
+      "test": "testNativeAvatarSelectionAndUpload",
+      "result": "passed",
+      "log": "/tmp/numie-native-phase2-profile-final.log"
+    },
+    {
+      "test": "testNativeSampleAndHybridState",
+      "result": "passed",
+      "log": "/tmp/numie-native-phase2-profile-final.log"
+    },
+    {
+      "test": "testProfileDesignAudit",
+      "result": "passed",
+      "log": "/tmp/numie-native-phase2-profile-final.log"
+    },
+    {
+      "test": "testLegacyLoadingAfterNativeNavigation",
+      "result": "passed",
+      "log": "/tmp/numie-native-phase2-auth-final.log"
+    },
+    {
+      "test": "testLoginEntry",
+      "result": "passed",
+      "log": "/tmp/numie-native-phase2-auth-final.log"
+    },
+    {
+      "test": "testNativeLoginFailureAndRetry",
+      "result": "passed",
+      "log": "/tmp/numie-native-phase2-auth-final.log"
+    },
+    {
+      "test": "testNativeSessionExpiry",
+      "result": "passed",
+      "log": "/tmp/numie-native-phase2-auth-final.log"
+    },
+    {
+      "test": "testWelcomeEntries",
+      "result": "passed",
+      "log": "/tmp/numie-native-phase2-auth-final.log"
+    },
+    {
+      "test": "testNativeRegistrationCompletes",
+      "result": "passed",
+      "log": "/tmp/numie-native-phase2-final-visual.log"
+    },
+    {
+      "test": "testProfileKeyboardKeepsHeaderStationary",
+      "result": "passed",
+      "log": "/tmp/numie-native-phase2-final-visual.log"
+    },
+    {
+      "test": "testNativeAccountEmailRotation",
+      "result": "passed",
+      "log": "/tmp/numie-native-phase2-profile.log"
+    },
+    {
+      "test": "testBirthdaySheetAndRegistrationPassword",
+      "result": "passed",
+      "log": "/tmp/numie-native-phase2-profile.log"
+    }
+  ],
+  "normal_build": "passed; API port 3401; installed on original simulator; no app data reset",
+  "limits": [
+    "Physical-device camera and performance pending",
+    "Real Apple login requires deferred credentials",
+    "Full-app and accessibility regression pending"
+  ]
+}

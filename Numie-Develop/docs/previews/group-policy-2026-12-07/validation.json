@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-07",
+  "schema": 16,
+  "backend": {
+    "passed": 35,
+    "skipped_default": 15,
+    "failed": 0,
+    "real_mysql_group_policy": "passed twice, final full privacy/media/role/rejoin flow 61.1s; isolated numie_test",
+    "security_cases": [
+      "private snapshot description/location/rules redacted; private owner association hidden",
+      "private member roster/content/calendar access denied to outsiders",
+      "own legacy ticket/calendar remain available; private discussion remains restricted",
+      "unpublished photos owner/admin only",
+      "photo URLs cannot bypass authorization through avatars/covers aliases",
+      "admin media gateway authenticated; cover upload still routes correctly",
+      "valid owned avatar or valid preset required for new admissions",
+      "limited helper can review and manage attendance, cannot change rules/roles/ownership",
+      "helper invites own friends, not owner friend list",
+      "role removal/leave/removal/ban invalidate delegation and pending invitations",
+      "rejoin does not restore role",
+      "suspended inviter cannot authorize membership (SQLite targeted check)"
+    ]
+  },
+  "native_ui": {
+    "privacy_photo_settings_and_role_assignment": "passed, 43.8s",
+    "private_photo_admission": "passed",
+    "helper_limited_controls_and_attendance": "passed, 36.5s",
+    "authenticated_photo_comment_regression": "passed, 61.2s",
+    "physical_device": "pending"
+  },
+  "admin": "build and complete isolated Chrome smoke passed, including irreversible privacy, photo rule and grant/revoke role",
+  "normal_runtime": {
+    "schema": 16,
+    "native_routes": 42,
+    "original_image_assets": 36,
+    "build_install": "passed",
+    "default_rules": "existing groups remain public/photo-optional; existing memberships/tickets retained",
+    "launch": "passed, current project target, no reset flags",
+    "health": 200,
+    "admin": 200,
+    "bootstrap": 200,
+    "unauthenticated_app_rules": 401,
+    "unauthenticated_admin_rules": 401,
+    "retired_app": 404
+  },
+  "limitations": [
+    "downloaded/shared historical content cannot be remotely recalled",
+    "physical-device/small-screen/Dynamic Type/full-app regression pending",
+    "co-organizer role intentionally excludes editing/ownership/policy/role mutation",
+    "personalized group welcome messages pending"
+  ]
+}

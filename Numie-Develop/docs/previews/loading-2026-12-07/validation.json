@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-07",
+  "scope": "Native app explicit refresh and unified loading",
+  "source_audit": "passed: no scheduled data fetch; OTP countdown only",
+  "refresh_entry_points": 19,
+  "native_build": "passed",
+  "native_only_check": "passed: 42 routes, 36 media, no Web assets",
+  "component_ui_test": {
+    "result": "passed",
+    "duration_seconds": 10.035,
+    "cases": 1,
+    "assertions": [
+      "page loading",
+      "header idle label",
+      "load more invokes action once",
+      "loading is disabled",
+      "retry invokes action once",
+      "end is disabled and does not request"
+    ],
+    "mode": "Reduce Motion static fallback, idle refresh header; no backend requests",
+    "xcresult": "/tmp/NumieNativeOnlyQA2/Logs/Test/Test-Numie-2026.12.07_16-55-27-+0800.xcresult"
+  },
+  "visual_review": "passed: page/header/footer share coral-rose meeting spark",
+  "pending": [
+    "Physical-device pull-to-refresh and motion review; full App UI regression not run in this batch"
+  ],
+  "normal_simulator_install": "passed; existing data and session retained"
+}

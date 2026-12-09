@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-07",
+  "architecture": "fixed navigation + UITableView; tableHeaderView contains 2 horizontal UICollectionViews",
+  "ui_validation": {
+    "upcoming_horizontal_from_cell": "passed",
+    "vertical_from_upcoming_cell": "passed",
+    "groups_horizontal_from_cell": "passed",
+    "vertical_from_group_cell": "passed",
+    "vertical_from_table_cell": "passed",
+    "fixed_navigation_during_all_drags": "passed",
+    "drag_without_navigation": "passed",
+    "event_collection_cell_selection": "passed",
+    "group_collection_cell_selection": "passed",
+    "table_row_selection": "passed",
+    "profile_navigation_after_scroll": "passed",
+    "refresh_during_navigation_button_press": "passed (separate targeted UI run)"
+  },
+  "build_install_launch": "normal simulator, current project target, passed",
+  "resources": "41 native routes; 36 original images; no Web frontend",
+  "database_change": false,
+  "scope": "isolated QA simulator / numie_test; physical-device testing pending"
+}

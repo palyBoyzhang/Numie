@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS group_join_requests(group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,user_id INTEGER NOT NULL REFERENCES users(id),status VARCHAR(20) NOT NULL,created_at VARCHAR(40) NOT NULL,updated_at VARCHAR(40) NOT NULL,PRIMARY KEY(group_id,user_id));
+CREATE TABLE IF NOT EXISTS group_invitations(group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,user_id INTEGER NOT NULL REFERENCES users(id),sender_id INTEGER REFERENCES users(id),status VARCHAR(20) NOT NULL,expires_at BIGINT NOT NULL,created_at VARCHAR(40) NOT NULL,updated_at VARCHAR(40) NOT NULL,PRIMARY KEY(group_id,user_id));
+INSERT OR IGNORE INTO schema_migrations(version) VALUES(15);

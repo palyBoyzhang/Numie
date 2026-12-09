@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS live_comments(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,room_id BIGINT UNSIGNED NOT NULL,user_id BIGINT UNSIGNED NOT NULL,client_id VARCHAR(36) NOT NULL,text VARCHAR(200) NOT NULL,created_at VARCHAR(40) NOT NULL,hidden_at VARCHAR(40),UNIQUE KEY live_comment_client(user_id,client_id),KEY live_comments_room(room_id,id),FOREIGN KEY(room_id) REFERENCES live_rooms(id) ON DELETE CASCADE,FOREIGN KEY(user_id) REFERENCES users(id)) ENGINE=InnoDB;
+INSERT IGNORE INTO schema_migrations(version) VALUES(19);

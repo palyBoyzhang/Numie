@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-07",
+  "native_ui": {
+    "member_remove_ban_lift_transfer": "passed",
+    "former_organizer_loses_controls": "passed",
+    "guest_null_owner_group_controls": "passed"
+  },
+  "backend": {
+    "passed": 32,
+    "skipped_default": 12,
+    "failed": 0,
+    "real_mysql_group_management": "passed",
+    "cover_copy_failure_rollback": "passed",
+    "former_organizer_deletion_keeps_new_group_cover": "passed",
+    "registration_and_waitlist_restrictions": "passed",
+    "existing_ticket_preservation": "passed"
+  },
+  "admin": "build and Chinese browser ban/lift/transfer workflows passed",
+  "normal_runtime": {
+    "schema": 13,
+    "native_routes": 40,
+    "resource_integrity": "40 native routes, 36 original image resources, no bundled Web frontend",
+    "build_install_launch": "passed; existing data retained",
+    "health": 200,
+    "admin": 200,
+    "unauthenticated_group_manage": 401,
+    "unauthenticated_admin_management": 401,
+    "retired_app": 404
+  },
+  "scope": [
+    "group organizer/admin only",
+    "existing active unrestricted member required for transfer",
+    "group and all group events transferred",
+    "former organizer remains member",
+    "referenced uploaded covers copied; other groups keep originals",
+    "existing tickets and chats retained"
+  ],
+  "limitations": [
+    "Group invitations, join approval and additional organizer roles remain pending",
+    "Physical-device and full-app accessibility regression remain pending"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-07",
+  "native_ui": {
+    "legal": "passed",
+    "comment_photo_report": "passed after test waits for pop transition",
+    "settings_feedback_privacy": "passed"
+  },
+  "backend": {
+    "passed": 28,
+    "skipped_default": 9,
+    "failed": 0,
+    "real_mysql_content": "passed in numie_test"
+  },
+  "admin": "build and browser workflows including review/hide passed",
+  "normal_runtime": {
+    "database": "numie_prod",
+    "schema": 10,
+    "build_install_launch": "passed; existing App data preserved",
+    "health": 200,
+    "admin": 200,
+    "bootstrap": 200,
+    "event_content": 200,
+    "retired_app": 404
+  },
+  "resource_integrity": "35 native routes; 36 image resources and 2 complete legal documents; no bundled Web frontend",
+  "limitations": [
+    "Physical-device and full-app regression pending",
+    "Apple production credentials and Apple-only account deletion reauthorization remain pending",
+    "SMTP not connected as requested"
+  ]
+}

@@ -1,0 +1,12 @@
+node_modules/
+.env
+PRIVATE-HANDOFF.md
+.DS_Store
+coverage/
+npm-debug.log*
+.env.*
+!.env.example
+!.env.production.example
+*.p8
+private/*
+!private/README.md

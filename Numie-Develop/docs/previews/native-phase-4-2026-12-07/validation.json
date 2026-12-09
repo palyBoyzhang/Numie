@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-07",
+  "scope": "Objective-C/UIKit native migration phase 4",
+  "native_route_count": 27,
+  "total_route_count": 31,
+  "ui": {
+    "passed_distinct_scenarios": 7,
+    "cases": [
+      "testNativeCommunityCreateEditAndDraft",
+      "testNativeCommunityBookingAndTicket",
+      "testNativeCommunityDraftGuard",
+      "testNativeHeaderRefreshDuringPress",
+      "testCommunityPublishingAndNotifications",
+      "testNativeCommunityCancellation",
+      "testNativeManagementDataSync"
+    ],
+    "runs": [
+      "/tmp/numie-native-phase4-ui-final.log",
+      "/tmp/numie-native-phase4-integration-ui.log"
+    ],
+    "notes": [
+      "Cancellation first run used an incorrect attendees assertion; corrected to the API count field and passed the separate retest.",
+      "Earlier registration modal-to-success navigation issue fixed; booking/ticket/PDF regression passed twice.",
+      "Earlier Home refresh could replace the New group touch target; retained header controls and disabled delayed content touches; creation and press-during-refresh retests passed."
+    ]
+  },
+  "backend": {
+    "passed": 24,
+    "skipped": 6,
+    "failed": 0,
+    "log": "/tmp/numie-native-phase4-backend-final.log"
+  },
+  "mysql": {
+    "community_flow": "passed",
+    "admin_integration": "passed",
+    "logs": [
+      "/tmp/numie-native-phase4-mysql-final.log",
+      "/tmp/numie-native-phase4-admin-mysql.log"
+    ],
+    "database": "numie_test"
+  },
+  "normal_runtime": {
+    "build": "passed",
+    "installed_and_launched": true,
+    "reset_app_data": false,
+    "health": 200,
+    "bootstrap": 200,
+    "admin": 200,
+    "unauthenticated_members": 401,
+    "api_port": 3401,
+    "server_log": "/tmp/numie-native-phase4-normal-server.log"
+  },
+  "remaining_legacy_routes": [
+    "live",
+    "messages",
+    "chat",
+    "settings"
+  ],
+  "limitations": [
+    "iOS simulator only; physical-device, accessibility and full-app regression pending",
+    "Paid event charging, waitlist and QR check-in are not implemented",
+    "Existing photos/comments are displayed; posting is not added in this batch",
+    "Members/attendees endpoints return at most 100 people"
+  ]
+}

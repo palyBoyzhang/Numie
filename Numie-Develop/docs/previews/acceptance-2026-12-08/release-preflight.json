@@ -1,0 +1,46 @@
+{
+  "ready": false,
+  "checks": [
+    {
+      "check": "api_https",
+      "passed": false,
+      "detail": "Release API must use the deployed public HTTPS origin; no localhost or placeholder."
+    },
+    {
+      "check": "bundle_identity",
+      "passed": false,
+      "detail": "App identity must agree with the confirmed Apple App ID and server client ID."
+    },
+    {
+      "check": "permission_descriptions",
+      "passed": true,
+      "detail": "Camera, microphone, photos and both supported calendar permission paths have descriptions."
+    },
+    {
+      "check": "privacy_manifest",
+      "passed": true,
+      "detail": "Bundle must contain the reviewed data inventory and API declarations."
+    },
+    {
+      "check": "app_icon",
+      "passed": false,
+      "detail": "Provide the approved default App Store icon; an empty asset slot is not an icon."
+    },
+    {
+      "check": "store_review_destination",
+      "passed": false,
+      "detail": "User-requested App Store review link still needs the numeric App Apple ID."
+    },
+    {
+      "check": "purchase_authenticity",
+      "passed": false,
+      "detail": "Current client-reported purchase flow does not prove Apple payment authenticity; retained by request."
+    }
+  ],
+  "manual": [
+    "Apple login and Sandbox StoreKit 1 on a signed device",
+    "Production email delivery and APNs",
+    "Backup restoration, HTTPS routing and process supervision",
+    "App Store privacy answers, content licenses and device accessibility review"
+  ]
+}

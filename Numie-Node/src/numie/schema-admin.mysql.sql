@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS admin_accounts(id BIGINT UNSIGNED PRIMARY KEY,username VARCHAR(80) NOT NULL UNIQUE,password_hash VARCHAR(255) NOT NULL,created_at VARCHAR(40) NOT NULL) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS admin_sessions(token_hash CHAR(64) PRIMARY KEY,admin_id BIGINT UNSIGNED NOT NULL,expires_at BIGINT NOT NULL,INDEX admin_session_expiry(expires_at),FOREIGN KEY(admin_id) REFERENCES admin_accounts(id)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS moderation_states(entity_type VARCHAR(20) NOT NULL,entity_id BIGINT UNSIGNED NOT NULL,status VARCHAR(20) NOT NULL,reason VARCHAR(500) NOT NULL,updated_at VARCHAR(40) NOT NULL,PRIMARY KEY(entity_type,entity_id)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS admin_audit(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,admin_id BIGINT UNSIGNED NOT NULL,action VARCHAR(80) NOT NULL,entity_type VARCHAR(30) NOT NULL,entity_id VARCHAR(128) NOT NULL,detail_json JSON NOT NULL,created_at VARCHAR(40) NOT NULL,INDEX admin_audit_time(created_at),FOREIGN KEY(admin_id) REFERENCES admin_accounts(id)) ENGINE=InnoDB;
+INSERT IGNORE INTO schema_migrations(version) VALUES(6);

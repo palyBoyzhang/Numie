@@ -1,0 +1,62 @@
+CREATE TABLE IF NOT EXISTS schema_migrations (version INTEGER PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT UNIQUE COLLATE NOCASE,
+  password_hash TEXT NOT NULL,
+  profile_json TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+CREATE TABLE IF NOT EXISTS groups (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  owner_id INTEGER REFERENCES users(id),
+  name TEXT NOT NULL UNIQUE,
+  cover INTEGER NOT NULL DEFAULT 2,
+  description TEXT NOT NULL DEFAULT '',
+  city TEXT NOT NULL DEFAULT '',
+  fixture INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS group_members (
+  group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  role TEXT NOT NULL DEFAULT 'member' CHECK(role IN ('owner','member')),
+  PRIMARY KEY(group_id,user_id)
+);
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  group_id INTEGER NOT NULL REFERENCES groups(id),
+  host_id INTEGER REFERENCES users(id),
+  title TEXT NOT NULL,
+  cover INTEGER NOT NULL DEFAULT 3,
+  date TEXT NOT NULL,
+  time TEXT NOT NULL,
+  location TEXT NOT NULL,
+  category TEXT NOT NULL,
+  description TEXT NOT NULL,
+  capacity INTEGER NOT NULL DEFAULT 100 CHECK(capacity > 0),
+  fixture INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS registrations (
+  event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  guests INTEGER NOT NULL CHECK(guests BETWEEN 0 AND 3),
+  ticket_id TEXT NOT NULL UNIQUE,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY(event_id,user_id)
+);
+CREATE TABLE IF NOT EXISTS favorites (
+  event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  PRIMARY KEY(event_id,user_id)
+);
+INSERT OR IGNORE INTO schema_migrations(version) VALUES(1);
+CREATE TABLE IF NOT EXISTS user_drafts (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  draft_json TEXT NOT NULL
+);
+INSERT OR IGNORE INTO schema_migrations(version) VALUES(2);

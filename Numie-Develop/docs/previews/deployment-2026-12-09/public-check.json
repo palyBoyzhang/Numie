@@ -1,0 +1,19 @@
+{
+  "login": true,
+  "profile": true,
+  "bootstrap": true,
+  "events": 18,
+  "notifications": true,
+  "wallet": true,
+  "liveRooms": 7,
+  "admin": true,
+  "adminLogin": true,
+  "adminUserList": true,
+  "restoreCheck": {
+    "users": 11,
+    "events": 18,
+    "schema": 20
+  },
+  "publicHttpsPort": 443,
+  "database": "numie_prod_live"
+}

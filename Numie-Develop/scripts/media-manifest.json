@@ -1,0 +1,185 @@
+{
+  "source": "Numie-Interactive-Overview-2026-11-05.zip",
+  "assets": [
+    {
+      "path": "numie/cover-01.webp",
+      "bytes": 284894,
+      "sha256": "74309cdfe9a844e0b2a90f2a9e39c4c945d24b80e11f8046f94547bb32ad93b4"
+    },
+    {
+      "path": "numie/cover-02.webp",
+      "bytes": 431200,
+      "sha256": "0c689f20c2e1354b4da75dcdb6b59aebd6f56c239832768b88d5305f1c6519f8"
+    },
+    {
+      "path": "numie/cover-03.webp",
+      "bytes": 408850,
+      "sha256": "6d24dd1d34f1e48ca1b4a14b2a16feeb683240169b3189d419f08058bcef5049"
+    },
+    {
+      "path": "numie/cover-04.webp",
+      "bytes": 424294,
+      "sha256": "70635e4fb4e51310b40f9f0d0015e342197df3b91f296ebaddd4ac1fb2c5552c"
+    },
+    {
+      "path": "numie/cover-05.webp",
+      "bytes": 132624,
+      "sha256": "930956b6dc62861b64b04d993a70a75dfc0a02c59285ad610912f9659e6131fa"
+    },
+    {
+      "path": "numie/cover-06.webp",
+      "bytes": 146424,
+      "sha256": "1919cc0a44db87b50d8bf03e1230d320339314c3628d9a77f021a32c99cb2ddd"
+    },
+    {
+      "path": "numie/cover-07.webp",
+      "bytes": 236742,
+      "sha256": "ed139b662b64bd69f767cbb62377d0d7c75ab31c0b65fa0a2c6ae52582747f4d"
+    },
+    {
+      "path": "numie/cover-08.webp",
+      "bytes": 236742,
+      "sha256": "ed139b662b64bd69f767cbb62377d0d7c75ab31c0b65fa0a2c6ae52582747f4d"
+    },
+    {
+      "path": "numie/cover-09.webp",
+      "bytes": 331412,
+      "sha256": "1c9b90144cada9b842a8b5e450886fdfad3b10825e8c5e3caca7205cf0d19173"
+    },
+    {
+      "path": "numie/cover-10.webp",
+      "bytes": 163596,
+      "sha256": "56aae9242b41f7560e13e94aff2506160661eb1b8c5eebf9d2c566969ffd4d45"
+    },
+    {
+      "path": "numie/cover-11.webp",
+      "bytes": 221130,
+      "sha256": "331ab6d8640fa6debe9b3a70c46b0059db76fcc24b0c9485ebf72782f953cdb0"
+    },
+    {
+      "path": "numie/cover-12.webp",
+      "bytes": 135588,
+      "sha256": "b00844432798d431c0061186613fee1e98ee99d206ded619209cbbe450346257"
+    },
+    {
+      "path": "numie/cover-13.webp",
+      "bytes": 69634,
+      "sha256": "9ada07859fdd9dc8b43cf4b3e472c422b330d1e0747a62db0dfbd547dfe9e393"
+    },
+    {
+      "path": "numie/cover-14.webp",
+      "bytes": 333326,
+      "sha256": "22898a4d14b72b7a8cc5350e07a9edfe245b20be23bfae531501ded34fde0890"
+    },
+    {
+      "path": "numie/cover-15.webp",
+      "bytes": 187060,
+      "sha256": "f3da8d4b4e1f1bdf89f5b444ad0cea220bbc2298b02478b5ba7083538ada42ac"
+    },
+    {
+      "path": "numie/portrait-01.webp",
+      "bytes": 159296,
+      "sha256": "0791a7381da8ba0450723447bf654955c971aaca130d8985e1a7e12cb81d97f5"
+    },
+    {
+      "path": "numie/portrait-02.webp",
+      "bytes": 53988,
+      "sha256": "144008ac360b5c949b5848ffd6fc160f995b4504e7e3b6196d5bbce90a4608c2"
+    },
+    {
+      "path": "numie/portrait-03.webp",
+      "bytes": 168124,
+      "sha256": "beb41ee677c46bf7fadc57a1ed22ea4fb51bf08f16da8760eca3a77ee60df54c"
+    },
+    {
+      "path": "numie/portrait-04.webp",
+      "bytes": 131990,
+      "sha256": "9d84cd9465d778716409ba3198d94bf90f1f85691c9d5891caf0aedb90128123"
+    },
+    {
+      "path": "numie/portrait-05.webp",
+      "bytes": 209734,
+      "sha256": "a82c3e03d464caf833537b2a2b32f1e456e6a38432081fa34a3dc0daf1f24513"
+    },
+    {
+      "path": "numie/portrait-06.webp",
+      "bytes": 183350,
+      "sha256": "d88de86ffbbe5861ae532c635e7978cf457a06eb68d1a15c833ae68171225538"
+    },
+    {
+      "path": "numie/portrait-07.webp",
+      "bytes": 80798,
+      "sha256": "a21457f43b807da0d1c688c8561b9fd8042c3b95337d91d7f2f0f015ce1a277f"
+    },
+    {
+      "path": "numie/portrait-08.webp",
+      "bytes": 77844,
+      "sha256": "80bbec8d63b1b7b9b362cbc4f2397b05607b27f700dce9bf880f5fdd815336a1"
+    },
+    {
+      "path": "numie/portrait-09.webp",
+      "bytes": 78282,
+      "sha256": "25cb3b337cfdecee45008ad76b529088b5175f53639289a214e5d3f45306e360"
+    },
+    {
+      "path": "numie/portrait-10.webp",
+      "bytes": 133494,
+      "sha256": "203fbf1216e83191e8927307be4836cb33a413e9a680c3d5d29b3120d32401c1"
+    },
+    {
+      "path": "numie/portrait-11.webp",
+      "bytes": 74798,
+      "sha256": "f4465206fa5554f2d95bdac2194f573c3425f49af21b716ea8f250a53ec61ef4"
+    },
+    {
+      "path": "numie/portrait-12.webp",
+      "bytes": 104082,
+      "sha256": "52d934079b05d768221fdf99abb8b5a4cb4c7732ca2c7963ee2337e964829c42"
+    },
+    {
+      "path": "numie/portrait-13.webp",
+      "bytes": 97440,
+      "sha256": "8ae84d58ad2306f367dea12358046f6cb65714c65ade790d6095ee4f0336dffa"
+    },
+    {
+      "path": "numie/portrait-14.webp",
+      "bytes": 63238,
+      "sha256": "6fc2587614d451353f507b3cb812c29e526842022ab9fca01677d4f02c6c0bb4"
+    },
+    {
+      "path": "numie/portrait-15.webp",
+      "bytes": 50654,
+      "sha256": "b3514fa2bf51b83ee91aa941161a162163882fb157a73c146f8ac8fff30a29c9"
+    },
+    {
+      "path": "numie/portrait-16.webp",
+      "bytes": 143244,
+      "sha256": "6dacdac81c2cf8684cd61c7ead70cff62abf8c72267e4f56200508422b457faf"
+    },
+    {
+      "path": "numie/portrait-17.webp",
+      "bytes": 85206,
+      "sha256": "de5d784b8e0f4f9d56df57bede9c3565752f592167f7cb2b213a78e565e71ed8"
+    },
+    {
+      "path": "numie/portrait-18.webp",
+      "bytes": 96302,
+      "sha256": "da1097bfe891778ab6e20a692184fd8e524434fe45474d6903fe5ff9355b672b"
+    },
+    {
+      "path": "numie/coin-star.png",
+      "bytes": 214164,
+      "sha256": "1df0629e8d4a367c994a8729471f5eb9931444305a8d99ef3c8463ffbd4a90cb"
+    },
+    {
+      "path": "meetup/welcome.webp",
+      "bytes": 106660,
+      "sha256": "32ccae8f67dafb09e2bd718d7c6b6257670cd38b65995b3aecb7911b4f556720"
+    },
+    {
+      "path": "meetup/empty-events.webp",
+      "bytes": 30544,
+      "sha256": "d8b69ea156c1dec01f94ce93c9dc3d48670bd58f6af322a98368c3c6963c3713"
+    }
+  ]
+}

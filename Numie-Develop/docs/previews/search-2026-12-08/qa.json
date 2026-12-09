@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-08",
+  "layout": "Search nav fixed; grouped Events/Groups segment; icon/outline query and location fields; five wrapping emoji topics; popular location rows with selected checkmark; inline Show results button",
+  "topics": [
+    "Social Activities",
+    "Reading",
+    "Hiking",
+    "Coffee and Tea Socials",
+    "New In Town"
+  ],
+  "popular_locations": [
+    "New York, NY",
+    "San Francisco, CA",
+    "Los Angeles, CA"
+  ],
+  "behavior": "Selection edits local search criteria; submit applies query/city/type and explicitly refreshes existing backend snapshot once; free city input/clear preserved; cancelled edits do not change Explore",
+  "touch": "Compact visual topic pills have 44-point control frames and shared cancel-on-scroll behavior",
+  "tests": [
+    "Regular and small testNativeSearchPageDesign passed: 3+2 topic layout, city selection, event/group results",
+    "testNativeExploreSearchFiltersAndFavorite passed: search, categories, period, filters and saved event API"
+  ],
+  "layout_adjustment": "Small-screen topic padding reduced to keep Social Activities / Reading / Hiking in the first row"
+}

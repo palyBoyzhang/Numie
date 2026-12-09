@@ -1,0 +1,1184 @@
+{
+  "date": "2026-12-08",
+  "architecture": "Objective-C / UIKit / MVVM / Coordinator / Repository",
+  "native_routes": [
+    "home",
+    "notifications",
+    "profile",
+    "welcome",
+    "login",
+    "onboarding",
+    "profileEdit",
+    "profileAccount",
+    "profileField",
+    "profileInterestsEdit",
+    "profilePhoto",
+    "profileGroups",
+    "profileInterests",
+    "profileRSVPs",
+    "friends",
+    "myFriends",
+    "person",
+    "explore",
+    "filters",
+    "createGroup",
+    "event",
+    "registration",
+    "registered",
+    "group",
+    "create",
+    "attendees",
+    "ticket",
+    "live",
+    "messages",
+    "chat",
+    "settings",
+    "accountSecurity",
+    "legal",
+    "eventContent",
+    "composeContent",
+    "archive",
+    "calendar",
+    "waitlist",
+    "admissions",
+    "groupManagement",
+    "dataExport",
+    "groupAccess",
+    "groupWelcome",
+    "blockedGroups",
+    "completeProfile",
+    "blockedEvents",
+    "liveRoom",
+    "wallet",
+    "settingsDetail",
+    "callPreview",
+    "groupEvents"
+  ],
+  "rollout_configuration": "Numie-App/Numie/Navigation/NMRouter.m: unconditional native routes",
+  "routes": [
+    {
+      "route": "welcome",
+      "implementation": "native",
+      "controller": "NMWelcomeViewController",
+      "phase": 2
+    },
+    {
+      "route": "login",
+      "implementation": "native",
+      "controller": "NMLoginViewController",
+      "phase": 2
+    },
+    {
+      "route": "onboarding",
+      "implementation": "native",
+      "controller": "NMRegistrationViewController",
+      "phase": 2
+    },
+    {
+      "route": "createGroup",
+      "implementation": "native",
+      "controller": "NMCommunityEditorViewController",
+      "phase": 4
+    },
+    {
+      "route": "home",
+      "implementation": "native",
+      "controller": "NMHomeViewController",
+      "phase": 1
+    },
+    {
+      "route": "explore",
+      "implementation": "native",
+      "controller": "NMExploreViewController",
+      "phase": 3
+    },
+    {
+      "route": "filters",
+      "implementation": "native",
+      "controller": "NMExploreFiltersViewController",
+      "phase": 3
+    },
+    {
+      "route": "live",
+      "implementation": "native",
+      "controller": "NMLiveViewController",
+      "phase": 5
+    },
+    {
+      "route": "friends",
+      "implementation": "native",
+      "controller": "NMFriendsViewController",
+      "phase": 3
+    },
+    {
+      "route": "myFriends",
+      "implementation": "native",
+      "controller": "NMConnectionsViewController",
+      "phase": 3
+    },
+    {
+      "route": "messages",
+      "implementation": "native",
+      "controller": "NMInboxViewController",
+      "phase": 5
+    },
+    {
+      "route": "event",
+      "implementation": "native",
+      "controller": "NMEventViewController",
+      "phase": 4
+    },
+    {
+      "route": "registration",
+      "implementation": "native",
+      "controller": "NMEventRegistrationViewController",
+      "phase": 4
+    },
+    {
+      "route": "registered",
+      "implementation": "native",
+      "controller": "NMRegisteredViewController",
+      "phase": 4
+    },
+    {
+      "route": "group",
+      "implementation": "native",
+      "controller": "NMGroupViewController",
+      "phase": 4
+    },
+    {
+      "route": "person",
+      "implementation": "native",
+      "controller": "NMPersonViewController",
+      "phase": 3
+    },
+    {
+      "route": "chat",
+      "implementation": "native",
+      "controller": "NMChatViewController",
+      "phase": 5
+    },
+    {
+      "route": "profile",
+      "implementation": "native",
+      "controller": "NMProfileViewController",
+      "phase": 1
+    },
+    {
+      "route": "profileEdit",
+      "implementation": "native",
+      "controller": "NMProfileEditViewController",
+      "phase": 2
+    },
+    {
+      "route": "profileGroups",
+      "implementation": "native",
+      "controller": "NMProfileCollectionViewController",
+      "phase": 2
+    },
+    {
+      "route": "profileInterests",
+      "implementation": "native",
+      "controller": "NMProfileCollectionViewController",
+      "phase": 2
+    },
+    {
+      "route": "profileRSVPs",
+      "implementation": "native",
+      "controller": "NMProfileCollectionViewController",
+      "phase": 2
+    },
+    {
+      "route": "profileInterestsEdit",
+      "implementation": "native",
+      "controller": "NMProfileEditorViewController",
+      "phase": 2
+    },
+    {
+      "route": "profileField",
+      "implementation": "native",
+      "controller": "NMProfileEditorViewController",
+      "phase": 2
+    },
+    {
+      "route": "profileAccount",
+      "implementation": "native",
+      "controller": "NMProfileEditorViewController",
+      "phase": 2
+    },
+    {
+      "route": "profilePhoto",
+      "implementation": "native",
+      "controller": "NMProfilePhotoViewController",
+      "phase": 2
+    },
+    {
+      "route": "settings",
+      "implementation": "native",
+      "controller": "NMSettingsViewController",
+      "phase": 5
+    },
+    {
+      "route": "create",
+      "implementation": "native",
+      "controller": "NMCommunityEditorViewController",
+      "phase": 4
+    },
+    {
+      "route": "attendees",
+      "implementation": "native",
+      "controller": "NMCommunityPeopleViewController",
+      "phase": 4
+    },
+    {
+      "route": "notifications",
+      "implementation": "native",
+      "controller": "NMNotificationsViewController",
+      "phase": 1
+    },
+    {
+      "route": "ticket",
+      "implementation": "native",
+      "controller": "NMTicketViewController",
+      "phase": 4
+    },
+    {
+      "route": "accountSecurity",
+      "implementation": "native",
+      "controller": "NMAccountSecurityViewController",
+      "phase": "account-security"
+    },
+    {
+      "route": "legal",
+      "implementation": "native",
+      "controller": "NMLegalViewController",
+      "phase": "legal"
+    },
+    {
+      "route": "eventContent",
+      "implementation": "native",
+      "controller": "NMEventContentViewController",
+      "phase": "community-content"
+    },
+    {
+      "route": "composeContent",
+      "implementation": "native",
+      "controller": "NMContentComposerViewController",
+      "phase": "community-content"
+    },
+    {
+      "route": "archive",
+      "implementation": "native",
+      "controller": "NMInboxViewController",
+      "phase": "message-archive"
+    },
+    {
+      "route": "calendar",
+      "implementation": "native",
+      "controller": "NMCalendarViewController",
+      "phase": "calendar"
+    },
+    {
+      "route": "waitlist",
+      "implementation": "native",
+      "controller": "NMWaitlistViewController",
+      "phase": "event-admission"
+    },
+    {
+      "route": "admissions",
+      "implementation": "native",
+      "controller": "NMAdmissionViewController",
+      "phase": "event-admission"
+    },
+    {
+      "route": "groupManagement",
+      "implementation": "native",
+      "controller": "NMGroupManagementViewController",
+      "phase": "group-management"
+    },
+    {
+      "route": "dataExport",
+      "implementation": "native",
+      "controller": "NMDataExportViewController",
+      "phase": 8
+    },
+    {
+      "route": "groupAccess",
+      "implementation": "native",
+      "controller": "NMGroupAccessViewController",
+      "phase": 9
+    },
+    {
+      "route": "groupWelcome",
+      "implementation": "native",
+      "controller": "NMGroupWelcomeViewController",
+      "phase": "group-welcome"
+    },
+    {
+      "route": "blockedGroups",
+      "implementation": "native",
+      "controller": "NMBlockedGroupsViewController",
+      "phase": "group-actions"
+    },
+    {
+      "route": "completeProfile",
+      "implementation": "native",
+      "controller": "NMRegistrationViewController",
+      "phase": 2
+    },
+    {
+      "route": "blockedEvents",
+      "implementation": "native",
+      "controller": "NMBlockedEventsViewController",
+      "phase": 2
+    },
+    {
+      "route": "liveRoom",
+      "implementation": "native",
+      "controller": "NMLiveVideoViewController",
+      "phase": 6
+    },
+    {
+      "route": "wallet",
+      "status": "native",
+      "controller": "NMCoinsViewController"
+    },
+    {
+      "route": "settingsDetail",
+      "status": "native",
+      "controller": "NMSettingsDetailViewController"
+    },
+    {
+      "route": "callPreview",
+      "status": "native",
+      "controller": "NMCallPreviewViewController"
+    },
+    {
+      "route": "groupEvents",
+      "status": "native",
+      "controller": "NMGroupEventsViewController"
+    }
+  ],
+  "design_business_gaps": [
+    "APNs system push",
+    "Audio/video calls and live streaming",
+    "Paid event and group coin charging rules"
+  ],
+  "database_change_required_for_phase_1": false,
+  "foundation_status": "baseline_implemented",
+  "next_phase": "Adult eligibility consistency and Apple profile completion",
+  "validation": {
+    "native_hybrid_profile_sync": "passed",
+    "native_session_expiry_and_guest_isolation": "passed",
+    "legacy_loading_cancel": "passed",
+    "draft_and_chat_keyboard": "passed",
+    "header_refresh_during_press": "passed",
+    "home_navigation_five_rounds_center_and_edge": "passed",
+    "login_restore": "passed_on_retest",
+    "profile_keyboard_fixed_header": "passed",
+    "device_scope": "iOS Simulator; physical-device and full-app regression pending",
+    "native_auth_registration_profile": "passed: 12 distinct targeted UI scenarios across isolated runs",
+    "phase_2_gradient_icon_visual_check": "passed",
+    "phase_3_native_social_explore": "passed: 5 targeted UI scenarios, 24 backend tests, 2 real MySQL integrations",
+    "phase_3_fast_search_during_refresh": "passed: 3 consecutive open/back rounds",
+    "phase_3_management_to_native": "passed: create, edit and hide event; edit public profile",
+    "phase_4_core_native": "passed: create/edit event, cover preset, cancel event, draft guard, booking with guests, real ticket and PDF, refresh during press",
+    "phase_4_backend": "passed: 24 backend tests, 6 skipped by default; separate real MySQL community workflow passed",
+    "phase_4_integration_ui": "passed: album cover upload/publish/notifications; registration cancellation; management create/edit/hide/profile sync",
+    "phase_4_normal_runtime": "build/install/launch passed; normal health, bootstrap and admin 200; members requires auth 401",
+    "phase_5_native": "passed: 4 distinct UI scenarios; final 3 visual/interaction retests passed",
+    "phase_5_backend": "passed: 25 backend tests, 7 skipped by default; separate real MySQL communication flow passed",
+    "phase_5_normal_runtime": "build/install/launch passed; health, admin and live catalog 200; unauthenticated inbox 401; original app data retained",
+    "native_only_cleanup": "passed: 31 native routes, 36 original media files, source/bundle integrity, no WebKit link, 5 UI scenarios, 26 backend tests (7 skipped), admin browser smoke, normal build/install/launch",
+    "account_security": "passed: 2 native UI scenarios, 27 backend tests (8 skipped), real MySQL security flow and admin browser smoke",
+    "legal_documents": "passed: welcome Terms/Privacy full text, effective date, contact email, scroll/back; settings privacy entry; no WebView",
+    "community_content": "passed: native comment/photo/report/feedback flows; 28 backend tests (9 explicit MySQL skips), separate real MySQL content integration, Chinese admin browser review/hide workflow",
+    "community_normal_runtime": "schema 10 migrated; normal build/install/launch; health/admin/bootstrap/content 200; retired /app 404",
+    "conversation_archive": "passed: native swipe/archive/relaunch/unarchive scenario; 28 backend tests (9 explicit MySQL skips), real MySQL communication and account deletion tests, admin browser archive count",
+    "archive_normal_runtime": "schema 11; 36 native routes; source/bundle integrity; normal install/launch and API/admin health checks passed",
+    "calendar": "passed: native plans, system editor save/cancel confirmation, .ics sharing; registration/guests/ticket/PDF regression; 30 backend tests (10 explicit MySQL skips), real MySQL calendar including administrative schedule edits",
+    "calendar_normal_runtime": "37 native routes; resource/bundle integrity; build/install/launch; health/admin/calendar 200, unauthenticated personal calendar 401, retired /app 404",
+    "admissions": "passed: waitlist join/leave/promotion/ticket native flow; organizer manual code/undo/promotion native flow; 31 backend tests (11 default skips), real MySQL admission, Chinese admin browser check-in/undo/promotion",
+    "admission_normal_runtime": "schema 12 migrated; 39 native routes, 36 original media files; normal build/install/launch and API/admin checks passed",
+    "group_management": "passed: 2 native UI scenarios (member removal/restriction/lift/transfer and guest controls); 32 backend tests (12 default skips), real MySQL group management including cover rollback/preservation, Chinese admin browser moderation and transfer",
+    "group_management_normal_runtime": "schema 13 migrated; 40 native routes; source/bundle resource check; normal build/install/launch and API/admin checks passed",
+    "personal_data_export": "33 backend tests passed, 13 skipped by default; separate real MySQL export passed; native identity/ZIP share/revoke UI test passed; Chinese admin search/revoke browser test passed; normal schema 14 build/install/launch/health passed",
+    "home_native_structure": "passed: fixed nav, 2 native collection views, horizontal/vertical drags from cells, native event/group/table selection, header refresh-during-press; normal build/install/launch",
+    "group_access": "34 backend passed, 14 default skipped; real MySQL final passed; 3 targeted native UI scenarios passed; Chinese admin complete browser workflows passed; schema 15 normal API checks/build/install passed",
+    "group_privacy_roles": "35 backend passed, 15 default skipped; real MySQL privacy/media/role flow passed; 3 native feature scenarios plus authenticated photo/comment regression passed; Chinese admin rules/roles browser regression passed",
+    "group_welcome_backend": "passed: SQLite transactional flow and real MySQL flow in numie_test",
+    "group_welcome_admin": "passed: admin build and isolated browser workflows",
+    "group_welcome_native": "passed: owner edit/preview/dirty guard/save; invitation welcome/read/history; direct join/pop to original group; invitation without welcome",
+    "group_welcome_final_backend": "36 passed, 16 skipped, 0 failed",
+    "small_screen_forms": "passed: iPhone SE 3; English birthday/password toggles, login Next focus, long bio/Done/dirty guard/database save, complete registration with persisted profile",
+    "group_actions": "37 backend tests passed, isolated real MySQL passed; native member/report/block/unblock and owner/cancel/dissolve/system-share repeat scenarios passed; Chinese admin regression passed",
+    "adult_eligibility": "39 backend tests passed, 18 default skips; real MySQL age/Apple completion passed; 4 native UI scenarios passed after fixes; admin build/browser smoke and normal API health/build/install passed",
+    "apple_account_safety": "41 backend tests passed, 19 default skips; real MySQL Apple safety passed; Chinese admin build/browser state/retry passed; 3 native UI regressions passed",
+    "apple_authorization_lifecycle": "43 backend tests passed, 20 default skips; real MySQL lifecycle, Apple safety and export suites passed; native credential race tests and 5 native UI scenarios passed; Chinese admin build/browser state checks passed",
+    "export_storage_isolation": "Passed: database namespace isolation, owned legacy migration, repeat migration and missing ZIP detection; real MySQL export and native ZIP share/revoke passed",
+    "notification_options_sheet": "Passed: large iPhone and iPhone SE 3 custom menu, no system alert/sheet, cancel/backdrop/drag, persisted read count, disabled all-read and refresh; normal build passed",
+    "shared_scroll_touch_policy": "Passed small-screen UI checks: drag starting on calendar buttons, profile rows and RSVP images; photo sheet cancel/reopen/PHPicker; notifications sheet regression. Passed Home horizontal/vertical gesture regression.",
+    "event_blocks_backend": "44 default tests passed, 21 environment-gated tests skipped; SQLite event block flow and real MySQL numie_test event blocks passed; backend syntax passed.",
+    "rsvp_event_actions_ui": "Passed native options, block hides visible row, registration retained in backend, Settings recovery restores event and detail navigation.",
+    "home_event_options": "Passed native rail/feed more controls, report composer route, event block persistence and Home horizontal/vertical scrolling regression; normal simulator installed; API health 200.",
+    "live_video_backend": "46 regression tests passed, 22 environment-gated skipped; real MySQL catalog passed; normal seven videos ranged 206, covers 200; repeated import added=0",
+    "live_native_ui": "Passed large and small native UI: default/category/loading, actual video playback, host avatar and first-frame covers; Home classification loading and gestures. Visual evidence accepted in design-qa.md.",
+    "admin_live": "TypeScript/Vite build and SQLite/MySQL admin API passed; browser visual inspection unavailable due browser tool timeout.",
+    "live_loop_comments": "Passed main/small fullscreen loop >10 seconds, no sliders or replay controls, message send/reentry persistence; final main compact header and cached navigation passed",
+    "retry_all_containers": "Main/small table, collection, intrinsic form, full page; normal button dimensions, long copy, callback and loading/empty/error transitions passed",
+    "live_cached_return": "First entry/filter/pull only; no load on pop/tab return; main/small immediate cached return passed"
+  },
+  "database_change_required_for_phase_2": false,
+  "completed_phases": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "database_change_required_for_phase_3": false,
+  "database_change_required_for_phase_4": false,
+  "database_change_required_for_phase_5": false,
+  "message_refresh_policy": "On entry, manual refresh and send only; no polling, sockets or background message fetch",
+  "legacy_frontend_removed": true,
+  "native_media_directory": "Numie-App/Numie/NativeResources/Media",
+  "legacy_hosting_removed": "/app/ returns 404; /admin and /api/v1 remain",
+  "legacy_removal": {
+    "app_web_source_removed": true,
+    "bundled_web_removed": true,
+    "wkwebview_container_removed": true,
+    "bridge_removed": true,
+    "route_fallback_removed": true,
+    "rollout_flags_removed": true,
+    "native_images": 36,
+    "native_resource_path": "Numie-App/Numie/NativeResources/Media",
+    "fonts": "UIKit system fonts; unused browser fonts removed",
+    "backend_admin_preserved": true
+  },
+  "account_security": {
+    "schema": 18,
+    "local_code_response": true,
+    "smtp_connected": false,
+    "production_local_delivery_forbidden": true,
+    "email_verification": true,
+    "password_reset": true,
+    "password_change": true,
+    "deletion_password_or_email_code": true,
+    "apple_no_email_deletion": "Implemented: fresh Apple identity + atomic local deletion/encrypted token revocation outbox"
+  },
+  "legal_documents": {
+    "terms": "Numie-App/Numie/NativeResources/Legal/terms-of-service.txt",
+    "privacy": "Numie-App/Numie/NativeResources/Legal/privacy-policy.txt",
+    "effective_date": "2026-12-07",
+    "support_email": "numieSupport@gmail.com",
+    "entries": [
+      "welcome",
+      "registration final step",
+      "settings"
+    ],
+    "rendering": "Native UITextView; local full text; no web container"
+  },
+  "community_content": {
+    "schema": 10,
+    "comments": "persistent, idempotent, paginated, own deletion",
+    "photos": "native album/camera upload, caption, attendee/organizer publishing, own deletion",
+    "reports": [
+      "user",
+      "event",
+      "group",
+      "comment",
+      "photo"
+    ],
+    "feedback": true,
+    "admin": "Chinese list/search/filter/review; hide/restore content with audit"
+  },
+  "conversation_archive": {
+    "schema": 11,
+    "scope": "per account and contact",
+    "native_entries": [
+      "message header Archive",
+      "swipe actions",
+      "context menu",
+      "Chat options"
+    ],
+    "new_message_policy": "remains archived",
+    "unread_policy": "preserve read state; exclude archived conversations from primary badge",
+    "polling": false
+  },
+  "calendar": {
+    "schema_change": false,
+    "entries": [
+      "event date row",
+      "event options",
+      "registration success",
+      "ticket",
+      "settings personal plans"
+    ],
+    "source": "current server event schedule and registrations",
+    "system_editor": "EventKitUI; user confirms save",
+    "ios_17_plus": "isolated editor without calendar read permission",
+    "ios_16": "legacy calendar permission on explicit add; English usage string",
+    "export": "RFC 5545 .ics via native share sheet",
+    "sync_policy": "independent copy; no automatic changes or cancellations; repeated adds may duplicate",
+    "personal_plans_limit": 200
+  },
+  "admissions": {
+    "schema": 12,
+    "waitlist": "organizer-managed FIFO for free events; no seat reservation or charge",
+    "promotion": "atomic, first eligible party only, capacity checked, ticket and notification persisted",
+    "check_in": "organizer/admin, ticket scoped to event, idempotent, includes guests, undo supported",
+    "queue_cancellation": "notify users and clear requests when event cancels",
+    "native": "waitlist and organizer screens, manual entry, AVFoundation QR scanner",
+    "admin": "Chinese event details admission panel",
+    "camera_validation": "physical device pending"
+  },
+  "group_management": {
+    "schema": 13,
+    "actions": [
+      "search/paginate members",
+      "remove",
+      "restrict rejoin and new bookings",
+      "lift restriction",
+      "transfer ownership"
+    ],
+    "transfer": "group + all group events + copied referenced uploaded covers; former owner remains member",
+    "existing_tickets": "preserved",
+    "public_content": "remains public for restricted users",
+    "notifications": "members and event participants",
+    "admin": "Chinese group details management panel",
+    "guest_controls": "no organizer actions for guest/null-owner groups"
+  },
+  "personal_data_export": {
+    "schema": 14,
+    "native": "Settings / Account security → Download your data; explicit refresh; protected temporary ZIP; iOS share sheet",
+    "contents": "own account/profile/settings, group and event records, messages, notifications, wallet summary, reports, uploaded media; references to other accounts only",
+    "verification": "current password or one-time email code; session + 15-minute download grant",
+    "storage": "Database-namespaced persistent roots with owned legacy-file migration; explicit temporary test directories remain isolated",
+    "limits": "3 copies/day, one active/account, 256 MB media, 50k rows/category, assisted export required for larger accounts",
+    "admin": "Chinese metadata list, search, status filter, pagination, revoke; no file download",
+    "apple_no_email": "Implemented: purpose/session-bound Apple reauthentication; short-lived grant unchanged",
+    "missing_file": "Mark failed with rebuild guidance; existing daily limits retained"
+  },
+  "home_structure": {
+    "navigation": "fixed native header outside UITableView; brand/notifications/avatar do not scroll",
+    "body": "UITableView with tableHeaderView",
+    "header_collections": [
+      "Coming up: horizontally scrolling UICollectionView, reusable event cells",
+      "Your groups: horizontally scrolling UICollectionView, reusable group cells"
+    ],
+    "event_rows": "reusable UITableViewCell; native didSelectRowAtIndexPath",
+    "selection": "native UICollectionView didSelectItemAtIndexPath; no full-card button overlays in Home",
+    "scroll_policy": "button press can yield to drag; native cell highlighting; snapshot rendering deferred while dragging/decelerating",
+    "data": "existing repository/API/snapshot unchanged"
+  },
+  "group_access": {
+    "schema": 15,
+    "policy": "organizer approval; existing members unchanged; default open",
+    "requests": "pending/approve/decline/cancel; 24h decline cooldown",
+    "invitations": "accepted friends only, 7-day expiry, recipient confirmation, revoke; bypass review with organizer consent",
+    "privacy": "only organizer/admin roster; ordinary users own state only; membership restrictions and block checks enforced",
+    "native": "Group → Requests & invitations; native table, segmented lists, switch, alerts, notifications; no polling",
+    "admin": "Chinese group member panel entry, search/pagination, audit",
+    "personal_data": "own requests/invitations exported; account deletion clears related rows"
+  },
+  "group_privacy_roles": {
+    "schema": 16,
+    "public": "group name, cover, city, introduction, member count; basic event summaries",
+    "private": "member roster, discussion/photos, exact event location/details; response allowlists and media authorization",
+    "irreversible": "private cannot return to public, including admin API",
+    "ticket_exception": "existing registrants retain own event/ticket/calendar details, no private roster/discussions",
+    "photo_rule": "valid owned profile avatar or bundled preset required for new requests/approvals/invitation acceptance; existing members retained",
+    "coorganizer": "existing members; review, own-friend invitations, attendance only; no privacy/role/transfer/edit rights",
+    "revocation": "role removal, leave/removal/ban revoke delegated access and pending invitations; rejoining does not restore role",
+    "media": "private photo authorization independent of URL prefix; unpublished images owner/admin only; authenticated native transport, no remote image cache, redirects rejected; admin media gateway uses admin session"
+  },
+  "app_refresh_policy": "No scheduled data refresh anywhere in the native app. Entry, explicit gesture/action, operation result and StoreKit callbacks only. Local OTP countdown and request/UI timeouts do not fetch data.",
+  "loading_components": {
+    "visual": "Numie meeting spark, coral and rose dots",
+    "page": "NMPageStateView / NMLoadingMark",
+    "header": "NMRefreshControl",
+    "pagination": "NMLoadFooterView",
+    "states": [
+      "Loading more…",
+      "Tap to load more",
+      "You’re all caught up",
+      "Couldn’t load more. Tap to retry"
+    ],
+    "reduced_motion": "Static mark",
+    "network_timers": false
+  },
+  "group_welcome": {
+    "storage": "Existing entity_details.group.welcome and recipient-owned notifications; schema 16 unchanged",
+    "limit": 2000,
+    "delivery": "Once per actual membership transition; direct join, approval, accepted invitation; one transaction and group row lock",
+    "configuration": "Owner/admin only; ordinary snapshots and helper responses exclude organizer draft",
+    "history": "Immutable sent body; disabling/editing does not backfill or rewrite; rejoin may receive a new message",
+    "native": "MVVM/Repository editor, preview, dirty guard, full reading, authoritative read count, post-join navigation without duplicate group pages",
+    "admin": "Chinese editor, preview, confirmation, dirty-close protection; group-management audit label",
+    "refresh": "Explicit events only, no timers/polling"
+  },
+  "input_system": {
+    "keyboard": "Shared English Done accessory installed before focus; Return/Next preserved",
+    "caret": "Long text follows insertion point; fixed navigation and system keyboard curve",
+    "limits": "Shared UTF-16 boundary check; composition and deletion supported",
+    "registration": "New Password generation offered after a valid username; manual entry retained",
+    "timers": "No scheduled data refresh added",
+    "small_device": "Dedicated Numie iPhone SE 3rd generation QA"
+  },
+  "review_findings": {
+    "adult_eligibility": "Implemented: shared UTC 18+ date rules, restricted sessions and native first-login profile completion."
+  },
+  "group_actions": {
+    "date_capsule": "Short English date with inset padding; full date retained for accessibility",
+    "menu": "Group detail top-right ellipsis; report/block for others, dissolve for owner",
+    "blocking": "Per-account settings_json.blockedGroups; hide group and events only in own feeds, retain membership and ticket history; native Settings recovery list",
+    "dissolution": "Owner + DISSOLVE confirmation; transactional/idempotent archive, cancel upcoming activities and pending access, keep audit and tickets; admin cannot reactivate",
+    "share": "Single NMSharePresenter around native UIActivityViewController; shared loading until presentation completion; two-frame UI preparation, no network timers; adaptive dismissal handling"
+  },
+  "adult_eligibility": {
+    "minimum_age": 18,
+    "date_rule": "Gregorian UTC calendar day; inclusive 18th birthday; Feb 29 reaches 18 on Mar 1 in a non-leap year",
+    "storage": "Existing users.profile_json; no migration or DOB backfill",
+    "required_fields": [
+      "name",
+      "birthdate",
+      "gender",
+      "city",
+      "interests"
+    ],
+    "apple": "Verified identity creates a restricted session, then native profile completion updates the same account; repeat sign-in retains profile",
+    "legacy": "Missing/invalid profile requires completion; recorded minors cannot self-replace DOB via onboarding",
+    "server": "Restricted snapshots and PROFILE_COMPLETION_REQUIRED on business APIs; account safety/deletion/export retain existing verification",
+    "native": "Startup fresh bootstrap, retry/logout on error, shared five-step form, snapshot changes and business 403 return to gate",
+    "admin": "Chinese eligibility status; adult DOB validation; explicit clear persists",
+    "refresh": "No scheduled refresh",
+    "apple_live_configuration": "APPLE_SIGNIN_CLIENT_ID configurable; local aligned to com.zww.app.cn.com; developer keys and live-device Apple verification pending"
+  },
+  "apple_account_safety": {
+    "schema": 17,
+    "proof": "5-minute, single-use, account/session/subject/credential/purpose bound",
+    "native": "Shared NMAppleSignIn reauthentication; no profile/email scopes; secret proof in memory only",
+    "export": "Apple proof accepted for create and reauthorization; no mailbox or password required",
+    "deletion": "Encrypted revocation outbox committed with local deletion; startup/action/admin retries; no timer",
+    "key": "Persistent 32-byte AES-256-GCM key, private and ignored; backup with database",
+    "admin": "Chinese user-detail status and explicit retry, secret-free API with audit",
+    "legacy_password_deletion": "Local deletion preserved; authorization_required recorded if fresh Apple token unavailable",
+    "live_test": "Developer configuration still required; no mock identity in production"
+  },
+  "apple_authorization_lifecycle": {
+    "schema": 18,
+    "native": "Event-driven credential state monitor; Apple sessions only; account-switch generation guards; errors do not revoke sessions",
+    "server": "Apple JWKS signature/issuer/audience validation, hashed jti receipts, timestamp ordering, no raw JWT logs",
+    "session_origin": "Apple/password for new sessions; legacy unknown, expired conservatively only on verified revocation",
+    "account_data": "Retained on Apple account changes; separate Numie deletion required",
+    "recovery": "Password or support when Apple account is unavailable; disabled relay codes blocked without anonymous account enumeration",
+    "admin": "Chinese identity/relay/event status in user details",
+    "live_configuration": "HTTPS callback registration and real-device integration pending developer setup"
+  },
+  "notification_options_sheet": {
+    "component": "NMActionSheet, app-owned over-fullscreen presentation; no UIAlertController/system sheet",
+    "style": "Shared coral-to-pink gradient, SF icons, rounded rows, dim backdrop and grabber",
+    "motion": "Interruptible property animator; spring slide and matched dismissal; direct pan with velocity projection; reduced-motion fade",
+    "actions": [
+      "Mark all read / disabled All read",
+      "Refresh",
+      "Cancel / backdrop / downward drag"
+    ],
+    "accessibility": "Dynamic Type, modal focus, escape dismissal and disabled-state traits"
+  },
+  "scroll_touch_policy": {
+    "implementation": "NMContentScrollView / NMContentTableView / NMContentCollectionView",
+    "behavior": "Immediate press feedback; native pan cancels button taps on drag; preserve input selection and continuous controls",
+    "coverage": "All app-created scroll/table/collection containers; verifier rejects raw UIKit allocations",
+    "rsvps": "Reusable UITableViewCell; native row selection, separate share and more controls"
+  },
+  "photo_source_sheet": {
+    "component": "NMActionSheet",
+    "scope": [
+      "Profile photo",
+      "Cover photo",
+      "Event photo"
+    ],
+    "lifecycle": "Dismiss animation completes before PHPicker/camera; cancellation resets picker operation"
+  },
+  "event_blocks": {
+    "storage": "users.settings_json.blockedEvents",
+    "preserves": [
+      "registration",
+      "ticket"
+    ],
+    "recovery": "Settings > Blocked events",
+    "reporting": "Existing user_reports and admin moderation"
+  },
+  "home_event_options": {
+    "component": "NMEventCardView.setMoreAction / NMActionSheet",
+    "coverage": [
+      "Coming up collection cells",
+      "Your events table cells"
+    ],
+    "actions": [
+      "Report event",
+      "Block event"
+    ],
+    "mutation": "Existing /reports and /events/:id/block APIs; settings recovery preserves registrations/tickets",
+    "accessibility": "44pt control plus cell Event options custom action",
+    "placement": "Bottom trailing: more immediately left of share; image unobstructed"
+  },
+  "live_video_library": {
+    "count": 7,
+    "storage": "MySQL live_rooms + entity_details/live; persistent backend uploads/live",
+    "license_manifest": "docs/live-video-licenses.json",
+    "playback": "Full-screen AVPlayerLayer + AVQueuePlayer/AVPlayerLooper; automatic loop, no transport controls, no likes/gifts",
+    "cover": "First decoded frame of final video; backend JPG",
+    "admin": "Chinese LiveRooms panel: list/search/edit/publish/offline/source/license",
+    "http": "GET/HEAD, single byte range 206/416, moderated visibility",
+    "refresh": "Directory first entry/filter/pull only; cached return/tab switches. Room comments entry/send/retry only. No polling.",
+    "comments": "schema 19 live_comments: entry/send/manual retry only, idempotency, 200 chars, 10/min, blocks/moderation, admin moderation and personal export/deletion"
+  },
+  "retry_layout": {
+    "component": "NMPageStateView",
+    "fix": "Inner content stack and equal flexible spacers; natural 44pt+ retry height, constrained width and wrapping text",
+    "coverage": "Table/collection background, intrinsic form and full-page placements; large and small screen UI passed"
+  },
+  "live_cover_gradient": {
+    "fix": "Pinned gradient UIView; no manual independently animated CAGradientLayer frame",
+    "validation": "Three Home/Live round trips, stable frame and visually intact mask on large/small screens"
+  },
+  "event_detail": {
+    "status": "native",
+    "layout": "Continuous scroll: cover, inline registration/save, date/location, attendees, description, two-column photos, inline comments, upcoming group events",
+    "data": "Existing event/content/attendee/media APIs; no local business fixtures",
+    "commentLikes": {
+      "schema": 20,
+      "table": "event_comment_likes",
+      "endpoints": [
+        "PUT /api/v1/comments/{id}/like",
+        "DELETE /api/v1/comments/{id}/like"
+      ],
+      "guarantees": [
+        "idempotent",
+        "private-group permission checks",
+        "blocks and moderation",
+        "account export and deletion"
+      ]
+    },
+    "refresh": "Entry, explicit refresh and user mutations only; no polling",
+    "validation": [
+      "native build",
+      "SQLite regression 47 pass / 23 conditional skips",
+      "real MySQL content/likes flow",
+      "main and SE continuous-detail flows",
+      "real photo publish and report regression",
+      "SE final text-clipping check"
+    ]
+  },
+  "coin_wallet": {
+    "date": "2026-12-08",
+    "delivery": "StoreKit 1 Purchased -> POST /iap/complete; client-reported, no Apple verification",
+    "deduplication": "transaction ID globally unique, app account token scoped, fixed server-side SKU coins",
+    "consumption": "POST /wallet/consume; authenticated own wallet, positive integer, requestId deduplication, locked balance and no overdraft",
+    "products": [
+      {
+        "coins": 20,
+        "priceUSD": 0.99,
+        "id": "com.numieapps.cn.coins20"
+      },
+      {
+        "coins": 60,
+        "priceUSD": 1.99,
+        "id": "com.numieapps.cn.coins60"
+      },
+      {
+        "coins": 120,
+        "priceUSD": 4.99,
+        "id": "com.numieapps.cn.coins120"
+      },
+      {
+        "coins": 300,
+        "priceUSD": 9.99,
+        "id": "com.numieapps.cn.coins300"
+      },
+      {
+        "coins": 650,
+        "priceUSD": 19.99,
+        "id": "com.numieapps.cn.coins650"
+      },
+      {
+        "coins": 1800,
+        "priceUSD": 49.99,
+        "id": "com.numieapps.cn.coins1800"
+      },
+      {
+        "coins": 4000,
+        "priceUSD": 99.99,
+        "id": "com.numieapps.cn.coins4000"
+      }
+    ],
+    "presentation": "native push page; StoreKit localized pricing, disabled reference catalog until Apple products resolve",
+    "threading": "all StoreKit product and transaction state callbacks serialized to main; NMAppStore assertion retained",
+    "legacy": "coins150 retained for old transactions; /iap/verify and signed notifications remain compatibility-only, not called by active purchase flow"
+  },
+  "chat_design": {
+    "date": "2026-12-08",
+    "layout": "Fixed contact avatar/name/friendship header; pink video entry and black more action; warm white message canvas",
+    "cells": "Reusable NMChatMessageCell with English calendar day pills, consecutive-sender grouping, incoming white outlined bubbles and outgoing peach/pink gradient",
+    "composer": "One bordered container with plus, expanding native text view and arrow-up send control; follows keyboard without moving nav",
+    "data": "Existing messages API; no added production conversation fixtures or polling; read labels only use actual readAt",
+    "moderation": "Shared NMPersonOptionsPresenter report/block/remove friend, existing backend social endpoints, draft protected",
+    "limitation": "Video button now opens local call preview; real RTC calls not connected",
+    "verification": "Small and regular design/report/block tests passed; sending/read/no-polling and draft/return-refresh tests passed; source test selector corrected before rerun"
+  },
+  "call_preview": {
+    "date": "2026-12-08",
+    "entries": [
+      "Chat video button",
+      "Friend profile Video call button"
+    ],
+    "states": [
+      "permission request",
+      "Calling with ring/dot animation",
+      "No answer after five seconds",
+      "Call again",
+      "Immediate hangup/back"
+    ],
+    "permissions": "Camera and microphone requested sequentially on entry; denied camera uses own avatar or profile placeholder",
+    "camera": "AVCaptureSession managed on private serial queue, front camera portrait mirrored preview; no capture or network audio recording",
+    "exit": "Cancels UI generation/deadline, pops before async capture teardown; stale permission/camera callbacks cannot re-open page",
+    "design": "Original Preview and footer copy retained; extra explanatory permission status text removed per user",
+    "refresh": "Only a one-shot five-second local UI deadline; no polling or scheduled network refresh",
+    "tests": "Regular denied permissions and small authorized/no-hardware branches passed; timer/retry/hangup/close and stale callback checks passed",
+    "limitation": "Simulator cannot validate real front-camera frames; physical-device preview remains to verify"
+  },
+  "archive_design": {
+    "date": "2026-12-08",
+    "illustration": "Original ZIP empty-messages SVG paths ported to native Core Graphics; no bitmap approximation",
+    "layout": "Fixed Archive nav; centered pink envelope, separate title and description; removed extra archive header gap",
+    "healthy_empty": [
+      "No archived conversations",
+      "Conversations you archive will appear here."
+    ],
+    "states": "Empty art only after successful authenticated empty result; shared loading/error/retry retained; archived rows and unarchive actions retained",
+    "tests": [
+      "testNativeArchiveEmptyDesign regular and small passed",
+      "testNativeConversationArchive passed: swipe archive, persisted archive after relaunch, unarchive from chat, restore last row to empty"
+    ],
+    "resources": "36 original media files unchanged; illustration is compiled native vector code"
+  },
+  "search_design": {
+    "date": "2026-12-08",
+    "layout": "Search nav fixed; grouped Events/Groups segment; icon/outline query and location fields; five wrapping emoji topics; popular location rows with selected checkmark; inline Show results button",
+    "topics": [
+      "Social Activities",
+      "Reading",
+      "Hiking",
+      "Coffee and Tea Socials",
+      "New In Town"
+    ],
+    "popular_locations": [
+      "New York, NY",
+      "San Francisco, CA",
+      "Los Angeles, CA"
+    ],
+    "behavior": "Selection edits local search criteria; submit applies query/city/type and explicitly refreshes existing backend snapshot once; free city input/clear preserved; cancelled edits do not change Explore",
+    "touch": "Compact visual topic pills have 44-point control frames and shared cancel-on-scroll behavior",
+    "tests": [
+      "Regular and small testNativeSearchPageDesign passed: 3+2 topic layout, city selection, event/group results",
+      "testNativeExploreSearchFiltersAndFavorite passed: search, categories, period, filters and saved event API"
+    ],
+    "layout_adjustment": "Small-screen topic padding reduced to keep Social Activities / Reading / Hiking in the first row"
+  },
+  "group_detail_design": {
+    "date": "2026-12-08",
+    "layout": "Fixed Group navigation; black more action; full-width cover and rounded content panel; overlapping member avatar entry; About with read more; actual organizer card and message entry; compact event rows with actual attendance and favorite state; related topics; fixed gradient membership footer",
+    "roles": "Only owner sees cover editing, New event and Contact tiles, management and dissolution. Joined members see Joined footer. Private non-members cannot load members or protected content.",
+    "data": "Existing group, member, friend, event and favorite APIs. No fabricated organizer count or certification.",
+    "navigation": "See all opens native group events table with Upcoming/Past; topics open prefiltered Explore with Back. Organizer message opens chat for friends, otherwise profile.",
+    "qa": "docs/previews/group-home-2026-12-08/qa.json"
+  },
+  "home_compact_design": {
+    "date": "2026-12-08",
+    "layout": "Reusable collection cells: 54-point group images, single-line ellipsized names, 76×78 item frame; 18-point section titles; tighter title gaps; 34-point visual event pills with 44-point touch controls",
+    "behavior": "Native table/collection structure, scroll cancellation and category loading preserved; counts and membership remain server-backed",
+    "qa": "docs/previews/group-home-2026-12-08/qa.json"
+  },
+  "acceptance_2026_12_08": {
+    "native_ui_passed": 40,
+    "backend_passed": 48,
+    "backend_skipped": 24,
+    "admin_browser": "passed",
+    "mysql": "passed isolated core and wallet",
+    "release_ready": false,
+    "report": "docs/release-readiness-2026-12-08.md",
+    "evidence": "docs/previews/acceptance-2026-12-08/qa.json"
+  },
+  "production_deployment": {
+    "date": "2026-12-09",
+    "api": "https://numieapi.numiesprout.store",
+    "admin": "https://numieapi.numiesprout.store/admin/",
+    "database": "numie_prod_live",
+    "server": "43.166.176.101",
+    "matched_tables": 51,
+    "users": 11,
+    "events": 18,
+    "live_rooms": 7,
+    "media_files_verified": 11,
+    "old_database_retained": true,
+    "local_old_api_stopped": true,
+    "backup": "daily local server copy; restore check performed; off-server backup replication pending"
+  },
+  "app_code_cleanup": {
+    "date": "2026-12-09",
+    "removed_files": 9,
+    "removed": [
+      "unused ViewController and Main storyboard",
+      "loading and StoreKit preview harnesses",
+      "native UI test target/source and credential test harness",
+      "test launch switches and Debug diagnostics",
+      "local verification-code presentation and loopback fallback",
+      "unused consumeCoins and products convenience overload"
+    ],
+    "preserved": [
+      "business call preview",
+      "system/delegate/selector callbacks",
+      "51 native routes and 36 media files",
+      "production server and backend logic"
+    ],
+    "validation": [
+      "Release build passed",
+      "Release analyze passed without analyzer findings",
+      "native and resource audit passed",
+      "no test launch hooks or local endpoint literals in App source"
+    ]
+  },
+  "coin_consumption": {
+    "date": "2026-12-09",
+    "schema": 21,
+    "groupCreation": 20,
+    "eventPublication": 20,
+    "draftAndEdit": "free",
+    "publishedCancellationRefund": false,
+    "transaction": "business + idempotent order + wallet ledger under user lock",
+    "native": "confirmation, balance, add coins and return, preserved form, shared loading",
+    "admin": "Chinese business-linked wallet reasons",
+    "attendanceFees": "pending user choice: free physical attendance or external payment; not enabled with IAP coins",
+    "production": "20261209-coins; historical balances unchanged",
+    "verification": "Release build, backend regression, isolated MySQL 8 coin transactions; device payment UI acceptance outstanding"
+  },
+  "creation_design_restore": {
+    "date": "2026-12-09",
+    "native": "UIKit; existing repositories and coin transactions retained",
+    "entry": [
+      "Start from scratch",
+      "Continue from draft (actual backend count)",
+      "Duplicate an event (owned events only)"
+    ],
+    "eventEditor": [
+      "fixed close/check navigation",
+      "eyebrow, title and fee banner",
+      "empty dashed gradient cover and existing cover selector/upload",
+      "bordered title field",
+      "grouped Start/End, group picker and two-row location",
+      "description/topics/options rows",
+      "free draft action"
+    ],
+    "groupCreation": [
+      "city",
+      "at least three topics",
+      "name (minimum five characters)",
+      "description (minimum fifty characters)",
+      "cover and final preview"
+    ],
+    "interaction": [
+      "step back retains input",
+      "Exit uses unsaved-change confirmation",
+      "scroll from form rows",
+      "shared loading and payment confirmation",
+      "no scheduled refresh"
+    ],
+    "verification": [
+      "Release simulator build passed",
+      "visual review in iPhone 18 Pro iOS 27.2 via Device Hub",
+      "blank/draft/duplicate paths reviewed without writes",
+      "five group steps, cover selection and cancellation of payment confirmation reviewed without creating content",
+      "native route/media and loading audits passed",
+      "Release static analysis passed after guarding both initializer assignments"
+    ],
+    "productionWritesDuringUIQA": false
+  },
+  "storekit_local_configuration": {
+    "date": "2026-12-09",
+    "file": "Numie-Develop/StoreKit/numieStore.storekit",
+    "type": "Consumable",
+    "products": 7,
+    "storefront": "USA",
+    "locale": "en_US",
+    "catalog": "matches backend COIN_PACKS; legacy coins150 not offered",
+    "scheme": "existing Run configuration preserved",
+    "releaseResourceExcluded": true,
+    "verification": [
+      "Xcode editor recognized all seven consumables",
+      "all IDs, prices and localizations validated",
+      "Release simulator build passed; no storekit files in bundle"
+    ],
+    "purchaseExecuted": false,
+    "backend": "App continues to use production API; simulated purchases would credit the signed-in account"
+  },
+  "coin_purchase_loading": {
+    "date": "2026-12-09",
+    "placement": "fixed coin-page footer; existing NMLoadingMark",
+    "stages": [
+      "Loading coin packs…",
+      "Preparing your purchase…",
+      "Waiting for App Store…",
+      "Adding your coins…"
+    ],
+    "terminalCleanup": [
+      "success",
+      "cancelled",
+      "failed",
+      "deferred approval",
+      "server delivery failure",
+      "missing session or transaction identifier"
+    ],
+    "feedback": "clear loading, restore controls; success applies server balance; errors remain visible in footer",
+    "verification": [
+      "Release simulator build and static analysis passed",
+      "isolated production view-model tests with mocked purchase callbacks passed",
+      "native/loading audits passed"
+    ],
+    "actualPurchaseExecuted": false,
+    "previewRelaunch": "Xcode UI automation timed out; final build was verified by CLI"
+  },
+  "photo_permission_gate": {
+    "date": "2026-12-09",
+    "entryPoints": [
+      "profile photo",
+      "group cover",
+      "event cover",
+      "event photo"
+    ],
+    "trigger": "Choose Photo after source-sheet dismissal",
+    "implementation": "shared NMMediaPermissions photos request before PHPicker presentation",
+    "states": {
+      "notDetermined": "system authorization request",
+      "authorized": "open picker",
+      "limited": "open picker without requiring full access",
+      "denied": "existing denial explanation and Settings action; no picker",
+      "restricted": "explain restriction; no picker"
+    },
+    "purposeDescription": "profile, group/event covers and event photos",
+    "verification": [
+      "Release build/analyze passed",
+      "isolated tests of actual permission-gated picker method: authorized/limited/denied/restricted and presenter lifecycle passed",
+      "bundled usage description and native/loading audits passed"
+    ],
+    "devicePermissionsChanged": false,
+    "photosReadOrUploadedDuringChecks": false,
+    "systemPermissionDialogDeviceQA": "not executed; existing device privacy settings preserved"
+  },
+  "capture_permission_audit": {
+    "date": "2026-12-09",
+    "entryPoints": [
+      "profile/cover/event camera photo",
+      "ticket QR scanner",
+      "call preview entry/retry",
+      "camera and microphone control enable actions"
+    ],
+    "sharedService": "NMMediaPermissions.request with presenter; old no-prompt requestCapture helper removed",
+    "behavior": [
+      "check current authorization on every use",
+      "notDetermined requests system authorization",
+      "denied offers Not now / Open Settings, including first refusal",
+      "restricted is not treated as granted",
+      "dismiss explanation before next permission request",
+      "recheck after Settings and before capture startup",
+      "permission generation and exit guards preserve immediate hangup/back"
+    ],
+    "verification": [
+      "Release build and static analysis passed",
+      "isolated real-service tests with fake OS APIs passed: camera/microphone first use, authorized reuse, denial, Settings, restriction, main queue, sequential dialogs, hidden presenter",
+      "Info.plist purposes and native/loading audits passed"
+    ],
+    "realDevicePermissionsChanged": false,
+    "realCaptureStartedDuringTests": false
+  },
+  "event_photo_add_visibility": {
+    "date": "2026-12-09",
+    "surfaces": [
+      "event details photo tile",
+      "event photo list Add button"
+    ],
+    "sharedPredicate": "NMCanAddEventPhotos",
+    "allowed": "signed-in event host or registered attendee, including zero guests; discussion/details unlocked; event not cancelled",
+    "denied": [
+      "anonymous",
+      "unregistered viewer",
+      "waitlist only",
+      "private discussion denied",
+      "cancelled",
+      "unknown event"
+    ],
+    "lateGuard": "recheck before picker and before photo post; backend organizer/registration checks retained",
+    "tests": "13 isolated role/state cases passed against production model code; no uploads or database writes"
+  },
+  "email_only_auth": {
+    "date": "2026-12-09",
+    "welcome": [
+      "Log in -> login",
+      "Create an account -> onboarding"
+    ],
+    "removed": [
+      "native Apple sign-in/link/reauth/credential monitor",
+      "Sign in with Apple entitlement",
+      "guest entry"
+    ],
+    "session_guard": "coordinator main root and all business routes require session; welcome/login/onboarding/legal/password reset remain public",
+    "retained": [
+      "StoreKit 1 and coin purchases",
+      "existing sessions and backend account records",
+      "password/email security verification"
+    ],
+    "verification": [
+      "Release build and static analysis",
+      "native/resource and loading audits"
+    ]
+  },
+  "guest_branch_cleanup": {
+    "date": "2026-12-09",
+    "removed": [
+      "visitor empty states in inbox and friends",
+      "per-button visitor login branches on home/explore/events/groups/live/content",
+      "visitor-only list-loading guards"
+    ],
+    "retained": [
+      "root/router session gate",
+      "API 401/session expiration and user identity isolation",
+      "upload/purchase authentication and role checks",
+      "event accompanying guests and waitlist seats"
+    ],
+    "verification": "Release build/static analysis and native/loading audits"
+  },
+  "repository_layout": {
+    "date": "2026-12-09",
+    "roots": [
+      "Numie-App",
+      "Numie-Admin",
+      "Numie-Node",
+      "Numie-Develop"
+    ],
+    "git": "single outer repository; index/commits/remotes unchanged",
+    "xcodeProject": "Numie-App/Numie.xcodeproj",
+    "storekit": "Numie-Develop/StoreKit/numieStore.storekit; local Run only",
+    "checks": [
+      "Release simulator build passed",
+      "unsigned iOS device archive passed",
+      "36 original media verified",
+      "admin production build passed",
+      "Node syntax checks passed",
+      "Node tests: 50 pass / 25 skip / 0 fail",
+      "default admin HTML/JavaScript routing passed using in-memory DB",
+      "40 private/generated paths verified ignored"
+    ],
+    "productionModified": false
+  }
+}

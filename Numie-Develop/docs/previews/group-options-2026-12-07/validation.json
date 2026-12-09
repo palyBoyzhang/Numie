@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-07",
+  "native_routes": 44,
+  "schema": 16,
+  "normal_data": "No fixture users/groups or forced dissolutions in normal DB",
+  "backend": "37 passed,17 default skipped,0 failed; final owner-unblock edge test passed",
+  "real_mysql": "passed: 26.8s, numie_test only",
+  "admin": "build and isolated browser regression passed",
+  "native": {
+    "owner": "passed 45.456s: date capsule, share twice, loader gone, owner-only menu, cancel then confirm dissolution",
+    "member": "passed 48.559s: report submission, block confirmation, feed update, Settings unblock and persistence",
+    "visual_review": "Date padding/short date and native system share reviewed",
+    "artifact_note": "Member passing log retained; older xcresult screenshots pruned by Xcode",
+    "limitations": "Physical device and complete App regression not run"
+  },
+  "refresh": "No scheduled data fetch; share display link only renders two feedback frames",
+  "runtime_checks": {
+    "build_install_launch": "passed; normal App target, existing session retained",
+    "health": 200,
+    "admin": 200,
+    "bootstrap": 200,
+    "unauthenticated_block_list": 401
+  }
+}

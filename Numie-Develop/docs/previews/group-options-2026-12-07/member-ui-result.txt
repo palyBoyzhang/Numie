@@ -1,0 +1,1 @@
+Test Case '-[NMNavigationTests testGroupReportBlockAndUnblock]' passed (48.559 seconds).

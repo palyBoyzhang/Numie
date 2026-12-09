@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS event_comment_likes(comment_id BIGINT UNSIGNED NOT NULL,user_id BIGINT UNSIGNED NOT NULL,created_at VARCHAR(32) NOT NULL,PRIMARY KEY(comment_id,user_id),INDEX event_comment_likes_user(user_id),FOREIGN KEY(comment_id) REFERENCES event_comments(id) ON DELETE CASCADE,FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE) ENGINE=InnoDB;
+INSERT IGNORE INTO schema_migrations(version) VALUES(20);

@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS event_waitlist(id INTEGER PRIMARY KEY AUTOINCREMENT,event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,guests INTEGER NOT NULL DEFAULT 0,created_at VARCHAR(40) NOT NULL,UNIQUE(event_id,user_id));
+CREATE INDEX IF NOT EXISTS event_waitlist_queue ON event_waitlist(event_id,id);
+CREATE TABLE IF NOT EXISTS event_checkins(event_id INTEGER NOT NULL,user_id INTEGER NOT NULL,checked_at VARCHAR(40) NOT NULL,actor_user_id INTEGER REFERENCES users(id),actor_admin_id INTEGER REFERENCES admin_accounts(id),PRIMARY KEY(event_id,user_id),FOREIGN KEY(event_id,user_id) REFERENCES registrations(event_id,user_id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS event_admission_log(id INTEGER PRIMARY KEY AUTOINCREMENT,event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,user_id INTEGER REFERENCES users(id),actor_user_id INTEGER REFERENCES users(id),actor_admin_id INTEGER REFERENCES admin_accounts(id),action VARCHAR(30) NOT NULL,detail_json TEXT NOT NULL,created_at VARCHAR(40) NOT NULL);
+CREATE INDEX IF NOT EXISTS event_admission_log_event ON event_admission_log(event_id,id);
+INSERT OR IGNORE INTO schema_migrations(version) VALUES(12);

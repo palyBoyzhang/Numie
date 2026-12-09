@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-07",
+  "schema": 15,
+  "backend": {
+    "passed": 34,
+    "skipped_default": 14,
+    "failed": 0,
+    "real_mysql_group_access": "passed, final 45.5s; numie_test only",
+    "coverage": [
+      "approval does not add pending applicants to members",
+      "owner-only review/policy and recipient-only acceptance",
+      "paginated/searchable organizer lists omit emails/private account fields",
+      "concurrent approvals create a single membership",
+      "invitation requires an accepted friend",
+      "duplicate requests/invitations are idempotent",
+      "7-day expiry; expired/revoked invitations cannot be accepted",
+      "restricted users cannot accept or directly join",
+      "declined request retries wait 24h",
+      "cancellation and open-group joining preserved"
+    ]
+  },
+  "native_ui": {
+    "organizer_approval_and_invitation": "passed, 50.3s",
+    "recipient_notification_and_acceptance": "passed, 39.1s",
+    "request_pending_and_cancellation": "passed",
+    "no_webviews": true,
+    "physical_device": "pending"
+  },
+  "admin": "TypeScript/Vite and isolated Chrome complete workflows passed, including policy/approve/invite/revoke",
+  "normal_runtime": {
+    "schema": 15,
+    "health": 200,
+    "admin": 200,
+    "unauthenticated_app_access": 401,
+    "unauthenticated_admin_access": 401,
+    "retired_app": 404,
+    "build_install": "passed",
+    "native_routes": 42,
+    "original_image_assets": 36,
+    "launch": "passed, current project Bundle ID, no reset flags"
+  },
+  "remaining": [
+    "private group content isolation",
+    "required profile photo",
+    "additional organizer roles",
+    "physical-device and full-app regression"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-08",
+  "entries": [
+    "Chat video button",
+    "Friend profile Video call button"
+  ],
+  "states": [
+    "permission request",
+    "Calling with ring/dot animation",
+    "No answer after five seconds",
+    "Call again",
+    "Immediate hangup/back"
+  ],
+  "permissions": "Camera and microphone requested sequentially on entry; denied camera uses own avatar or profile placeholder",
+  "camera": "AVCaptureSession managed on private serial queue, front camera portrait mirrored preview; no capture or network audio recording",
+  "exit": "Cancels UI generation/deadline, pops before async capture teardown; stale permission/camera callbacks cannot re-open page",
+  "design": "Original Preview and footer copy retained; extra explanatory permission status text removed per user",
+  "refresh": "Only a one-shot five-second local UI deadline; no polling or scheduled network refresh",
+  "tests": "Regular denied permissions and small authorized/no-hardware branches passed; timer/retry/hangup/close and stale callback checks passed",
+  "limitation": "Simulator cannot validate real front-camera frames; physical-device preview remains to verify"
+}

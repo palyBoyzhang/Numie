@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-08",
+  "illustration": "Original ZIP empty-messages SVG paths ported to native Core Graphics; no bitmap approximation",
+  "layout": "Fixed Archive nav; centered pink envelope, separate title and description; removed extra archive header gap",
+  "healthy_empty": [
+    "No archived conversations",
+    "Conversations you archive will appear here."
+  ],
+  "states": "Empty art only after successful authenticated empty result; shared loading/error/retry retained; archived rows and unarchive actions retained",
+  "tests": [
+    "testNativeArchiveEmptyDesign regular and small passed",
+    "testNativeConversationArchive passed: swipe archive, persisted archive after relaunch, unarchive from chat, restore last row to empty"
+  ],
+  "resources": "36 original media files unchanged; illustration is compiled native vector code"
+}

@@ -1,0 +1,23 @@
+[Unit]
+Description=Numie API
+After=network-online.target mysqld.service
+Wants=network-online.target
+[Service]
+Type=simple
+User=numie
+Group=numie
+WorkingDirectory=/srv/apps/numie/current/backend
+EnvironmentFile=/etc/numie/runtime.env
+ExecStart=/opt/node24/bin/node src/server.js
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/numie
+MemoryMax=800M
+CPUQuota=150%
+[Install]
+WantedBy=multi-user.target

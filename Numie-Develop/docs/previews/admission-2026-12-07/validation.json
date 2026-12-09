@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-07",
+  "native_ui": {
+    "waitlist_join_leave_promote_and_ticket_status": "passed",
+    "organizer_invalid_code_correct_code_undo_and_confirm": "passed after using the ticket field clear control"
+  },
+  "backend": {
+    "passed": 31,
+    "skipped_default": 11,
+    "failed": 0,
+    "real_mysql_admission": "passed; concurrent promotion/check-in, queue order, partial party capacity, cancellation notices, deletion cleanup"
+  },
+  "admin": "build and Chinese browser check-in/undo/waitlist confirmation passed",
+  "normal_runtime": {
+    "schema": 12,
+    "native_routes": 39,
+    "resource_integrity": "39 routes, 36 images, no bundled web frontend",
+    "build_install_launch": "passed; existing App data retained",
+    "health": 200,
+    "admin": 200,
+    "bootstrap": 200,
+    "unauthenticated_manage": 401,
+    "unauthenticated_waitlist": 401,
+    "retired_app": 404
+  },
+  "business_rules": {
+    "waitlist": "free events; organizer-managed FIFO; whole party capacity; no charge or reservation",
+    "promotion": "explicit organizer/admin confirmation, real ticket and notification",
+    "check_in": "ticket belongs to selected event; whole party; repeat is idempotent; undo supported",
+    "cancellation": "notifies pending users and clears queue"
+  },
+  "remaining_validation": [
+    "Physical-device camera permission, interruption and QR recognition",
+    "Full-app and accessibility regression"
+  ]
+}

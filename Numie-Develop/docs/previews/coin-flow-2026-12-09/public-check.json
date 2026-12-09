@@ -1,0 +1,20 @@
+{
+  "/health": {
+    "status": 200,
+    "bytes": 67
+  },
+  "/admin/": {
+    "status": 200,
+    "bytes": 425
+  },
+  "adminAsset": {
+    "path": "/admin/assets/index-DS3UZvLi.js",
+    "status": 200
+  },
+  "/api/v1/bootstrap": {
+    "status": 200,
+    "bytes": 28534,
+    "events": 18,
+    "groups": 6
+  }
+}

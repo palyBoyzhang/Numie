@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS data_exports(id VARCHAR(36) PRIMARY KEY,user_id INTEGER NOT NULL REFERENCES users(id),client_id VARCHAR(64) NOT NULL,status VARCHAR(20) NOT NULL,credential_hash VARCHAR(64) NOT NULL,access_hash VARCHAR(64),access_expires_at INTEGER,created_at VARCHAR(40) NOT NULL,expires_at INTEGER NOT NULL,completed_at VARCHAR(40),downloaded_at VARCHAR(40),bytes INTEGER NOT NULL DEFAULT 0,sha256 VARCHAR(64),records INTEGER NOT NULL DEFAULT 0,media_count INTEGER NOT NULL DEFAULT 0,missing_count INTEGER NOT NULL DEFAULT 0,error_text VARCHAR(300) NOT NULL DEFAULT '',UNIQUE(user_id,client_id));
+CREATE INDEX IF NOT EXISTS data_exports_user ON data_exports(user_id,created_at);
+INSERT OR IGNORE INTO schema_migrations(version) VALUES(14);

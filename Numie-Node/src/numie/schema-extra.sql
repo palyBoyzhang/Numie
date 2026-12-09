@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS auth_identities(provider TEXT NOT NULL,subject TEXT NOT NULL,user_id INTEGER NOT NULL REFERENCES users(id),email TEXT,PRIMARY KEY(provider,subject));
+CREATE TABLE IF NOT EXISTS apple_challenges(id TEXT PRIMARY KEY,nonce_hash TEXT NOT NULL,user_id INTEGER REFERENCES users(id),expires_at INTEGER NOT NULL,consumed_at INTEGER);
+CREATE TABLE IF NOT EXISTS app_account_tokens(user_id INTEGER PRIMARY KEY REFERENCES users(id),token TEXT NOT NULL UNIQUE);
+CREATE TABLE IF NOT EXISTS iap_transactions(transaction_id TEXT PRIMARY KEY,user_id INTEGER NOT NULL REFERENCES users(id),product_id TEXT NOT NULL,coins INTEGER NOT NULL,status TEXT NOT NULL,environment TEXT NOT NULL,verified_json TEXT NOT NULL,created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS wallet_ledger(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER NOT NULL REFERENCES users(id),event_key TEXT NOT NULL UNIQUE,delta INTEGER NOT NULL,reason TEXT NOT NULL,transaction_id TEXT,created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS iap_notifications(id TEXT PRIMARY KEY,processed_at INTEGER NOT NULL,type TEXT NOT NULL,payload_hash TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS rate_limits(key_hash TEXT PRIMARY KEY,count INTEGER NOT NULL,expires_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS friend_requests(sender_id INTEGER NOT NULL REFERENCES users(id),recipient_id INTEGER NOT NULL REFERENCES users(id),status TEXT NOT NULL,PRIMARY KEY(sender_id,recipient_id));
+CREATE TABLE IF NOT EXISTS blocks(user_id INTEGER NOT NULL REFERENCES users(id),blocked_id INTEGER NOT NULL REFERENCES users(id),PRIMARY KEY(user_id,blocked_id));
+CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY AUTOINCREMENT,sender_id INTEGER NOT NULL REFERENCES users(id),recipient_id INTEGER NOT NULL REFERENCES users(id),client_id TEXT NOT NULL,text TEXT NOT NULL,created_at TEXT NOT NULL,read_at TEXT,UNIQUE(sender_id,client_id));
+CREATE INDEX IF NOT EXISTS messages_inbox ON messages(recipient_id,sender_id,id);
+INSERT OR IGNORE INTO schema_migrations(version) VALUES(3),(4);
+CREATE TABLE IF NOT EXISTS event_comments(id INTEGER PRIMARY KEY AUTOINCREMENT,event_id INTEGER NOT NULL REFERENCES events(id),user_id INTEGER NOT NULL REFERENCES users(id),client_id TEXT NOT NULL,text TEXT NOT NULL,created_at TEXT NOT NULL,UNIQUE(user_id,client_id));
+CREATE TABLE IF NOT EXISTS event_photos(id INTEGER PRIMARY KEY AUTOINCREMENT,event_id INTEGER NOT NULL REFERENCES events(id),url TEXT NOT NULL,created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS live_rooms(id INTEGER PRIMARY KEY AUTOINCREMENT,host_id INTEGER NOT NULL REFERENCES users(id),title TEXT NOT NULL,category TEXT NOT NULL,cover INTEGER NOT NULL DEFAULT 2,status TEXT NOT NULL DEFAULT 'offline');
+INSERT OR IGNORE INTO schema_migrations(version) VALUES(5);
