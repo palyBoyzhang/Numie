@@ -23,3 +23,7 @@ CircleCI 私密环境变量：
 2026-12-17 标识检查：Debug 和 Release 均为 `com.numieapps.cn`。Fastlane 的 match、描述文件映射及上传目标统一使用工程 Release 标识，签名和工程使用同一个 `TEAM_ID`。更换 Bundle ID 时，App Store Connect 必须存在同一 Bundle ID 的 App，match 也需要对应 App Store 描述文件；已存在的 App Store App 不能靠更改 Xcode Bundle ID 转换成另一条 App 记录。若更换了 App 记录，还需确认内购商品在该 App 下配置。此处没有修改内购产品 ID或线上后端。
 
 2026-12-17 TEAM_ID 修复：本地 `Numie-App/fastlane/.env` 被 Git 忽略，CI 不会自动收到其中的变量。Debug/Release 工程已记录公开 Team ID，Fastlane 可从工程回退读取，无需为 Team ID 上传 `.env`。本地 `.env` 的 Bundle ID 已对齐为 `com.numieapps.cn`、导出方式为 `app-store`。其余账号、API 私钥和 match 仓库凭据仍需在 CircleCI 配置；不要将完整 `.env` 或 `.p8` 加入 Git。
+
+CI 私钥文件注入：在 CircleCI 私密环境变量配置 `ASC_KEY_CONTENT_BASE64`，值为实际 `.p8` 文件内容的 Base64（不是文件名）。工作流自动生成权限为 0600 的临时私钥文件并设置 `ASC_KEY_FILEPATH`，不输出私钥内容。也可继续通过现有安全步骤提供真实 `ASC_KEY_FILEPATH`。仅设置本地文件名不会将文件传到 CI。
+
+CircleCI 至少需要一次性配置：`FASTLANE_USER`、`ASC_KEY_ID`、`ASC_ISSUER_ID`、`MATCH_GIT_URL`、`MATCH_PASSWORD` 和 `ASC_KEY_CONTENT_BASE64`，以及私有证书仓库的访问凭据。Team ID 从工程回退读取，Bundle ID 从工程读取。Fastlane 会一次列出所有缺失变量，避免逐项失败。

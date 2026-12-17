@@ -32,8 +32,10 @@ platform :ios do
     if !configured_bundle_id.empty? && configured_bundle_id != bundle_id
       UI.user_error!("CircleCI BUNDLE_ID=#{configured_bundle_id} differs from Xcode Release #{bundle_id}. Update or remove BUNDLE_ID in CircleCI before uploading.")
     end
-    %w[TEAM_ID FASTLANE_USER ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_FILEPATH].each do |key|
-      UI.user_error!("Missing CI environment variable: #{key}") if ENV[key].to_s.strip.empty?
+    required = %w[TEAM_ID FASTLANE_USER ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_FILEPATH MATCH_GIT_URL MATCH_PASSWORD]
+    missing = required.select { |key| ENV[key].to_s.strip.empty? }
+    unless missing.empty?
+      UI.user_error!("Missing CircleCI credentials: #{missing.join(', ')}. Local fastlane/.env is ignored by Git. Configure all credentials in CircleCI Project Settings > Environment Variables; use ASC_KEY_CONTENT_BASE64 to install the API private key.")
     end
     UI.user_error!("ASC_KEY_FILEPATH does not point to an API key file") unless File.file?(asc_key_filepath)
     UI.header "Step: before_all"
