@@ -62,25 +62,7 @@ jobs:
 
       - run:
           name: Prepare App Store Connect API key
-          command: |
-            python3 - <<'PY'
-            import base64, os, pathlib, shlex
-            encoded = os.environ.get("ASC_KEY_CONTENT_BASE64", "").strip()
-            if encoded:
-                key = base64.b64decode(encoded, validate=True)
-                if b"-----BEGIN PRIVATE KEY-----" not in key or b"-----END PRIVATE KEY-----" not in key:
-                    raise SystemExit("ASC_KEY_CONTENT_BASE64 must contain the Base64-encoded .p8 file")
-                directory = pathlib.Path(os.environ["HOME"]) / ".numie-ci"
-                directory.mkdir(mode=0o700, exist_ok=True)
-                path = directory / "AuthKey.p8"
-                descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-                with os.fdopen(descriptor, "wb") as handle:
-                    handle.write(key)
-                path.chmod(0o600)
-                with open(os.environ["BASH_ENV"], "a") as handle:
-                    handle.write("export ASC_KEY_FILEPATH=" + shlex.quote(str(path)) + "\n")
-                print("App Store Connect API key file prepared (contents hidden)")
-            PY
+          command: python3 ci/prepare_app_store_key.py
 
       - run:
           name: Archive and upload to App Store Connect (native Xcode project)
