@@ -19,6 +19,10 @@ release_config = app_target.build_configurations.find { |config| config.name == 
 bundle_id = release_config&.build_settings&.fetch("PRODUCT_BUNDLE_IDENTIFIER", nil)
 raise "Release PRODUCT_BUNDLE_IDENTIFIER must be an explicit Bundle ID" unless bundle_id && bundle_id.match?(/\A[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+\z/)
 configured_bundle_id = ENV["BUNDLE_ID"].to_s.strip
+# Team IDs are public project metadata; local ignored .env files do not reach CI.
+team_id = ENV["TEAM_ID"].to_s.strip
+team_id = release_config.build_settings["DEVELOPMENT_TEAM"].to_s.strip if team_id.empty?
+ENV["TEAM_ID"] = team_id unless team_id.empty?
 app_name       = ENV["APP_NAME"] || "Numie"
 export_method  = "app-store"
 

@@ -10,7 +10,7 @@ CircleCI 私密环境变量：
 
 - `FASTLANE_USER`：原有 match 使用的 Apple 账号及证书仓库分支。
 - `ASC_KEY_ID`、`ASC_ISSUER_ID`、`ASC_KEY_FILEPATH`：有构建上传及证书操作权限的 App Store Connect API Key；运行前将私钥安全写入对应路径。
-- `TEAM_ID`：Apple Developer 团队 ID，必须属于本次上传使用的账号和签名。
+- 可选 `TEAM_ID`：优先使用 CircleCI 环境变量，缺失时读取工程 Release 的 `DEVELOPMENT_TEAM`，当前为 `U37BHA579J`。它是公开签名元数据；密钥、密码仍必须通过 CircleCI 私密变量或文件注入。
 - 可选 `BUNDLE_ID`：默认从 Xcode Release 目标读取，当前是 `com.numieapps.cn`。如果 CircleCI 已配置该变量，必须与工程一致，或者删除它；不一致时会在请求 Apple 签名前报错。
 - `MATCH_GIT_URL`、`MATCH_PASSWORD`：签名仓库及解密密码，并配置私有仓库访问凭据。
 - 可选 `SCHEME`、`TARGET`、`APP_NAME`：默认为 Numie。
@@ -21,3 +21,5 @@ CircleCI 私密环境变量：
 本次检查仅验证配置语法和工程目标；没有调用 Apple API、创建证书或实际上传构建。实际上传结果需在 CircleCI 配置上述凭据后确认。
 
 2026-12-17 标识检查：Debug 和 Release 均为 `com.numieapps.cn`。Fastlane 的 match、描述文件映射及上传目标统一使用工程 Release 标识，签名和工程使用同一个 `TEAM_ID`。更换 Bundle ID 时，App Store Connect 必须存在同一 Bundle ID 的 App，match 也需要对应 App Store 描述文件；已存在的 App Store App 不能靠更改 Xcode Bundle ID 转换成另一条 App 记录。若更换了 App 记录，还需确认内购商品在该 App 下配置。此处没有修改内购产品 ID或线上后端。
+
+2026-12-17 TEAM_ID 修复：本地 `Numie-App/fastlane/.env` 被 Git 忽略，CI 不会自动收到其中的变量。Debug/Release 工程已记录公开 Team ID，Fastlane 可从工程回退读取，无需为 Team ID 上传 `.env`。本地 `.env` 的 Bundle ID 已对齐为 `com.numieapps.cn`、导出方式为 `app-store`。其余账号、API 私钥和 match 仓库凭据仍需在 CircleCI 配置；不要将完整 `.env` 或 `.p8` 加入 Git。
