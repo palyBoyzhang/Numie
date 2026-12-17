@@ -2,7 +2,7 @@
 //  SceneDelegate.m
 //  Numie
 //
-//  Created by z on 11/10/26.
+//  Created by Numie on 11/10/26.
 //
 
 #import "SceneDelegate.h"

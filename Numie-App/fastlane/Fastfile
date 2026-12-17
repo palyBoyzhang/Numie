@@ -1,0 +1,156 @@
+require "shellwords"
+require "xcodeproj"
+
+default_platform(:ios)
+
+username       = ENV["FASTLANE_USER"]
+asc_key_id     = ENV["ASC_KEY_ID"]
+asc_issuer_id  = ENV["ASC_ISSUER_ID"]
+asc_key_filepath = ENV["ASC_KEY_FILEPATH"]
+
+scheme         = ENV["SCHEME"] || "Numie"
+project        = "Numie.xcodeproj"
+target         = ENV["TARGET"] || "Numie"
+# The Xcode Release target is the source of truth for the App identifier.
+app_project = Xcodeproj::Project.open(File.expand_path("../#{project}", __dir__))
+app_target = app_project.targets.find { |candidate| candidate.name == target }
+raise "Target #{target} does not exist in #{project}" unless app_target
+release_config = app_target.build_configurations.find { |config| config.name == "Release" }
+bundle_id = release_config&.build_settings&.fetch("PRODUCT_BUNDLE_IDENTIFIER", nil)
+raise "Release PRODUCT_BUNDLE_IDENTIFIER must be an explicit Bundle ID" unless bundle_id && bundle_id.match?(/\A[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+\z/)
+configured_bundle_id = ENV["BUNDLE_ID"].to_s.strip
+app_name       = ENV["APP_NAME"] || "Numie"
+export_method  = "app-store"
+
+platform :ios do
+
+  before_all do |lane, options|
+    if !configured_bundle_id.empty? && configured_bundle_id != bundle_id
+      UI.user_error!("CircleCI BUNDLE_ID=#{configured_bundle_id} differs from Xcode Release #{bundle_id}. Update or remove BUNDLE_ID in CircleCI before uploading.")
+    end
+    %w[TEAM_ID FASTLANE_USER ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_FILEPATH].each do |key|
+      UI.user_error!("Missing CI environment variable: #{key}") if ENV[key].to_s.strip.empty?
+    end
+    UI.user_error!("ASC_KEY_FILEPATH does not point to an API key file") unless File.file?(asc_key_filepath)
+    UI.header "Step: before_all"
+    UI.important "username = #{username}"
+    UI.important "asc_key_id = #{asc_key_id}"
+    UI.important "asc_issuer_id = #{asc_issuer_id}"
+    UI.important "asc_key_content = #{asc_key_filepath}"
+    UI.important "bundle_id = #{bundle_id}"
+    UI.important "app_name = #{app_name}"
+    UI.important "export_method = #{export_method}"
+
+    setup_circle_ci
+  end
+
+  ######################################################
+  # App Store 归档并上传构建，不自动提交审核或发布。
+  ######################################################
+  lane :release do
+    build_number = ENV["BUILD_NUMBER"] || ENV["CIRCLE_BUILD_NUM"]
+    increment_build_number(build_number: build_number, xcodeproj: project) if build_number && !build_number.empty?
+    on_match
+    prepare_gym
+
+    gym(
+      project: project,                # 直接使用原生工程，不依赖 CocoaPods workspace
+      scheme: scheme,
+      configuration: "Release",        # 指定 Release，避免找 Development 证书
+      export_method: export_method,
+      export_options: {
+        signingStyle: "manual",
+        provisioningProfiles: lane_context[SharedValues::MATCH_PROVISIONING_PROFILE_MAPPING]
+      },
+      xcargs: {
+        "CODE_SIGN_STYLE" => "Manual",
+        "CODE_SIGN_IDENTITY" => "Apple Distribution",
+        "PROVISIONING_PROFILE_SPECIFIER" => lane_context[SharedValues::MATCH_PROVISIONING_PROFILE_MAPPING][bundle_id],
+        "DEVELOPMENT_TEAM" => ENV["TEAM_ID"]
+      }.map { |key, value| "#{key}=#{Shellwords.escape(value.to_s)}" }.join(" "),
+      clean: true,
+      silent: false,
+      buildlog_path: "./build/logs",
+      output_directory: "./build",
+      output_name: "#{app_name}.ipa"
+    )
+
+    ipa_path = lane_context[SharedValues::IPA_OUTPUT_PATH]
+    upload_to_app_store(
+      api_key: lane_context[SharedValues::APP_STORE_CONNECT_API_KEY],
+      app_identifier: bundle_id,
+      ipa: ipa_path,
+      skip_metadata: true,
+      skip_screenshots: true,
+      skip_app_version_update: true,
+      submit_for_review: false,
+      automatic_release: false,
+      force: true
+    )
+    File.delete(ipa_path) if ipa_path && File.file?(ipa_path)
+    UI.success("✅ 构建已上传 App Store Connect，未提交审核或发布")
+  end
+
+  ######################################################
+  # ✅ 签名匹配（只用 App Store profile）
+  ######################################################
+  lane :on_match do
+    app_store_connect_api_key(
+      key_id: asc_key_id,
+      issuer_id: asc_issuer_id,
+      key_filepath: asc_key_filepath,
+      in_house: false
+    )
+
+    begin
+      # ✅ 尝试使用已有 App Store Distribution 证书
+      match(
+        git_branch: username,
+        username: username,
+        type: "appstore",
+        app_identifier: [bundle_id],
+        team_id: ENV["TEAM_ID"],
+        readonly: true
+      )
+      UI.success("✅ 已找到可用 App Store 证书和描述文件")
+    rescue => e
+      UI.important("⚠️ 没有可用证书，需要生成新的：#{e}")
+
+      match(
+        git_branch: username,
+        username: username,
+        type: "appstore",
+        app_identifier: [bundle_id],
+        team_id: ENV["TEAM_ID"],
+        readonly: false
+      )
+      UI.success("✅ 新证书生成成功")
+    end
+
+    profiles = lane_context[SharedValues::MATCH_PROVISIONING_PROFILE_MAPPING]
+    UI.important("profiles = #{profiles}")
+  end
+
+  ######################################################
+  # ✅ 更新签名配置
+  ######################################################
+  lane :prepare_gym do
+    profile_name = lane_context[SharedValues::MATCH_PROVISIONING_PROFILE_MAPPING][bundle_id]
+    unless profile_name
+      UI.user_error!("⚠️ 找不到描述文件，请先执行 on_match 成功")
+    end
+
+    UI.important("profile_name = #{profile_name}")
+
+    update_code_signing_settings(
+      path: project,
+      use_automatic_signing: false,
+      code_sign_identity: "Apple Distribution",
+      profile_name: profile_name,
+      targets: [target],
+      build_configurations: ["Release"],  # ✅ 改成数组
+      team_id: ENV["TEAM_ID"]
+    )
+  end
+
+end

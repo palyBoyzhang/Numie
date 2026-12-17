@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMContentScrollView.h"
 #import "NMContentSheet.h"
 #import "NMPersonOptionsPresenter.h"
@@ -69,7 +70,7 @@
     if (!person) {
         UIView *top = UIView.new;
         [top.heightAnchor constraintEqualToConstant:120].active = YES;
-        NMButton *close = [NMButton button:@"Close profile"
+        NMButton *close = [NMButton button:NML(@"Close profile")
                                     symbol:@"xmark"
                                     action:^{
                                         [weakSelf goBack];
@@ -81,7 +82,7 @@
         if (self.model.loading && !self.model.error)
             [state showLoading];
         else
-            [state showMessage:self.model.error?self.model.error.localizedDescription:@"Loading profile…" retry:self.model.error?^{[weakSelf refresh];}:nil];
+            [state showMessage:self.model.error?self.model.error.localizedDescription:NML(@"Loading profile…") retry:self.model.error?^{[weakSelf refresh];}:nil];
         [self.content addArrangedSubview:state];
         if (!self.model.loading)
             [self.scroll.refreshControl endRefreshing];
@@ -116,13 +117,13 @@
                                 action:^{
                                     [weakSelf goBack];
                                 }];
-    close.accessibilityLabel = @"Close profile";
+    close.accessibilityLabel = NML(@"Close profile");
     NMButton *options = [NMButton button:@""
                                   symbol:@"ellipsis"
                                   action:^{
                                       [weakSelf options];
                                   }];
-    options.accessibilityLabel = @"Profile options";
+    options.accessibilityLabel = NML(@"Profile options");
     [controls addArrangedSubview:close];
     [controls addArrangedSubview:UIView.new];
     [controls addArrangedSubview:options];
@@ -171,14 +172,14 @@
                                    action:^{
                                        [weakSelf showCollection:title];
                                    }];
-        stat.accessibilityLabel = title;
+        stat.accessibilityLabel = NML(title);
         stat.accessibilityValue = [counts[i] stringValue];
         stat.backgroundColor = UIColor.clearColor;
         UIStackView *copy = NMStack(UILayoutConstraintAxisVertical, 4);
         copy.alignment = UIStackViewAlignmentCenter;
         copy.userInteractionEnabled = NO;
         [copy addArrangedSubview:NMLabel([counts[i] stringValue], 23, UIFontWeightBold)];
-        UILabel *label = NMLabel(title, 12, UIFontWeightRegular);
+        UILabel *label = NMLabel(NML(title), 12, UIFontWeightRegular);
         label.textColor = NMAccent();
         [copy addArrangedSubview:label];
         [stat addSubview:copy];
@@ -190,11 +191,11 @@
     BOOL friend = [person.relationship isEqual:@"friends"];
     UIStackView *actions = NMStack(UILayoutConstraintAxisHorizontal, 12);
     actions.distribution = UIStackViewDistributionFillEqually;
-    NSString *primary = friend                                      ? @"Message"
-                        : [person.relationship isEqual:@"sent"]     ? @"Cancel request"
-                        : [person.relationship isEqual:@"received"] ? @"Review request"
-                        : person.allowFriendRequests                ? @"Add friend"
-                                                                    : @"Not accepting requests";
+    NSString *primary = friend                                      ? NML(@"Message")
+                        : [person.relationship isEqual:@"sent"]     ? NML(@"Cancel request")
+                        : [person.relationship isEqual:@"received"] ? NML(@"Review request")
+                        : person.allowFriendRequests                ? NML(@"Add friend")
+                                                                    : NML(@"Not accepting requests");
     NMButton *connect = [NMButton button:primary
                                   symbol:friend ? @"bubble.left" : @"person.badge.plus"
                                   action:^{
@@ -206,11 +207,11 @@
     connect.enabled = !self.model.working && !self.model.loading &&
                       (friend || person.allowFriendRequests || ![person.relationship isEqual:@"none"]);
     NMButton *message =
-        [NMButton button:friend ? @"Video call" : @"Message"
+        [NMButton button:friend ? NML(@"Video call") : NML(@"Message")
                   symbol:friend ? @"video" : @"lock"
                   action:^{
                       if(friend)[NMRouter openRoute:@"callPreview" parameters:@{@"id":@(person.identifier)} from:weakSelf modal:NO];
-                      else [weakSelf information:@"Friends only" message:@"Become friends before messaging or video calling."];
+                      else [weakSelf information:NML(@"Friends only") message:NML(@"Become friends before messaging or video calling.")];
                   }];
     message.backgroundColor = friend ? NMColor(0xd92f72) : NMColor(0xf3f0ed);
     message.tintColor = friend ? UIColor.whiteColor : NMColor(0x746862);
@@ -220,31 +221,31 @@
     [stack addArrangedSubview:actions];
     if (!friend) {
         UILabel *hint =
-            NMLabel([person.relationship isEqual:@"sent"] ? @"Request pending. Become friends to message or video call."
-                    : [person.relationship isEqual:@"received"] ? @"This person sent you a friend request."
-                                                                : @"Become friends to message or video call.",
+            NMLabel([person.relationship isEqual:@"sent"] ? NML(@"Request pending. Become friends to message or video call.")
+                    : [person.relationship isEqual:@"received"] ? NML(@"This person sent you a friend request.")
+                                                                : NML(@"Become friends to message or video call."),
                     12, UIFontWeightRegular);
         hint.textColor = NMColor(0x93817b);
         [stack addArrangedSubview:hint];
     }
-    [stack addArrangedSubview:NMLabel(@"I'm looking to ☆", 16, UIFontWeightSemibold)];
+    [stack addArrangedSubview:NMLabel(NML(@"I'm looking to ☆"), 16, UIFontWeightSemibold)];
     if (person.looking.count)
         [stack addArrangedSubview:[[NMTagListView alloc] initWithTags:person.looking action:nil]];
     [stack
-        addArrangedSubview:NMLabel([NSString stringWithFormat:@"Interests  %lu", (unsigned long)person.interests.count],
+        addArrangedSubview:NMLabel([NSString stringWithFormat:NML(@"Interests  %lu"), (unsigned long)person.interests.count],
                                    16, UIFontWeightSemibold)];
     if (person.interests.count)
         [stack addArrangedSubview:[[NMTagListView alloc] initWithTags:person.interests action:nil]];
     else if (!person.interestsPublic)
-        [stack addArrangedSubview:NMLabel(@"🔒 Not public", 12, UIFontWeightRegular)];
+        [stack addArrangedSubview:NMLabel(NML(@"🔒 Not public"), 12, UIFontWeightRegular)];
     UIView *about = UIView.new;
     about.backgroundColor = NMColor(0xfff8f5);
     about.layer.cornerRadius = 18;
     about.layer.borderWidth = 1;
     about.layer.borderColor = NMColor(0xf6e7e0).CGColor;
     UIStackView *copy = NMStack(UILayoutConstraintAxisVertical, 9);
-    [copy addArrangedSubview:NMLabel(@"About me", 16, UIFontWeightSemibold)];
-    UILabel *bio = NMLabel(person.bio.length ? person.bio : @"No introduction yet.", 14, UIFontWeightRegular);
+    [copy addArrangedSubview:NMLabel(NML(@"About me"), 16, UIFontWeightSemibold)];
+    UILabel *bio = NMLabel(person.bio.length ? person.bio : NML(@"No introduction yet."), 14, UIFontWeightRegular);
     bio.textColor = NMColor(0x81746e);
     [copy addArrangedSubview:bio];
     [about addSubview:copy];
@@ -255,13 +256,13 @@
         if (g.ownerID == person.identifier)
             organizer++;
     UIStackView *organizerRow = NMStack(UILayoutConstraintAxisHorizontal, 8);
-    [organizerRow addArrangedSubview:NMLabel([NSString stringWithFormat:@"Organizer  %ld", (long)organizer], 14,
+    [organizerRow addArrangedSubview:NMLabel([NSString stringWithFormat:NML(@"Organizer  %ld"), (long)organizer], 14,
                                              UIFontWeightSemibold)];
     if (!person.groupsPublic) {
-        UILabel *privacy = NMLabel(@"Not public", 11, UIFontWeightRegular);
+        UILabel *privacy = NMLabel(NML(@"Not public"), 11, UIFontWeightRegular);
         privacy.textColor = NMColor(0x93817b);
         privacy.textAlignment = NSTextAlignmentRight;
-        privacy.attributedText = NMSymbolText(@"lock", @"Not public", 10, privacy.textColor);
+        privacy.attributedText = NMSymbolText(@"lock", NML(@"Not public"), 10, privacy.textColor);
         [organizerRow addArrangedSubview:privacy];
     }
     [stack addArrangedSubview:organizerRow];
@@ -344,7 +345,7 @@
     NMPresentSheet(
         self,
         [[NMContentSheet alloc]
-            initWithTitle:kind
+            initWithTitle:NML(kind)
                     build:^(NMContentSheet *sheet) {
                         __weak NMContentSheet *weakSheet = sheet;
                         if ([kind isEqual:@"Interests"]) {
@@ -352,8 +353,8 @@
                                 [sheet.form addArrangedSubview:[[NMTagListView alloc] initWithTags:p.interests
                                                                                             action:nil]];
                             else
-                                [sheet.form addArrangedSubview:NMLabel(p.interestsPublic ? @"No interests shared yet."
-                                                                                         : @"Interests are not public.",
+                                [sheet.form addArrangedSubview:NMLabel(p.interestsPublic ? NML(@"No interests shared yet.")
+                                                                                         : NML(@"Interests are not public."),
                                                                        14, UIFontWeightRegular)];
                             return;
                         }
@@ -380,8 +381,8 @@
                         }
                         if (!items.count)
                             [sheet.form addArrangedSubview:NMLabel([kind isEqual:@"Groups"] && !p.groupsPublic
-                                                                       ? @"Groups are not public."
-                                                                       : @"Nothing to show yet.",
+                                                                       ? NML(@"Groups are not public.")
+                                                                       : NML(@"Nothing to show yet."),
                                                                    14, UIFontWeightRegular)];
                     }]);
 }

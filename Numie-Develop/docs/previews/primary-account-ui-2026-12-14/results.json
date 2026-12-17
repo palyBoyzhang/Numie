@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-14",
+  "account": "numie@gmail.com",
+  "device": "iPhone 18 Pro / iOS 27.2 Device Hub",
+  "method": "Actual native UI through CUA with AX and screenshots; production account session, no fake session injection",
+  "verifiedIdentity": "Account info email numie@gmail.com, Alex Morgan",
+  "enteredNativeRoutes": [
+    "home",
+    "notifications",
+    "profile",
+    "welcome",
+    "legal",
+    "profileEdit",
+    "profileAccount",
+    "profileField",
+    "profileInterestsEdit",
+    "profilePhoto",
+    "profileGroups",
+    "profileInterests",
+    "profileRSVPs",
+    "friends",
+    "myFriends",
+    "person",
+    "explore",
+    "filters",
+    "createGroup",
+    "event",
+    "registration",
+    "group",
+    "create",
+    "attendees",
+    "ticket",
+    "live",
+    "messages",
+    "chat",
+    "settings",
+    "accountSecurity",
+    "eventContent",
+    "composeContent",
+    "archive",
+    "calendar",
+    "admissions",
+    "groupManagement",
+    "dataExport",
+    "groupAccess",
+    "blockedGroups",
+    "blockedEvents",
+    "liveRoom",
+    "wallet",
+    "settingsDetail",
+    "callPreview",
+    "groupEvents"
+  ],
+  "coverageNote": "Entry into a route does not mean every state or final write action was tested. Main signed-in flows were exercised; 51-route structural audit is separate.",
+  "notEnteredRoutes": [
+    "login",
+    "onboarding",
+    "registered",
+    "waitlist",
+    "groupWelcome",
+    "completeProfile"
+  ],
+  "uiChecks": [
+    "Profile account info, English birth-date sheet cancel, interests, goals, life stages, bio and privacy view",
+    "Profile groups/interests/RSVP lists; RSVP drag in both directions and tap to detail",
+    "New-event starter, blank form disabled publish, date/time cancel, own-group picker and no-change close",
+    "New-group steps 1–4; minimum 3 topics / minimum 5-character name; discard local edits; final cover/create not submitted",
+    "Friend discover, person options, report reason sheet, received/sent requests and friend list",
+    "Friend detail, video-call calling/no-answer/retry/hangup, existing conversation and chat menus",
+    "Inbox unread filter and archive empty illustration",
+    "Explore period, topic search, group search, filter UI; distance options explicitly disabled",
+    "Own-group options/member management/requests; group event list",
+    "Event details, organizer attendance management and ordinary attendee list, ticket QR",
+    "Unregistered event Attend sheet and guest increment: total 1 person -> 2 people; closed without confirmation",
+    "Unregistered event has no Add photos/edit/cancel/check-in management; photo/comment list read and options",
+    "Live video Playing, badge, comment options and report context; returned without submitting report",
+    "Notifications custom more sheet; friend-request notification opens Requests",
+    "Wallet balance 20, seven reference packs, pack switch; no Buy executed",
+    "Account security and Verify email; request fails with production delivery-not-configured response",
+    "Export form empty input disabled after fix; typing 123456 without challenge remains disabled",
+    "Calendar plans/date/time/timezone, system editor opened with actual contents, app-owned Close, ICS share/loading and cancel",
+    "Help, feedback empty Submit disabled, About, both legal documents, privacy settings and blocked lists",
+    "Local image cache clear success; existing account session retained"
+  ],
+  "fixes": [
+    {
+      "issue": "RSVP drag opened event details",
+      "change": "Row uses tap recognizer that must wait for table pan to fail; control touches excluded; VoiceOver activation retained; decelerating/dragging guard",
+      "verification": "Signed build UI: card-text up-drag and image down-drag scroll list without navigation; normal tap still opens detail; final inertia guard compiled/static-analyzed"
+    },
+    {
+      "issue": "Export create enabled with blank proof",
+      "change": "Readiness/password/challenge/code-format validation in VM and submit guard; UI updates on input and disables proof editing while busy",
+      "verification": "Signed UI empty and no-challenge-code cases disabled; actual production VM with fake repositories passed isolated validation and no-request assertions"
+    },
+    {
+      "issue": "System calendar sheet was blank with no usable exit",
+      "change": "Embed editor in app-owned full-screen host with persistent Close, explicit child containment and ICS fallback hint",
+      "verification": "Updated UI showed actual calendar editor; app Close returned; ICS share loaded then dismissed without saving"
+    },
+    {
+      "issue": "Empty manual check-in code button enabled",
+      "change": "Trimmed 36-character UUID validation, disabled submit, guard while working, field enabled states",
+      "verification": "Production validator isolated empty/short/invalid/valid/trim/case checks; no live check-in performed"
+    },
+    {
+      "issue": "Singular counts displayed as 1 rooms / 1 seats",
+      "change": "Correct room/rooms and seat/seats",
+      "verification": "Live Books UI now 1 room; check-in seat expression and final builds checked"
+    }
+  ],
+  "checks": {
+    "debugBuild": "passed with original Simulator.entitlements",
+    "releaseBuild": "passed",
+    "staticAnalysis": "passed",
+    "nativeAudit": "51 routes and 36 original media passed",
+    "loadingAudit": "passed",
+    "backendIsolatedRegression": "50 pass / 25 skip / 0 fail (same-day run, backend unchanged in this UI task)",
+    "exportValidation": "passed",
+    "ticketValidation": "passed"
+  },
+  "remaining": [
+    "Production email delivery: verification/reset cannot complete without actual delivery service",
+    "Real StoreKit sandbox payment/delivery not performed; this session only displayed reference packs with purchase disabled",
+    "Real hardware camera/photo upload/scanner and permission-denial/regrant matrix not reset or completed",
+    "No live account deletion/password change/export creation/financial operations, published content, invitations, friend mutation, reports, blocks or check-ins submitted",
+    "Full registration/first-profile-completion, full-capacity waitlist and group-welcome notification states were not reachable from this complete existing account and were not fabricated in production",
+    "New-group final cover/create step not completed in this UI sweep; IME automation limited textarea input; unsaved local wizard was discarded"
+  ],
+  "testEnvironmentNote": "One unsigned CLI build could not access existing simulator Keychain session. Original simulator entitlement signed build restored original session without reading/resetting credentials or clearing app data.",
+  "localEffect": "Image cache cleared; test form inputs discarded; own conversation read as normal UI access; no calendar event/file saved or shared.",
+  "finalDeviceState": "Signed final repair build installed, existing account retained; returned to Home"
+}

@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "case": "es-320-tabBar",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-393-tabBar",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "zh-Hans-320-tabBar",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-393-tabBar",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "en-320-tabBar",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-393-tabBar",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    }
+  ],
+  "iconAssertions": 150,
+  "unreadValues": [
+    0,
+    1,
+    9,
+    10,
+    99,
+    100,
+    128
+  ],
+  "badgePadding": "passed",
+  "roundedParentClipping": "disabled",
+  "contentPreserved": true
+}

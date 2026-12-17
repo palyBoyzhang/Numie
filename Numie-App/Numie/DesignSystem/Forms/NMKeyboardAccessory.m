@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMKeyboardAccessory.h"
 #import "NMDesign.h"
 void NMInstallKeyboardAccessory(UIResponder *input) {
@@ -7,8 +8,8 @@ void NMInstallKeyboardAccessory(UIResponder *input) {
     UIToolbar *bar=[[UIToolbar alloc]initWithFrame:CGRectMake(0,0,320,44)];
     bar.autoresizingMask=UIViewAutoresizingFlexibleWidth;
     bar.tintColor=NMAccent(); bar.accessibilityIdentifier=@"numie.keyboard.accessory";
-    UIBarButtonItem *done=[[UIBarButtonItem alloc]initWithTitle:@"Done" style:UIBarButtonItemStyleDone target:input action:@selector(resignFirstResponder)];
-    done.accessibilityLabel=@"Done";
+    UIBarButtonItem *done=[[UIBarButtonItem alloc]initWithTitle:NML(@"Done") style:UIBarButtonItemStyleDone target:input action:@selector(resignFirstResponder)];
+    done.accessibilityLabel=NML(@"Done");
     bar.items=@[[[UIBarButtonItem alloc]initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil],done];
     if ([input isKindOfClass:UITextField.class]) ((UITextField *)input).inputAccessoryView=bar;
     else ((UITextView *)input).inputAccessoryView=bar;

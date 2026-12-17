@@ -1,0 +1,1312 @@
+{
+  "date": "2026-12-15",
+  "fileKey": "5DnKUVengZuUUOYnutTlnv",
+  "prototypeInteractions": 0,
+  "scope": "163 indexed design states, not 163 individually executed UI tests. Live section lies outside article.card inventory.",
+  "screens": [
+    {
+      "id": "1:25297",
+      "name": "登录方式",
+      "module": "登录与引导",
+      "source": "Features/Auth/NMAuthViewControllers.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-25297"
+    },
+    {
+      "id": "1:25381",
+      "name": "用户协议",
+      "module": "登录与引导",
+      "source": "Features/Auth/NMAuthViewControllers.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-25381"
+    },
+    {
+      "id": "1:25473",
+      "name": "隐私政策",
+      "module": "登录与引导",
+      "source": "Features/Auth/NMAuthViewControllers.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-25473"
+    },
+    {
+      "id": "1:25547",
+      "name": "姓名 · 未输入",
+      "module": "登录与引导",
+      "source": "Features/Auth/NMAuthViewControllers.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-25547"
+    },
+    {
+      "id": "1:25600",
+      "name": "姓名 · 已输入",
+      "module": "登录与引导",
+      "source": "Features/Auth/NMAuthViewControllers.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-25600"
+    },
+    {
+      "id": "1:25642",
+      "name": "出生日期 · 未选择",
+      "module": "登录与引导",
+      "source": "Features/Auth/NMAuthViewControllers.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-25642"
+    },
+    {
+      "id": "1:25692",
+      "name": "出生日期 · 已选择",
+      "module": "登录与引导",
+      "source": "Features/Auth/NMAuthViewControllers.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-25692"
+    },
+    {
+      "id": "1:25734",
+      "name": "性别 · 未选择",
+      "module": "登录与引导",
+      "source": "Features/Auth/NMAuthViewControllers.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-25734"
+    },
+    {
+      "id": "1:25784",
+      "name": "性别 · 已选择",
+      "module": "登录与引导",
+      "source": "Features/Auth/NMAuthViewControllers.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-25784"
+    },
+    {
+      "id": "1:25837",
+      "name": "城市 · 未输入",
+      "module": "登录与引导",
+      "source": "Features/Auth/NMAuthViewControllers.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-25837"
+    },
+    {
+      "id": "1:25875",
+      "name": "城市 · 已输入",
+      "module": "登录与引导",
+      "source": "Features/Auth/NMAuthViewControllers.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-25875"
+    },
+    {
+      "id": "1:25916",
+      "name": "兴趣 · 未选择",
+      "module": "登录与引导",
+      "source": "Features/Auth/NMAuthViewControllers.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-25916"
+    },
+    {
+      "id": "1:26042",
+      "name": "兴趣 · 已选择",
+      "module": "登录与引导",
+      "source": "Features/Auth/NMAuthViewControllers.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-26042"
+    },
+    {
+      "id": "1:26177",
+      "name": "首页 · 群组活动",
+      "module": "首页与通知",
+      "source": "Features/Home/NMHomeViewController.m; Features/Notifications/NMNotificationsViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-26177"
+    },
+    {
+      "id": "1:26532",
+      "name": "我发布的",
+      "module": "首页与通知",
+      "source": "Features/Home/NMHomeViewController.m; Features/Notifications/NMNotificationsViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-26532"
+    },
+    {
+      "id": "1:26752",
+      "name": "我参加的",
+      "module": "首页与通知",
+      "source": "Features/Home/NMHomeViewController.m; Features/Notifications/NMNotificationsViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-26752"
+    },
+    {
+      "id": "1:26982",
+      "name": "已收藏",
+      "module": "首页与通知",
+      "source": "Features/Home/NMHomeViewController.m; Features/Notifications/NMNotificationsViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-26982"
+    },
+    {
+      "id": "1:27225",
+      "name": "已结束",
+      "module": "首页与通知",
+      "source": "Features/Home/NMHomeViewController.m; Features/Notifications/NMNotificationsViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-27225"
+    },
+    {
+      "id": "1:27477",
+      "name": "草稿",
+      "module": "首页与通知",
+      "source": "Features/Home/NMHomeViewController.m; Features/Notifications/NMNotificationsViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-27477"
+    },
+    {
+      "id": "1:27716",
+      "name": "通知列表",
+      "module": "首页与通知",
+      "source": "Features/Home/NMHomeViewController.m; Features/Notifications/NMNotificationsViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-27716"
+    },
+    {
+      "id": "1:27781",
+      "name": "通知操作",
+      "module": "首页与通知",
+      "source": "Features/Home/NMHomeViewController.m; Features/Notifications/NMNotificationsViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-27781"
+    },
+    {
+      "id": "1:27844",
+      "name": "发现活动",
+      "module": "发现与搜索",
+      "source": "Features/Explore/NMExploreViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-27844"
+    },
+    {
+      "id": "1:28359",
+      "name": "Social Activities",
+      "module": "发现与搜索",
+      "source": "Features/Explore/NMExploreViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-28359"
+    },
+    {
+      "id": "1:28668",
+      "name": "Hobbies",
+      "module": "发现与搜索",
+      "source": "Features/Explore/NMExploreViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-28668"
+    },
+    {
+      "id": "1:28981",
+      "name": "Reading",
+      "module": "发现与搜索",
+      "source": "Features/Explore/NMExploreViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-28981"
+    },
+    {
+      "id": "1:29245",
+      "name": "Outdoors",
+      "module": "发现与搜索",
+      "source": "Features/Explore/NMExploreViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-29245"
+    },
+    {
+      "id": "1:29491",
+      "name": "Career",
+      "module": "发现与搜索",
+      "source": "Features/Explore/NMExploreViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-29491"
+    },
+    {
+      "id": "1:29755",
+      "name": "筛选 · 默认",
+      "module": "发现与搜索",
+      "source": "Features/Explore/NMExploreViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-29755"
+    },
+    {
+      "id": "1:30246",
+      "name": "筛选 · 已选择",
+      "module": "发现与搜索",
+      "source": "Features/Explore/NMExploreViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-30246"
+    },
+    {
+      "id": "1:30737",
+      "name": "搜索 · 未输入",
+      "module": "发现与搜索",
+      "source": "Features/Explore/NMExploreViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-30737"
+    },
+    {
+      "id": "1:30866",
+      "name": "搜索 · 已输入",
+      "module": "发现与搜索",
+      "source": "Features/Explore/NMExploreViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-30866"
+    },
+    {
+      "id": "1:30966",
+      "name": "活动搜索结果",
+      "module": "发现与搜索",
+      "source": "Features/Explore/NMExploreViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-30966"
+    },
+    {
+      "id": "1:31207",
+      "name": "群组搜索结果",
+      "module": "发现与搜索",
+      "source": "Features/Explore/NMExploreViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-31207"
+    },
+    {
+      "id": "1:31280",
+      "name": "活动 · 未收藏",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-31280"
+    },
+    {
+      "id": "1:31677",
+      "name": "活动 · 已收藏",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-31677"
+    },
+    {
+      "id": "1:32036",
+      "name": "金币付费活动",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-32036"
+    },
+    {
+      "id": "1:32364",
+      "name": "主办方活动详情",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-32364"
+    },
+    {
+      "id": "1:32728",
+      "name": "已报名活动",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-32728"
+    },
+    {
+      "id": "1:33095",
+      "name": "已结束活动",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-33095"
+    },
+    {
+      "id": "1:33430",
+      "name": "报名确认",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-33430"
+    },
+    {
+      "id": "1:33789",
+      "name": "金币报名确认",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-33789"
+    },
+    {
+      "id": "1:34113",
+      "name": "报名成功",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-34113"
+    },
+    {
+      "id": "1:34202",
+      "name": "活动票券",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-34202"
+    },
+    {
+      "id": "1:34251",
+      "name": "候补名单",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-34251"
+    },
+    {
+      "id": "1:34312",
+      "name": "参与者列表",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-34312"
+    },
+    {
+      "id": "1:34445",
+      "name": "照片与评论",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-34445"
+    },
+    {
+      "id": "1:34804",
+      "name": "活动相册",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-34804"
+    },
+    {
+      "id": "1:35163",
+      "name": "添加活动照片",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-35163"
+    },
+    {
+      "id": "1:35522",
+      "name": "回复评论",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-35522"
+    },
+    {
+      "id": "1:35881",
+      "name": "添加到日历",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-35881"
+    },
+    {
+      "id": "1:36240",
+      "name": "分享活动",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-36240"
+    },
+    {
+      "id": "1:36599",
+      "name": "举报原因 · 未选择",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-36599"
+    },
+    {
+      "id": "1:36648",
+      "name": "举报原因 · 已选择",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-36648"
+    },
+    {
+      "id": "1:36696",
+      "name": "举报详情 · 未输入 / 未确认",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-36696"
+    },
+    {
+      "id": "1:36752",
+      "name": "举报详情 · 已输入 / 已确认",
+      "module": "活动详情与报名",
+      "source": "Features/Community/NMEventViewController.m; Features/Community/NMBookingViewControllers.m; Features/Content; Features/Calendar; Features/Admissions",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-36752"
+    },
+    {
+      "id": "1:36820",
+      "name": "创建方式",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-36820"
+    },
+    {
+      "id": "1:36910",
+      "name": "新建活动 · 未输入",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-36910"
+    },
+    {
+      "id": "1:37062",
+      "name": "新建活动 · 已输入",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-37062"
+    },
+    {
+      "id": "1:37202",
+      "name": "编辑已有活动",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-37202"
+    },
+    {
+      "id": "1:37337",
+      "name": "报名金币 · 关闭",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-37337"
+    },
+    {
+      "id": "1:37522",
+      "name": "报名金币 · 开启",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-37522"
+    },
+    {
+      "id": "1:37731",
+      "name": "复制往期活动",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-37731"
+    },
+    {
+      "id": "1:37795",
+      "name": "继续草稿",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-37795"
+    },
+    {
+      "id": "1:37869",
+      "name": "编辑草稿",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-37869"
+    },
+    {
+      "id": "1:38007",
+      "name": "选择群组",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-38007"
+    },
+    {
+      "id": "1:38149",
+      "name": "地点搜索 · 未输入",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-38149"
+    },
+    {
+      "id": "1:38198",
+      "name": "地点搜索 · 已输入",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-38198"
+    },
+    {
+      "id": "1:38273",
+      "name": "地点详情",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-38273"
+    },
+    {
+      "id": "1:38308",
+      "name": "自定义地点 · 未输入",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-38308"
+    },
+    {
+      "id": "1:38349",
+      "name": "自定义地点 · 已输入",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-38349"
+    },
+    {
+      "id": "1:38396",
+      "name": "活动描述 · 未输入",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-38396"
+    },
+    {
+      "id": "1:38429",
+      "name": "活动描述 · 已输入",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-38429"
+    },
+    {
+      "id": "1:38462",
+      "name": "活动话题 · 未选择",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-38462"
+    },
+    {
+      "id": "1:38591",
+      "name": "活动话题 · 已选择",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-38591"
+    },
+    {
+      "id": "1:38728",
+      "name": "选择活动封面",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-38728"
+    },
+    {
+      "id": "1:38870",
+      "name": "保存草稿提示",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-38870"
+    },
+    {
+      "id": "1:39012",
+      "name": "发布金币确认",
+      "module": "创建与编辑活动",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-39012"
+    },
+    {
+      "id": "1:39158",
+      "name": "签到管理",
+      "module": "活动管理",
+      "source": "Features/Admissions; Features/Community/NMEventViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-39158"
+    },
+    {
+      "id": "1:39434",
+      "name": "扫码签到",
+      "module": "活动管理",
+      "source": "Features/Admissions; Features/Community/NMEventViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-39434"
+    },
+    {
+      "id": "1:39531",
+      "name": "活动管理菜单",
+      "module": "活动管理",
+      "source": "Features/Admissions; Features/Community/NMEventViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-39531"
+    },
+    {
+      "id": "1:39891",
+      "name": "推荐活动",
+      "module": "活动管理",
+      "source": "Features/Admissions; Features/Community/NMEventViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-39891"
+    },
+    {
+      "id": "1:40251",
+      "name": "取消活动",
+      "module": "活动管理",
+      "source": "Features/Admissions; Features/Community/NMEventViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-40251"
+    },
+    {
+      "id": "1:40611",
+      "name": "发布通知",
+      "module": "活动管理",
+      "source": "Features/Admissions; Features/Community/NMEventViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-40611"
+    },
+    {
+      "id": "1:40982",
+      "name": "我创建的群组",
+      "module": "群组浏览与加入",
+      "source": "Features/Community/NMGroupViewController.m; Features/GroupAccess; Features/GroupWelcome",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-40982"
+    },
+    {
+      "id": "1:41121",
+      "name": "已加入的群组",
+      "module": "群组浏览与加入",
+      "source": "Features/Community/NMGroupViewController.m; Features/GroupAccess; Features/GroupWelcome",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-41121"
+    },
+    {
+      "id": "1:41250",
+      "name": "群组成员",
+      "module": "群组浏览与加入",
+      "source": "Features/Community/NMGroupViewController.m; Features/GroupAccess; Features/GroupWelcome",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-41250"
+    },
+    {
+      "id": "1:41423",
+      "name": "群组活动",
+      "module": "群组浏览与加入",
+      "source": "Features/Community/NMGroupViewController.m; Features/GroupAccess; Features/GroupWelcome",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-41423"
+    },
+    {
+      "id": "1:41481",
+      "name": "加入群组成功",
+      "module": "群组浏览与加入",
+      "source": "Features/Community/NMGroupViewController.m; Features/GroupAccess; Features/GroupWelcome",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-41481"
+    },
+    {
+      "id": "1:41572",
+      "name": "群组成员菜单",
+      "module": "群组浏览与加入",
+      "source": "Features/Community/NMGroupViewController.m; Features/GroupAccess; Features/GroupWelcome",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-41572"
+    },
+    {
+      "id": "1:41701",
+      "name": "群组通知 · 关闭",
+      "module": "群组浏览与加入",
+      "source": "Features/Community/NMGroupViewController.m; Features/GroupAccess; Features/GroupWelcome",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-41701"
+    },
+    {
+      "id": "1:41744",
+      "name": "群组通知 · 开启",
+      "module": "群组浏览与加入",
+      "source": "Features/Community/NMGroupViewController.m; Features/GroupAccess; Features/GroupWelcome",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-41744"
+    },
+    {
+      "id": "1:41810",
+      "name": "退出群组确认",
+      "module": "群组浏览与加入",
+      "source": "Features/Community/NMGroupViewController.m; Features/GroupAccess; Features/GroupWelcome",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-41810"
+    },
+    {
+      "id": "1:41939",
+      "name": "联系群组成员",
+      "module": "群组浏览与加入",
+      "source": "Features/Community/NMGroupViewController.m; Features/GroupAccess; Features/GroupWelcome",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-41939"
+    },
+    {
+      "id": "1:42081",
+      "name": "群组城市 · 未输入",
+      "module": "创建群组",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-42081"
+    },
+    {
+      "id": "1:42126",
+      "name": "群组城市 · 已输入",
+      "module": "创建群组",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-42126"
+    },
+    {
+      "id": "1:42174",
+      "name": "群组话题 · 未选择",
+      "module": "创建群组",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-42174"
+    },
+    {
+      "id": "1:42302",
+      "name": "群组话题 · 已选择",
+      "module": "创建群组",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-42302"
+    },
+    {
+      "id": "1:42433",
+      "name": "群组名称 · 未输入",
+      "module": "创建群组",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-42433"
+    },
+    {
+      "id": "1:42479",
+      "name": "群组名称 · 已输入",
+      "module": "创建群组",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-42479"
+    },
+    {
+      "id": "1:42525",
+      "name": "群组介绍 · 未输入",
+      "module": "创建群组",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-42525"
+    },
+    {
+      "id": "1:42583",
+      "name": "群组介绍 · 已输入",
+      "module": "创建群组",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-42583"
+    },
+    {
+      "id": "1:42640",
+      "name": "群组封面 · 未上传",
+      "module": "创建群组",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-42640"
+    },
+    {
+      "id": "1:42725",
+      "name": "群组封面 · 已上传",
+      "module": "创建群组",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-42725"
+    },
+    {
+      "id": "1:42804",
+      "name": "群组介绍示例",
+      "module": "创建群组",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-42804"
+    },
+    {
+      "id": "1:42852",
+      "name": "创建群组金币确认",
+      "module": "创建群组",
+      "source": "Features/Community/NMCommunityEditorViewController.m",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-42852"
+    },
+    {
+      "id": "1:42911",
+      "name": "群组管理菜单",
+      "module": "群组管理",
+      "source": "Features/GroupManagement; Features/GroupAccess; Features/GroupWelcome",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-42911"
+    },
+    {
+      "id": "1:43042",
+      "name": "设置总览",
+      "module": "群组管理",
+      "source": "Features/GroupManagement; Features/GroupAccess; Features/GroupWelcome",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-43042"
+    },
+    {
+      "id": "1:43103",
+      "name": "基本信息",
+      "module": "群组管理",
+      "source": "Features/GroupManagement; Features/GroupAccess; Features/GroupWelcome",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-43103"
+    },
+    {
+      "id": "1:43299",
+      "name": "新成员设置",
+      "module": "群组管理",
+      "source": "Features/GroupManagement; Features/GroupAccess; Features/GroupWelcome",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-43299"
+    },
+    {
+      "id": "1:43374",
+      "name": "隐私设置",
+      "module": "群组管理",
+      "source": "Features/GroupManagement; Features/GroupAccess; Features/GroupWelcome",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-43374"
+    },
+    {
+      "id": "1:43475",
+      "name": "可选功能",
+      "module": "群组管理",
+      "source": "Features/GroupManagement; Features/GroupAccess; Features/GroupWelcome",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-43475"
+    },
+    {
+      "id": "1:43577",
+      "name": "发现好友",
+      "module": "好友与请求",
+      "source": "Features/Friends",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-43577"
+    },
+    {
+      "id": "1:43705",
+      "name": "我的好友",
+      "module": "好友与请求",
+      "source": "Features/Friends",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-43705"
+    },
+    {
+      "id": "1:43768",
+      "name": "收到 / 发出的请求",
+      "module": "好友与请求",
+      "source": "Features/Friends",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-43768"
+    },
+    {
+      "id": "1:43858",
+      "name": "好友个人资料",
+      "module": "好友与请求",
+      "source": "Features/Friends",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-43858"
+    },
+    {
+      "id": "1:44031",
+      "name": "非好友个人资料",
+      "module": "好友与请求",
+      "source": "Features/Friends",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-44031"
+    },
+    {
+      "id": "1:44202",
+      "name": "仅限好友提示",
+      "module": "好友与请求",
+      "source": "Features/Friends",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-44202"
+    },
+    {
+      "id": "1:44253",
+      "name": "个人资料操作",
+      "module": "好友与请求",
+      "source": "Features/Friends",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-44253"
+    },
+    {
+      "id": "1:44419",
+      "name": "举报用户",
+      "module": "好友与请求",
+      "source": "Features/Friends",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-44419"
+    },
+    {
+      "id": "1:44466",
+      "name": "好友来源筛选",
+      "module": "好友与请求",
+      "source": "Features/Friends",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-44466"
+    },
+    {
+      "id": "1:44588",
+      "name": "年龄筛选",
+      "module": "好友与请求",
+      "source": "Features/Friends",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-44588"
+    },
+    {
+      "id": "1:44721",
+      "name": "全部消息",
+      "module": "消息与视频通话",
+      "source": "Features/Messaging; Features/Calls",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-44721"
+    },
+    {
+      "id": "1:44824",
+      "name": "未读消息",
+      "module": "消息与视频通话",
+      "source": "Features/Messaging; Features/Calls",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-44824"
+    },
+    {
+      "id": "1:44913",
+      "name": "聊天消息 · 未输入",
+      "module": "消息与视频通话",
+      "source": "Features/Messaging; Features/Calls",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-44913"
+    },
+    {
+      "id": "1:44991",
+      "name": "聊天消息 · 已输入",
+      "module": "消息与视频通话",
+      "source": "Features/Messaging; Features/Calls",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-44991"
+    },
+    {
+      "id": "1:45070",
+      "name": "聊天操作",
+      "module": "消息与视频通话",
+      "source": "Features/Messaging; Features/Calls",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-45070"
+    },
+    {
+      "id": "1:45194",
+      "name": "新消息 · 未选联系人",
+      "module": "消息与视频通话",
+      "source": "Features/Messaging; Features/Calls",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-45194"
+    },
+    {
+      "id": "1:45295",
+      "name": "新消息 · 已选联系人",
+      "module": "消息与视频通话",
+      "source": "Features/Messaging; Features/Calls",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-45295"
+    },
+    {
+      "id": "1:45396",
+      "name": "归档消息",
+      "module": "消息与视频通话",
+      "source": "Features/Messaging; Features/Calls",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-45396"
+    },
+    {
+      "id": "1:45446",
+      "name": "通话连接中",
+      "module": "消息与视频通话",
+      "source": "Features/Messaging; Features/Calls",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-45446"
+    },
+    {
+      "id": "1:45514",
+      "name": "通话已接通",
+      "module": "消息与视频通话",
+      "source": "Features/Messaging; Features/Calls",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-45514"
+    },
+    {
+      "id": "1:45574",
+      "name": "无人接听",
+      "module": "消息与视频通话",
+      "source": "Features/Messaging; Features/Calls",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-45574"
+    },
+    {
+      "id": "1:45619",
+      "name": "通话已结束",
+      "module": "消息与视频通话",
+      "source": "Features/Messaging; Features/Calls",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-45619"
+    },
+    {
+      "id": "1:45675",
+      "name": "我的主页",
+      "module": "我的资料",
+      "source": "Features/Profile",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-45675"
+    },
+    {
+      "id": "1:45782",
+      "name": "我的群组",
+      "module": "我的资料",
+      "source": "Features/Profile",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-45782"
+    },
+    {
+      "id": "1:45847",
+      "name": "我的兴趣",
+      "module": "我的资料",
+      "source": "Features/Profile",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-45847"
+    },
+    {
+      "id": "1:45911",
+      "name": "编辑个人资料",
+      "module": "我的资料",
+      "source": "Features/Profile",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-45911"
+    },
+    {
+      "id": "1:46040",
+      "name": "账户信息",
+      "module": "我的资料",
+      "source": "Features/Profile",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-46040"
+    },
+    {
+      "id": "1:46168",
+      "name": "更换头像",
+      "module": "我的资料",
+      "source": "Features/Profile",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-46168"
+    },
+    {
+      "id": "1:46296",
+      "name": "所在地 · 未输入",
+      "module": "我的资料",
+      "source": "Features/Profile",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-46296"
+    },
+    {
+      "id": "1:46331",
+      "name": "所在地 · 已输入",
+      "module": "我的资料",
+      "source": "Features/Profile",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-46331"
+    },
+    {
+      "id": "1:46368",
+      "name": "编辑兴趣 · 未选择",
+      "module": "我的资料",
+      "source": "Features/Profile",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-46368"
+    },
+    {
+      "id": "1:46488",
+      "name": "编辑兴趣 · 已选择",
+      "module": "我的资料",
+      "source": "Features/Profile",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-46488"
+    },
+    {
+      "id": "1:46611",
+      "name": "交友目的 · 未选择",
+      "module": "我的资料",
+      "source": "Features/Profile",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-46611"
+    },
+    {
+      "id": "1:46680",
+      "name": "交友目的 · 已选择",
+      "module": "我的资料",
+      "source": "Features/Profile",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-46680"
+    },
+    {
+      "id": "1:46752",
+      "name": "人生阶段 · 未选择",
+      "module": "我的资料",
+      "source": "Features/Profile",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-46752"
+    },
+    {
+      "id": "1:46828",
+      "name": "人生阶段 · 已选择",
+      "module": "我的资料",
+      "source": "Features/Profile",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-46828"
+    },
+    {
+      "id": "1:46905",
+      "name": "个人介绍 · 未输入",
+      "module": "我的资料",
+      "source": "Features/Profile",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-46905"
+    },
+    {
+      "id": "1:46937",
+      "name": "个人介绍 · 已输入",
+      "module": "我的资料",
+      "source": "Features/Profile",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-46937"
+    },
+    {
+      "id": "1:46981",
+      "name": "设置",
+      "module": "设置与金币",
+      "source": "Features/Settings; Features/AccountSecurity; Features/DataExport",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-46981"
+    },
+    {
+      "id": "1:47120",
+      "name": "金币套餐 · 选择 20",
+      "module": "设置与金币",
+      "source": "Features/Settings; Features/AccountSecurity; Features/DataExport",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-47120"
+    },
+    {
+      "id": "1:47258",
+      "name": "金币套餐 · 选择 60",
+      "module": "设置与金币",
+      "source": "Features/Settings; Features/AccountSecurity; Features/DataExport",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-47258"
+    },
+    {
+      "id": "1:47396",
+      "name": "推送通知 · 关闭",
+      "module": "设置与金币",
+      "source": "Features/Settings; Features/AccountSecurity; Features/DataExport",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-47396"
+    },
+    {
+      "id": "1:47477",
+      "name": "推送通知 · 开启",
+      "module": "设置与金币",
+      "source": "Features/Settings; Features/AccountSecurity; Features/DataExport",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-47477"
+    },
+    {
+      "id": "1:47570",
+      "name": "Email updates",
+      "module": "设置与金币",
+      "source": "Features/Settings; Features/AccountSecurity; Features/DataExport",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-47570"
+    },
+    {
+      "id": "1:47646",
+      "name": "Help center",
+      "module": "设置与金币",
+      "source": "Features/Settings; Features/AccountSecurity; Features/DataExport",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-47646"
+    },
+    {
+      "id": "1:47693",
+      "name": "意见反馈 · 未输入",
+      "module": "设置与金币",
+      "source": "Features/Settings; Features/AccountSecurity; Features/DataExport",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-47693"
+    },
+    {
+      "id": "1:47726",
+      "name": "意见反馈 · 已输入",
+      "module": "设置与金币",
+      "source": "Features/Settings; Features/AccountSecurity; Features/DataExport",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-47726"
+    },
+    {
+      "id": "1:47761",
+      "name": "Rate Numie app",
+      "module": "设置与金币",
+      "source": "Features/Settings; Features/AccountSecurity; Features/DataExport",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-47761"
+    },
+    {
+      "id": "1:47804",
+      "name": "About Numie",
+      "module": "设置与金币",
+      "source": "Features/Settings; Features/AccountSecurity; Features/DataExport",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-47804"
+    },
+    {
+      "id": "1:47843",
+      "name": "Cookie settings",
+      "module": "设置与金币",
+      "source": "Features/Settings; Features/AccountSecurity; Features/DataExport",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-47843"
+    },
+    {
+      "id": "1:47924",
+      "name": "注销账户",
+      "module": "设置与金币",
+      "source": "Features/Settings; Features/AccountSecurity; Features/DataExport",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-47924"
+    },
+    {
+      "id": "1:47963",
+      "name": "注销确认",
+      "module": "设置与金币",
+      "source": "Features/Settings; Features/AccountSecurity; Features/DataExport",
+      "verification": "indexed; not individually visually accepted",
+      "url": "https://www.figma.com/design/5DnKUVengZuUUOYnutTlnv/Numie?node-id=1-47963"
+    }
+  ]
+}

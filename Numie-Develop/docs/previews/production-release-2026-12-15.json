@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-15",
+  "domain": "https://numieapi.numiesprout.store",
+  "release": "/srv/apps/numie/releases/20261215-groups",
+  "previous": "/srv/apps/numie/releases/20261209-coins",
+  "rollback": "/srv/apps/numie/releases/20261215-pre-groups-rollback",
+  "backup": "/var/backups/numie/20261215T053321Z",
+  "backupChecksums": "passed: database, files, configuration",
+  "schemaBefore": 21,
+  "schemaAfter": 22,
+  "archiveSha256": "d06bd57e81a02153235f144fd551a9c88bf6c18ce2eeb245b5bc3da92dd7a56d",
+  "fileChecksums": "134 verified",
+  "localSmoke": {
+    "bootstrap": 200,
+    "admin": 200,
+    "adminJavaScript": 200,
+    "coverImage": 200
+  },
+  "publicSmoke": {
+    "health": 200,
+    "adminLogin": 200,
+    "groupSettings": 200,
+    "groupEntries": 200,
+    "notificationPreferences": 200,
+    "notifications": 200,
+    "adminHTML": 200,
+    "coverImage": 200,
+    "attendancePrices": "all zero",
+    "verificationSessionLogout": 200
+  },
+  "businessBefore": {
+    "users": 11,
+    "groups": 6,
+    "events": 18,
+    "registrations": 64,
+    "walletLedgerRows": 1,
+    "coinTotal": 20
+  },
+  "businessAfter": {
+    "users": 11,
+    "groups": 6,
+    "events": 18,
+    "registrations": 64,
+    "walletLedgerRows": 1,
+    "coinTotal": 20
+  },
+  "service": {
+    "state": "active",
+    "restarts": 0,
+    "recentErrorPriorityJournalEntries": 0
+  },
+  "appDistribution": "Native App changes require a new build/install; this release updates API and web admin",
+  "deliveryLimit": "APNs and SMTP not configured; no actual system push or email delivery enabled",
+  "productionVerificationWrites": "Administrator verification login/logout and deployment metadata only; no user content, settings, social or financial mutations",
+  "rollbackSchemaCompatibility": "verified with existing runtime database credentials, no rollback performed"
+}

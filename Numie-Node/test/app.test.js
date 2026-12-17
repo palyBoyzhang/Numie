@@ -114,9 +114,15 @@ test("POST /api/ai/chat 校验空消息", async () => {
 });
 
 test('retired H5 App routes no longer serve frontend assets', async () => {
-  for (const path of ['/app/', '/app/index.html', '/app/assets/numie/cover-01.webp']) {
+  for (const path of ['/app/', '/app/index.html', '/app/assets/main.js']) {
     const response = await fetch(baseUrl + path);
     assert.equal(response.status, 404);
     assert.match(response.headers.get('content-type'), /application\/json/);
   }
+});
+
+// Admin's design-cover library remains available without reintroducing an H5 App.
+test('design cover library serves image bytes only',async()=>{
+ const r=await fetch(baseUrl+'/app/assets/numie/cover-01.webp');assert.equal(r.status,200);assert.match(r.headers.get('content-type'),/^image\/webp/);
+ const denied=await fetch(baseUrl+'/app/assets/numie/nonexistent.webp');assert.equal(denied.status,404);
 });

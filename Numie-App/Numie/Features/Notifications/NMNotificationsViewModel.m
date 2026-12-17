@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMNotificationsViewModel.h"
 #import "NMAppStore.h"
 @implementation NMNoticeSection
@@ -76,12 +77,12 @@
     NSMutableArray *sections = NSMutableArray.new;
     NSCalendar *calendar = NSCalendar.currentCalendar;
     NSDateFormatter *formatter = NSDateFormatter.new;
-    formatter.locale = [NSLocale localeWithLocaleIdentifier:@"en_US"];
+    formatter.locale = NMAppLocale();
     formatter.dateFormat = @"MMMM d";
     for (NMNotice *notice in self.items) {
         NSDate *date = NMISODate(notice.createdAt) ?: NSDate.date;
-        NSString *title = [calendar isDateInToday:date]       ? @"Today"
-                          : [calendar isDateInYesterday:date] ? @"Yesterday"
+        NSString *title = [calendar isDateInToday:date]       ? NML(@"Today")
+                          : [calendar isDateInYesterday:date] ? NML(@"Yesterday")
                                                               : [formatter stringFromDate:date];
         NMNoticeSection *section = sections.lastObject;
         if (![section.title isEqual:title]) {
@@ -134,7 +135,7 @@
         return @"";
     NSInteger minutes = MAX(0, (NSInteger)(-[date timeIntervalSinceNow] / 60));
     if (minutes < 1)
-        return @"Just now";
+        return NML(@"Just now");
     if (minutes < 60)
         return [NSString stringWithFormat:@"%ld %@ ago", (long)minutes, minutes == 1 ? @"minute" : @"minutes"];
     if (minutes < 1440) {
@@ -142,8 +143,8 @@
         return [NSString stringWithFormat:@"%ld %@ ago", (long)hours, hours == 1 ? @"hour" : @"hours"];
     }
     NSDateFormatter *f = NSDateFormatter.new;
-    f.locale = [NSLocale localeWithLocaleIdentifier:@"en_US"];
-    f.dateFormat = @"MMM d";
+    f.locale = NMAppLocale();
+    f.locale=NMAppLocale();f.dateFormat=[NSDateFormatter dateFormatFromTemplate:@"MMMd" options:0 locale:NMAppLocale()];
     return [f stringFromDate:date];
 }
 @end

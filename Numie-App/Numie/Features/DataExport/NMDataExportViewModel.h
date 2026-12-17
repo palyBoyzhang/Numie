@@ -6,6 +6,7 @@
 @property(nonatomic, readonly) BOOL working, hasPassword, emailCodeAvailable;
 @property(nonatomic,copy,readonly) NSString *email;
 - (BOOL)hasGrant:(NSString *)identifier;
+- (BOOL)canVerifyWithPassword:(NSString *)password code:(NSString *)code;
 - (void)refresh;
 - (void)requestCode;
 - (void)createWithPassword:(NSString *)password code:(NSString *)code completion:(void (^)(BOOL))completion;

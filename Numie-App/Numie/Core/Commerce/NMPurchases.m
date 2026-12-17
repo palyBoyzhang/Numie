@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMPurchases.h"
 #import "NMAPIClient.h"
 #import "NMAppStore.h"
@@ -21,7 +22,7 @@
 - (void)products:(void (^)(NSDictionary *,NSString *))completion catalog:(void (^)(NSDictionary *))catalog {
  if(!NSThread.isMainThread){dispatch_async(dispatch_get_main_queue(),^{[self products:completion catalog:catalog];});return;}
  [NMAPIClient requestPath:@"/api/v1/wallet" method:@"GET" body:nil completion:^(NSDictionary *context,NSInteger status,NSString *error){
-  if(error||status!=200){completion(nil,error?:context[@"error"]?:@"Unable to load products.");return;}
+  if(error||status!=200){completion(nil,error?:context[@"error"]?:NML(@"Unable to load products."));return;}
   if(catalog)catalog(context);
   NSMutableSet *identifiers=NSMutableSet.new;for(NSDictionary *entry in context[@"products"])[identifiers addObject:entry[@"id"]];
   SKProductsRequest *request=[[SKProductsRequest alloc] initWithProductIdentifiers:identifiers];request.delegate=self;
@@ -40,25 +41,25 @@
 
   };
   [self.requests setObject:[done copy] forKey:request];[request start];
-  dispatch_after(dispatch_time(DISPATCH_TIME_NOW,30*NSEC_PER_SEC),dispatch_get_main_queue(),^{if([self.requests objectForKey:request]){[request cancel];[self completeRequest:request products:nil error:@"The App Store did not respond. Please try again."];}});
+  dispatch_after(dispatch_time(DISPATCH_TIME_NOW,30*NSEC_PER_SEC),dispatch_get_main_queue(),^{if([self.requests objectForKey:request]){[request cancel];[self completeRequest:request products:nil error:NML(@"The App Store did not respond. Please try again.")];}});
  }];
 }
 - (void)completeRequest:(SKProductsRequest *)request products:(NSArray *)products error:(NSString *)error {if(!NSThread.isMainThread){dispatch_async(dispatch_get_main_queue(),^{[self completeRequest:request products:products error:error];});return;}void (^done)(NSArray *,NSString *)=[self.requests objectForKey:request];[self.requests removeObjectForKey:request];if(done)done(products,error);}
 - (void)productsRequest:(SKProductsRequest *)request didReceiveResponse:(SKProductsResponse *)response {[self completeRequest:request products:response.products error:nil];}
-- (void)request:(SKRequest *)request didFailWithError:(NSError *)error {[self completeRequest:(id)request products:nil error:@"Unable to load App Store products. Please try again."];}
+- (void)request:(SKRequest *)request didFailWithError:(NSError *)error {[self completeRequest:(id)request products:nil error:NML(@"Unable to load App Store products. Please try again.")];}
 - (void)purchase:(NSString *)productID progress:(void (^)(NMPurchaseStage))progress completion:(void (^)(NSDictionary *,NSString *))completion {
  if(!NSThread.isMainThread){dispatch_async(dispatch_get_main_queue(),^{[self purchase:productID progress:progress completion:completion];});return;}
  [self resumePending];
- if(![SKPaymentQueue canMakePayments]){completion(nil,@"Purchases are not available on this device.");return;}
- if(self.purchaseCompletion){completion(nil,@"A purchase is already in progress.");return;}
- for(SKPaymentTransaction *transaction in SKPaymentQueue.defaultQueue.transactions)if([transaction.payment.productIdentifier isEqual:productID]){completion(nil,@"A previous purchase is still being processed. Please try again shortly.");return;}
- SKProduct *product=self.catalog[productID];if(!product){completion(nil,@"Please reload the available products.");return;}
+ if(![SKPaymentQueue canMakePayments]){completion(nil,NML(@"Purchases are not available on this device."));return;}
+ if(self.purchaseCompletion){completion(nil,NML(@"A purchase is already in progress."));return;}
+ for(SKPaymentTransaction *transaction in SKPaymentQueue.defaultQueue.transactions)if([transaction.payment.productIdentifier isEqual:productID]){completion(nil,NML(@"A previous purchase is still being processed. Please try again shortly."));return;}
+ SKProduct *product=self.catalog[productID];if(!product){completion(nil,NML(@"Please reload the available products."));return;}
  self.purchaseCompletion=completion;self.activeProduct=productID;self.purchaseProgress=progress;
  if(self.purchaseProgress)self.purchaseProgress(NMPurchaseStagePreparing);
  [NMAPIClient requestPath:@"/api/v1/wallet" method:@"GET" body:nil completion:^(NSDictionary *context,NSInteger status,NSString *error){
   BOOL allowed=NO;for(NSDictionary *entry in context[@"products"])if([entry[@"id"] isEqual:productID])allowed=YES;
   NSUUID *account=[[NSUUID alloc] initWithUUIDString:context[@"appAccountToken"]?:@""];
-  if(error||status!=200||!account||!allowed){[self finishUI:nil error:error?:context[@"error"]?:@"Unable to start purchase."];return;}
+  if(error||status!=200||!account||!allowed){[self finishUI:nil error:error?:context[@"error"]?:NML(@"Unable to start purchase.")];return;}
   SKMutablePayment *payment=[SKMutablePayment paymentWithProduct:product];payment.applicationUsername=account.UUIDString.lowercaseString;payment.quantity=1;if(self.purchaseProgress)self.purchaseProgress(NMPurchaseStageAwaitingPayment);[SKPaymentQueue.defaultQueue addPayment:payment];
  }];
 }
@@ -68,7 +69,7 @@
  NSString *identifier=transaction.transactionIdentifier;
  NSString *identity=[NMAPIClient token]?:@"";
  if(![NMAPIClient hasSession]||!NMAppStore.shared.snapshot[@"profileCompletionRequired"]||[NMAppStore.shared.snapshot[@"profileCompletionRequired"]boolValue]||!identifier.length){
-  if([self.activeProduct isEqual:transaction.payment.productIdentifier])[self finishUI:nil error:@"Coin delivery is pending. Sign in and reopen Numie coins to retry."];
+  if([self.activeProduct isEqual:transaction.payment.productIdentifier])[self finishUI:nil error:NML(@"Coin delivery is pending. Sign in and reopen Numie coins to retry.")];
   return;
  }
  if([self.delivering containsObject:identifier])return;
@@ -84,7 +85,7 @@
    if(active)[self finishUI:result error:nil];
   }else{
    // Keep purchased transactions in Apple's queue until the server confirms durable delivery.
-   if(active)[self finishUI:nil error:error?:result[@"error"]?:@"Payment received. Coin delivery is pending. Reopen Numie coins to retry."];
+   if(active)[self finishUI:nil error:error?:result[@"error"]?:NML(@"Payment received. Coin delivery is pending. Reopen Numie coins to retry.")];
   }
  }];
 }
@@ -92,8 +93,8 @@
  if(!NSThread.isMainThread){NSArray *copy=transactions.copy;dispatch_async(dispatch_get_main_queue(),^{[self paymentQueue:queue updatedTransactions:copy];});return;}
  for(SKPaymentTransaction *transaction in transactions)switch(transaction.transactionState){
   case SKPaymentTransactionStatePurchased:case SKPaymentTransactionStateRestored:[self deliver:transaction];break;
-  case SKPaymentTransactionStateFailed:{BOOL cancelled=transaction.error.code==SKErrorPaymentCancelled;[queue finishTransaction:transaction];if([self.activeProduct isEqual:transaction.payment.productIdentifier])[self finishUI:nil error:cancelled?@"Purchase cancelled.":@"Purchase failed. Please try again."];break;}
-  case SKPaymentTransactionStateDeferred:if([self.activeProduct isEqual:transaction.payment.productIdentifier])[self finishUI:nil error:@"Purchase is awaiting approval. Coins will appear after the payment is approved."];break;
+  case SKPaymentTransactionStateFailed:{BOOL cancelled=transaction.error.code==SKErrorPaymentCancelled;[queue finishTransaction:transaction];if([self.activeProduct isEqual:transaction.payment.productIdentifier])[self finishUI:nil error:cancelled?NML(@"Purchase cancelled."):NML(@"Purchase failed. Please try again.")];break;}
+  case SKPaymentTransactionStateDeferred:if([self.activeProduct isEqual:transaction.payment.productIdentifier])[self finishUI:nil error:NML(@"Purchase is awaiting approval. Coins will appear after the payment is approved.")];break;
   case SKPaymentTransactionStatePurchasing:break;
  }
 }

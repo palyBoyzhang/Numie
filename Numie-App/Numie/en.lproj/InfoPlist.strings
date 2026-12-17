@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Numie uses the camera for your local video call preview, taking profile or event photos, and scanning event tickets as their organizer.";
+"NSPhotoLibraryUsageDescription" = "Numie requests photo library access when you choose a profile photo, a group or event cover, or photos to share with an event.";
+"NSCalendarsUsageDescription" = "On iOS 16, Numie requests calendar access only when you choose to add an event to your calendar.";
+"NSCalendarsWriteOnlyAccessUsageDescription" = "Numie adds the events you choose to your calendar. It does not read your existing calendar events.";
+"NSMicrophoneUsageDescription" = "Numie requests microphone access when you open a video call preview or choose an audio feature. The call preview does not record or send audio.";

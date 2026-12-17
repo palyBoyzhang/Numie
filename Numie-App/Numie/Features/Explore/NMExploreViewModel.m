@@ -50,15 +50,6 @@ NSArray<NSString *> *NMExploreCategories(void) {
  [self refresh];__weak typeof(self) w=self;
  [self.filterRepository refresh:^(NSError *error){if(generation!=w.filterGeneration)return;w.switchingFilter=NO;if(w.onChange)w.onChange();}];
 }
-- (NSArray *)cities {
-    NSMutableOrderedSet *cities = NSMutableOrderedSet.new;
-    for (NSDictionary *g in NMArray(NMAppStore.shared.snapshot[@"groups"]))
-        if (NMString(g[@"city"]).length)
-            [cities addObject:g[@"city"]];
-    if (self.snapshot.profile.city.length)
-        [cities addObject:self.snapshot.profile.city];
-    return cities.array;
-}
 - (NSArray *)groups {
     NSMutableArray *groups = NSMutableArray.new;
     NSString *query = [self.query stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];

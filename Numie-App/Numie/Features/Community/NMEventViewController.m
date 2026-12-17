@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMContentScrollView.h"
 #import "NMAvatarPicker.h"
 #import "NMActionSheet.h"
@@ -12,7 +13,7 @@
 #import "NMTagListView.h"
 static NSString *NMEventTimeDescription(NMEvent *event) {
  if(!event.startAt)return event.timeText;
- NSTimeZone *zone=[NSTimeZone timeZoneWithName:event.timeZone]?:NSTimeZone.localTimeZone;NSDateFormatter *formatter=NSDateFormatter.new;formatter.locale=[NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];formatter.timeZone=zone;formatter.dateFormat=@"h:mm a";
+ NSTimeZone *zone=[NSTimeZone timeZoneWithName:event.timeZone]?:NSTimeZone.localTimeZone;NSDateFormatter *formatter=NSDateFormatter.new;formatter.locale=[NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];formatter.timeZone=zone;formatter.locale=NMAppLocale();formatter.dateFormat=[NSDateFormatter dateFormatFromTemplate:@"jm" options:0 locale:NMAppLocale()];
  NSString *start=[formatter stringFromDate:event.startAt],*end=event.endAt?[formatter stringFromDate:event.endAt]:@"";
  return [NSString stringWithFormat:@"%@%@ %@",start,end.length?[@" – " stringByAppendingString:end]:@"",[zone abbreviationForDate:event.startAt]];
 }
@@ -22,7 +23,8 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
 }
 @interface NMEventViewController ()
 @property(nonatomic, strong) NMCommunityViewModel *model;
-@property(nonatomic) BOOL descriptionExpanded,contentLoaded,attendeesLoaded,attendeesLoading,liking,picking;
+@property(nonatomic) BOOL descriptionExpanded,contentLoaded,attendeesLoaded,attendeesLoading,picking;
+@property(nonatomic,strong) NSMutableSet<NSNumber *> *likingComments;
 @property(nonatomic,strong) NSArray<NSDictionary *> *attendees;
 @property(nonatomic,strong) NSURLSessionDataTask *attendeesTask;
 @property(nonatomic,strong) NSError *attendeesError;
@@ -38,6 +40,7 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
     if ((self = [super init])) {
         _model = [[NMCommunityViewModel alloc] initWithID:identifier groupName:@""];
         _attendees = @[];
+        _likingComments = NSMutableSet.new;
         _eventContent = @{};
     }
     return self;
@@ -48,7 +51,7 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.view.accessibilityIdentifier = @"numie.native.event";
-    [self buildFormWithTitle:@"Event" close:NO];
+    [self buildFormWithTitle:NML(@"Event") close:NO];
     self.scroll.delaysContentTouches = NO;
     self.scroll.alwaysBounceVertical = YES;
     NMCommunityFullBleed(self);
@@ -63,13 +66,13 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
             if (e)
                 NMCommunityShare(weakSelf, [NSString stringWithFormat:@"%@\n%@\n%@", e.title, e.dateText, e.location]);
         }];
-    share.accessibilityLabel = @"Share event";
+    share.accessibilityLabel = NML(@"Share event");
     NMButton *options = [NMButton button:@""
                                   symbol:@"flag"
                                   action:^{
                                       [weakSelf options];
                                   }];
-    options.accessibilityLabel = @"Event options";options.backgroundColor=NMColor(0x171717);options.tintColor=UIColor.whiteColor;
+    options.accessibilityLabel = NML(@"Event options");options.backgroundColor=NMColor(0x171717);options.tintColor=UIColor.whiteColor;
     [self.toolbarActions addArrangedSubview:share];
     [self.toolbarActions addArrangedSubview:options];
     self.model.onChange = ^{
@@ -82,7 +85,7 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
     [self refresh];
 }
 - (BOOL)hasUnsavedChanges {
-    return self.model.working || self.saving || self.liking || self.picking;
+    return self.model.working || self.saving || self.likingComments.count > 0 || self.picking;
 }
 - (void)refresh {
  self.hasRequested=YES;self.contentLoaded=NO;self.attendeesLoaded=NO;[self.model refresh];[self loadSectionsIfNeeded];
@@ -114,8 +117,8 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
             [state showLoading];
         else
             [state showMessage:self.model.error                             ? self.model.error.localizedDescription
-                           : (!self.hasRequested || self.model.loading) ? @"Loading event…"
-                                                                        : @"Event unavailable"
+                           : (!self.hasRequested || self.model.loading) ? NML(@"Loading event…")
+                                                                        : NML(@"Event unavailable")
                      retry:^{
                          [weakSelf refresh];
                      }];
@@ -131,9 +134,9 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
                                               14, UIFontWeightRegular)];
         [self.form
             addArrangedSubview:
-                NMLabel(@"Private group event. Join the group to see the exact meeting place and detailed content.", 15,
+                NMLabel(NML(@"Private group event. Join the group to see the exact meeting place and detailed content."), 15,
                         UIFontWeightRegular)];
-        [self.footer addArrangedSubview:[NMButton button:@"View group"
+        [self.footer addArrangedSubview:[NMButton button:NML(@"View group")
                                                   symbol:@"lock"
                                                   action:^{
                                                       [NMRouter openRoute:@"group"
@@ -168,10 +171,10 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
     BOOL queued = event.waitlistCount > 0;
     BOOL full = event.capacity > 0 && event.count >= event.capacity;
     if (cancelled || ended || event.hosted || going) {
-        UILabel *banner = NMLabel(cancelled      ? @"This event was cancelled."
-                                  : ended        ? @"This event has ended."
-                                  : event.hosted ? @"You're hosting this event."
-                                                 : @"You're going to this event!",
+        UILabel *banner = NMLabel(cancelled      ? NML(@"This event was cancelled.")
+                                  : ended        ? NML(@"This event has ended.")
+                                  : event.hosted ? NML(@"You're hosting this event.")
+                                                 : NML(@"You're going to this event!"),
                                   13, UIFontWeightSemibold);
         banner.textColor = NMAccent();
         [body addArrangedSubview:banner];
@@ -185,16 +188,15 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
         }
     NMButton *community=[NMButton button:@"" symbol:nil action:^{[NMRouter openRoute:@"group" parameters:@{@"id":@(event.groupID),@"name":event.groupName} from:weakSelf modal:NO];}];community.backgroundColor=UIColor.clearColor;community.accessibilityLabel=event.groupName;
     UIStackView *groupRow=NMStack(UILayoutConstraintAxisHorizontal,10);groupRow.alignment=UIStackViewAlignmentCenter;groupRow.userInteractionEnabled=NO;NMImageView *groupPhoto=NMImageView.new;groupPhoto.layer.cornerRadius=19;groupPhoto.layer.borderWidth=1;groupPhoto.layer.borderColor=NMAccent().CGColor;[groupPhoto.widthAnchor constraintEqualToConstant:38].active=YES;[groupPhoto.heightAnchor constraintEqualToConstant:38].active=YES;[groupPhoto loadPath:NMCoverPath(group?group.cover:event.cover,group.coverURL?:@"")];[groupRow addArrangedSubview:groupPhoto];UILabel *groupName=NMLabel(event.groupName,13,UIFontWeightSemibold);groupName.textColor=NMAccent();[groupRow addArrangedSubview:groupName];[groupRow addArrangedSubview:UIView.new];[community addSubview:groupRow];NMPin(groupRow,community,UIEdgeInsetsZero);[body addArrangedSubview:community];
-    UILabel *price=NMLabel(event.priceCoins>0?[NSString stringWithFormat:@"%ld coins",(long)event.priceCoins]:@"Free",12,UIFontWeightRegular);price.textColor=NMColor(0x6e6460);[body addArrangedSubview:price];[body setCustomSpacing:7 afterView:price];
     UIStackView *actions=NMStack(UILayoutConstraintAxisHorizontal,9);actions.alignment=UIStackViewAlignmentFill;
     NMButton *attend = [NMButton
-        button:going                       ? @"View ticket"
-               : event.canManageAttendance ? @"Manage attendees"
-               : cancelled                 ? @"Cancelled"
-               : ended                     ? @"Event ended"
-               : waitlisted                ? @"Waitlisted"
-               : (full || queued)          ? @"Join waitlist"
-                                           : @"Attend"
+        button:going                       ? NML(@"View ticket")
+               : event.canManageAttendance ? NML(@"Manage attendees")
+               : cancelled                 ? NML(@"Cancelled")
+               : ended                     ? NML(@"Event ended")
+               : waitlisted                ? NML(@"Waitlisted")
+               : (full || queued)          ? NML(@"Join waitlist")
+                                           : NML(@"Attend")
         symbol:nil
         action:^{
             if (going)
@@ -208,12 +210,11 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
         }];
     attend.gradient = YES;attend.layer.cornerRadius=12;
     attend.enabled =
-        !self.submitting && (going || event.canManageAttendance || (!cancelled && !ended && event.priceCoins == 0));
+        !self.submitting && (going || event.canManageAttendance || (!cancelled && !ended));
     [attend.widthAnchor constraintGreaterThanOrEqualToConstant:150].active = YES;
 
     [actions addArrangedSubview:attend];
-    BOOL saved=[self.model.snapshot.saved containsObject:@(event.identifier)];NMButton *save=[NMButton button:saved?@"Saved":@"Save" symbol:saved?@"heart.fill":@"heart" action:^{[weakSelf save];}];save.accessibilityLabel=saved?@"Unsave event":@"Save event";save.layer.cornerRadius=12;save.backgroundColor=NMColor(0x171717);save.tintColor=UIColor.whiteColor;[save setTitleColor:UIColor.whiteColor forState:UIControlStateNormal];save.enabled=!self.submitting;[save.widthAnchor constraintEqualToConstant:98].active=YES;[actions addArrangedSubview:save];[body addArrangedSubview:actions];
-    if(event.priceCoins>0&&!going)[body addArrangedSubview:NMLabel(@"Paid event booking is not available yet.",12,UIFontWeightRegular)];
+    BOOL saved=[self.model.snapshot.saved containsObject:@(event.identifier)];NMButton *save=[NMButton button:saved?NML(@"Saved"):NML(@"Save") symbol:saved?@"heart.fill":@"heart" action:^{[weakSelf save];}];save.accessibilityLabel=saved?NML(@"Unsave event"):NML(@"Save event");save.layer.cornerRadius=12;save.backgroundColor=NMColor(0x171717);save.tintColor=UIColor.whiteColor;[save setTitleColor:UIColor.whiteColor forState:UIControlStateNormal];save.enabled=!self.submitting;[save.widthAnchor constraintEqualToConstant:98].active=YES;[actions addArrangedSubview:save];[body addArrangedSubview:actions];
     UIStackView *dateRow = NMStack(UILayoutConstraintAxisHorizontal, 8);
     dateRow.alignment = UIStackViewAlignmentCenter;
     [dateRow addArrangedSubview:NMEventInfoRow(@"clock",event.dateText,NMEventTimeDescription(event))];
@@ -223,16 +224,16 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
                   action:^{
                       [NMRouter openRoute:@"calendar" parameters:@{@"id" : @(event.identifier)} from:weakSelf modal:NO];
                   }];
-    calendar.accessibilityLabel = @"Add to calendar";
+    calendar.accessibilityLabel = NML(@"Add to calendar");
     [calendar.widthAnchor constraintEqualToConstant:44].active = YES;
     calendar.enabled = ![event.status isEqual:@"cancelled"];
     [dateRow addArrangedSubview:calendar];
     [body addArrangedSubview:dateRow];
     [body addArrangedSubview:NMEventInfoRow(@"mappin", event.location, group.city?:@"")];
     [self addAttendeesTo:body event:event];
-    UILabel *description=NMLabel(event.eventDescription.length?event.eventDescription:@"No description provided.",14,UIFontWeightRegular);description.textColor=NMColor(0x665e59);description.numberOfLines=self.descriptionExpanded?0:5;[body addArrangedSubview:description];
-    if(event.eventDescription.length>180){NMButton *readMore=[NMButton button:self.descriptionExpanded?@"Read less":@"Read more" symbol:nil action:^{weakSelf.descriptionExpanded=!weakSelf.descriptionExpanded;[weakSelf render];}];readMore.backgroundColor=UIColor.clearColor;readMore.contentHorizontalAlignment=UIControlContentHorizontalAlignmentLeft;readMore.titleLabel.font=[UIFont systemFontOfSize:13];[body addArrangedSubview:readMore];}
-    if(event.discussionLocked)[body addArrangedSubview:NMLabel(@"Join the group to see its photos and conversations.",13,UIFontWeightRegular)];
+    UILabel *description=NMLabel(event.eventDescription.length?event.eventDescription:NML(@"No description provided."),14,UIFontWeightRegular);description.textColor=NMColor(0x665e59);description.numberOfLines=self.descriptionExpanded?0:5;[body addArrangedSubview:description];
+    if(event.eventDescription.length>180){NMButton *readMore=[NMButton button:self.descriptionExpanded?NML(@"Read less"):NML(@"Read more") symbol:nil action:^{weakSelf.descriptionExpanded=!weakSelf.descriptionExpanded;[weakSelf render];}];readMore.backgroundColor=UIColor.clearColor;readMore.contentHorizontalAlignment=UIControlContentHorizontalAlignmentLeft;readMore.titleLabel.font=[UIFont systemFontOfSize:13];[body addArrangedSubview:readMore];}
+    if(event.discussionLocked)[body addArrangedSubview:NMLabel(NML(@"Join the group to see its photos and conversations."),13,UIFontWeightRegular)];
     else {
       if(self.contentLoading&&!self.eventContent.count){NMPageStateView *state=NMPageStateView.new;[state showLoading];[body addArrangedSubview:state];}
       if(self.contentError){NMPageStateView *state=NMPageStateView.new;[state showMessage:self.contentError.localizedDescription retry:^{[weakSelf loadContent];}];[body addArrangedSubview:state];}
@@ -242,7 +243,7 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
     if (event.hosted) {
         UIStackView *owner = NMStack(UILayoutConstraintAxisHorizontal, 8);
         owner.distribution = UIStackViewDistributionFillEqually;
-        [owner addArrangedSubview:[NMButton button:@"Edit event"
+        [owner addArrangedSubview:[NMButton button:NML(@"Edit event")
                                             symbol:@"pencil"
                                             action:^{
                                                 [NMRouter openRoute:@"create"
@@ -253,7 +254,7 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
                                                               modal:NO];
                                             }]];
         if (!cancelled) {
-            NMButton *cancel = [NMButton button:@"Cancel event"
+            NMButton *cancel = [NMButton button:NML(@"Cancel event")
                                          symbol:nil
                                          action:^{
                                              [weakSelf confirmCancel];
@@ -280,14 +281,14 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
 - (UIStackView *)sectionHeading:(NSString *)title count:(NSString *)count actionTitle:(NSString *)actionTitle action:(void (^)(void))action {
  UIStackView *row=NMStack(UILayoutConstraintAxisHorizontal,7);row.alignment=UIStackViewAlignmentCenter;
  if(action){NMButton *heading=[NMButton button:title symbol:nil action:action];heading.backgroundColor=UIColor.clearColor;[heading setTitleColor:NMColor(0x242424) forState:UIControlStateNormal];heading.contentEdgeInsets=UIEdgeInsetsZero;heading.titleLabel.font=[UIFont systemFontOfSize:16 weight:UIFontWeightBold];[row addArrangedSubview:heading];}else [row addArrangedSubview:NMLabel(title,16,UIFontWeightBold)];
- if(count.length){BOOL comments=[title isEqual:@"Comments"];UILabel *number=NMLabel(comments?[NSString stringWithFormat:@" %@ ",count]:count,11,UIFontWeightRegular);number.textColor=comments?NMAccent():NMColor(0x978780);if(comments){number.backgroundColor=NMColor(0xffefeb);number.layer.cornerRadius=9;number.clipsToBounds=YES;number.textAlignment=NSTextAlignmentCenter;[number.heightAnchor constraintEqualToConstant:20].active=YES;}[row addArrangedSubview:number];}
- [row addArrangedSubview:UIView.new];if(action){BOOL comments=[title isEqual:@"Comments"];NMButton *more=[NMButton button:comments?@"":actionTitle symbol:comments?@"bubble.left":nil action:action];if(comments){more.accessibilityLabel=@"View all comments";[more setPreferredSymbolConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:16] forImageInState:UIControlStateNormal];}more.backgroundColor=UIColor.clearColor;more.titleLabel.font=[UIFont systemFontOfSize:12];[row addArrangedSubview:more];}return row;
+ if(count.length){BOOL comments=[title isEqual:NML(@"Comments")];UILabel *number=NMLabel(comments?[NSString stringWithFormat:@" %@ ",count]:count,11,UIFontWeightRegular);number.textColor=comments?NMAccent():NMColor(0x978780);if(comments){number.backgroundColor=NMColor(0xffefeb);number.layer.cornerRadius=9;number.clipsToBounds=YES;number.textAlignment=NSTextAlignmentCenter;[number.heightAnchor constraintEqualToConstant:20].active=YES;}[row addArrangedSubview:number];}
+ [row addArrangedSubview:UIView.new];if(action){BOOL comments=[title isEqual:NML(@"Comments")];NMButton *more=[NMButton button:comments?@"":actionTitle symbol:comments?@"bubble.left":nil action:action];if(comments){more.accessibilityLabel=NML(@"View all comments");[more setPreferredSymbolConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:16] forImageInState:UIControlStateNormal];}more.backgroundColor=UIColor.clearColor;more.titleLabel.font=[UIFont systemFontOfSize:12];[row addArrangedSubview:more];}return row;
 }
 - (void)openContent:(BOOL)photos {
  [NMRouter openRoute:@"eventContent" parameters:@{@"id":@(self.model.identifier),@"kind":photos?@"photos":@"comments"} from:self modal:NO];
 }
 - (void)composeComment:(NSString *)name {
- [NMRouter openRoute:@"composeContent" parameters:@{@"mode":@"comment",@"target":@"event",@"id":@(self.model.identifier),@"initialText":name.length?[@"@" stringByAppendingFormat:@"%@ ",name]:@""} from:self modal:NO];
+ [NMRouter openRoute:@"composeContent" parameters:@{@"mode":@"comment",@"target":@"event",@"id":@(self.model.identifier),@"replyName":name?:@""} from:self modal:NO];
 }
 - (void)loadAttendees {
  NMEvent *event=self.model.event;if(!event||self.attendeesLoading||(event.discussionLocked&&!event.canManageAttendance))return;
@@ -301,80 +302,93 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
 - (void)addAttendeesTo:(UIStackView *)body event:(NMEvent *)event {
  __weak typeof(self) w=self;
  if(event.discussionLocked&&!event.canManageAttendance)return;
- [body addArrangedSubview:[self sectionHeading:@"Attendees" count:[NSString stringWithFormat:@"%ld",(long)event.count] actionTitle:@"See all" action:^{[w openAttendees];}]];
+ [body addArrangedSubview:[self sectionHeading:NML(@"Attendees") count:[NSString stringWithFormat:@"%ld",(long)event.count] actionTitle:NML(@"See all") action:^{[w openAttendees];}]];
  if(self.attendees.count){
   UIScrollView *rail=NMContentScrollView.new;rail.showsHorizontalScrollIndicator=NO;rail.accessibilityIdentifier=@"numie.event.attendees";[rail.heightAnchor constraintEqualToConstant:95].active=YES;
   UIStackView *people=NMStack(UILayoutConstraintAxisHorizontal,10);[rail addSubview:people];people.translatesAutoresizingMaskIntoConstraints=NO;
   [NSLayoutConstraint activateConstraints:@[[people.leadingAnchor constraintEqualToAnchor:rail.contentLayoutGuide.leadingAnchor],[people.trailingAnchor constraintEqualToAnchor:rail.contentLayoutGuide.trailingAnchor],[people.topAnchor constraintEqualToAnchor:rail.contentLayoutGuide.topAnchor],[people.bottomAnchor constraintEqualToAnchor:rail.contentLayoutGuide.bottomAnchor],[people.heightAnchor constraintEqualToAnchor:rail.frameLayoutGuide.heightAnchor]]];
   for(NSDictionary *person in [self.attendees subarrayWithRange:NSMakeRange(0,MIN(8,self.attendees.count))]){
-   NMButton *open=[NMButton button:@"" symbol:nil action:^{[NMRouter openRoute:@"person" parameters:@{@"id":person[@"id"]?:@0} from:w modal:NO];}];open.backgroundColor=UIColor.clearColor;open.accessibilityLabel=[@"View " stringByAppendingString:NMString(person[@"name"])];[open.widthAnchor constraintEqualToConstant:76].active=YES;
-   UIStackView *copy=NMStack(UILayoutConstraintAxisVertical,6);copy.alignment=UIStackViewAlignmentCenter;copy.userInteractionEnabled=NO;[copy addArrangedSubview:[self avatarFor:person size:44]];UILabel *name=NMLabel(NMString(person[@"name"]),11,UIFontWeightMedium);name.textColor=NMAccent();name.numberOfLines=1;name.adjustsFontSizeToFitWidth=YES;[copy addArrangedSubview:name];[copy addArrangedSubview:NMLabel(NMInteger(person[@"id"])==event.hostID?@"Event host":@"Member",10,UIFontWeightRegular)];[open addSubview:copy];NMPin(copy,open,UIEdgeInsetsMake(0,0,3,0));[people addArrangedSubview:open];
+   NMButton *open=[NMButton button:@"" symbol:nil action:^{[NMRouter openRoute:@"person" parameters:@{@"id":person[@"id"]?:@0} from:w modal:NO];}];open.backgroundColor=UIColor.clearColor;open.accessibilityLabel=[NML(@"View ") stringByAppendingString:NMString(person[@"name"])];[open.widthAnchor constraintEqualToConstant:76].active=YES;
+   UIStackView *copy=NMStack(UILayoutConstraintAxisVertical,6);copy.alignment=UIStackViewAlignmentCenter;copy.userInteractionEnabled=NO;[copy addArrangedSubview:[self avatarFor:person size:44]];UILabel *name=NMLabel(NMString(person[@"name"]),11,UIFontWeightMedium);name.textColor=NMAccent();name.numberOfLines=1;name.adjustsFontSizeToFitWidth=YES;[copy addArrangedSubview:name];[copy addArrangedSubview:NMLabel(NMInteger(person[@"id"])==event.hostID?NML(@"Event host"):NML(@"Member"),10,UIFontWeightRegular)];[open addSubview:copy];NMPin(copy,open,UIEdgeInsetsMake(0,0,3,0));[people addArrangedSubview:open];
   }[body addArrangedSubview:rail];
  }else if(self.attendeesLoading){UIView *placeholder=UIView.new;[placeholder.heightAnchor constraintEqualToConstant:95].active=YES;NMLoadingMark *mark=NMLoadingMark.new;mark.animating=YES;[placeholder addSubview:mark];mark.translatesAutoresizingMaskIntoConstraints=NO;[NSLayoutConstraint activateConstraints:@[[mark.centerXAnchor constraintEqualToAnchor:placeholder.centerXAnchor],[mark.centerYAnchor constraintEqualToAnchor:placeholder.centerYAnchor],[mark.widthAnchor constraintEqualToConstant:44],[mark.heightAnchor constraintEqualToConstant:32]]];[body addArrangedSubview:placeholder];}
- else if(self.attendeesError){NMButton *retry=[NMButton button:@"Try loading attendees again" symbol:@"arrow.clockwise" action:^{[w loadAttendees];}];[body addArrangedSubview:retry];}
- else [body addArrangedSubview:NMLabel(event.count?@"See who’s coming and meet the community.":@"Be the first to join this plan.",13,UIFontWeightRegular)];
+ else if(self.attendeesError){NMButton *retry=[NMButton button:NML(@"Try loading attendees again") symbol:@"arrow.clockwise" action:^{[w loadAttendees];}];[body addArrangedSubview:retry];}
+ else [body addArrangedSubview:NMLabel(event.count?NML(@"See who’s coming and meet the community."):NML(@"Be the first to join this plan."),13,UIFontWeightRegular)];
 }
 - (void)addPhotosTo:(UIStackView *)body event:(NMEvent *)event {
  __weak typeof(self) w=self;NSArray *photos=NMArray(self.eventContent[@"photos"]);
- [body addArrangedSubview:[self sectionHeading:@"Photos" count:[NSString stringWithFormat:@"%lu%@",(unsigned long)photos.count,[self.eventContent[@"hasMorePhotos"]boolValue]?@"+":@""] actionTitle:@"View all ›" action:^{[w openContent:YES];}]];
+ [body addArrangedSubview:[self sectionHeading:NML(@"Photos") count:[NSString stringWithFormat:@"%lu%@",(unsigned long)photos.count,[self.eventContent[@"hasMorePhotos"]boolValue]?@"+":@""] actionTitle:NML(@"View all ›") action:^{[w openContent:YES];}]];
  NSMutableArray *tiles=NSMutableArray.new;CGFloat height=MAX(100,(self.view.bounds.size.width-48)/2*.82);
- for(NSDictionary *photo in [photos subarrayWithRange:NSMakeRange(0,MIN(3,photos.count))]){NMButton *tile=[NMButton button:@"" symbol:nil action:^{[w openContent:YES];}];tile.backgroundColor=UIColor.clearColor;tile.layer.cornerRadius=15;tile.accessibilityLabel=@"View event photo";NMImageView *image=NMImageView.new;image.userInteractionEnabled=NO;[image loadPath:NMContentPhotoPath(photo)];[tile addSubview:image];NMPin(image,tile,UIEdgeInsetsZero);[tile.heightAnchor constraintEqualToConstant:height].active=YES;[tiles addObject:tile];}
+ for(NSDictionary *photo in [photos subarrayWithRange:NSMakeRange(0,MIN(3,photos.count))]){NMButton *tile=[NMButton button:@"" symbol:nil action:^{[w openContent:YES];}];tile.backgroundColor=UIColor.clearColor;tile.layer.cornerRadius=15;tile.accessibilityLabel=NML(@"View event photo");NMImageView *image=NMImageView.new;image.userInteractionEnabled=NO;[image loadPath:NMContentPhotoPath(photo)];[tile addSubview:image];NMPin(image,tile,UIEdgeInsetsZero);[tile.heightAnchor constraintEqualToConstant:height].active=YES;[tiles addObject:tile];}
  if(NMCanAddEventPhotos(event,self.model.snapshot)){
- NMButton *add=[NMButton button:@"" symbol:nil action:^{[w addEventPhoto];}];add.accessibilityLabel=@"Add photos";add.backgroundColor=NMColor(0xfff6f1);add.layer.cornerRadius=15;add.layer.borderColor=NMColor(0xffd6c8).CGColor;add.layer.borderWidth=1;add.enabled=!self.picking;[add.heightAnchor constraintEqualToConstant:height].active=YES;
- UIStackView *copy=NMStack(UILayoutConstraintAxisVertical,7);copy.alignment=UIStackViewAlignmentCenter;copy.userInteractionEnabled=NO;UIImageView *camera=[[UIImageView alloc]initWithImage:[UIImage systemImageNamed:@"camera" withConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:28]]];camera.tintColor=NMColor(0xb8567d);[copy addArrangedSubview:camera];UILabel *label=NMLabel(self.picking?@"Uploading…":@"+ Add photos",13,UIFontWeightMedium);label.textColor=NMAccent();[copy addArrangedSubview:label];UILabel *hint=NMLabel(@"Share a moment",11,UIFontWeightRegular);hint.textColor=NMColor(0x9a8076);[copy addArrangedSubview:hint];[add addSubview:copy];copy.translatesAutoresizingMaskIntoConstraints=NO;[NSLayoutConstraint activateConstraints:@[[copy.centerXAnchor constraintEqualToAnchor:add.centerXAnchor],[copy.centerYAnchor constraintEqualToAnchor:add.centerYAnchor],[copy.widthAnchor constraintLessThanOrEqualToAnchor:add.widthAnchor constant:-12]]];[tiles addObject:add];
+ NMButton *add=[NMButton button:@"" symbol:nil action:^{[w addEventPhoto];}];add.accessibilityLabel=NML(@"Add photos");add.backgroundColor=NMColor(0xfff6f1);add.layer.cornerRadius=15;add.layer.borderColor=NMColor(0xffd6c8).CGColor;add.layer.borderWidth=1;add.enabled=!self.picking;[add.heightAnchor constraintEqualToConstant:height].active=YES;
+ UIStackView *copy=NMStack(UILayoutConstraintAxisVertical,7);copy.alignment=UIStackViewAlignmentCenter;copy.userInteractionEnabled=NO;UIImageView *camera=[[UIImageView alloc]initWithImage:[UIImage systemImageNamed:@"camera" withConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:28]]];camera.tintColor=NMColor(0xb8567d);[copy addArrangedSubview:camera];UILabel *label=NMLabel(self.picking?NML(@"Uploading…"):NML(@"+ Add photos"),13,UIFontWeightMedium);label.textColor=NMAccent();[copy addArrangedSubview:label];UILabel *hint=NMLabel(NML(@"Share a moment"),11,UIFontWeightRegular);hint.textColor=NMColor(0x9a8076);[copy addArrangedSubview:hint];[add addSubview:copy];copy.translatesAutoresizingMaskIntoConstraints=NO;[NSLayoutConstraint activateConstraints:@[[copy.centerXAnchor constraintEqualToAnchor:add.centerXAnchor],[copy.centerYAnchor constraintEqualToAnchor:add.centerYAnchor],[copy.widthAnchor constraintLessThanOrEqualToAnchor:add.widthAnchor constant:-12]]];[tiles addObject:add];
  }
- if(!tiles.count){UILabel *empty=NMLabel(@"No photos yet.",13,UIFontWeightRegular);empty.textColor=NMColor(0x9a8076);[body addArrangedSubview:empty];return;}
+ if(!tiles.count){UILabel *empty=NMLabel(NML(@"No photos yet."),13,UIFontWeightRegular);empty.textColor=NMColor(0x9a8076);[body addArrangedSubview:empty];return;}
  UIStackView *grid=NMStack(UILayoutConstraintAxisVertical,10);grid.accessibilityIdentifier=@"numie.event.photos";
  for(NSUInteger i=0;i<tiles.count;i+=2){UIStackView *row=NMStack(UILayoutConstraintAxisHorizontal,10);row.distribution=UIStackViewDistributionFillEqually;[row addArrangedSubview:tiles[i]];[row addArrangedSubview:i+1<tiles.count?tiles[i+1]:UIView.new];[grid addArrangedSubview:row];}[body addArrangedSubview:grid];
 }
 - (void)addEventPhoto {
- NMEvent *event=self.model.event;if(!NMCanAddEventPhotos(event,self.model.snapshot)){[NMToast show:@"Only organizers and registered attendees can add photos." inViewController:self];return;}
+ NMEvent *event=self.model.event;if(!NMCanAddEventPhotos(event,self.model.snapshot)){[NMToast show:NML(@"Only organizers and registered attendees can add photos.") inViewController:self];return;}
  if(self.picking)return;self.picking=YES;[self render];if(!self.photoPicker)self.photoPicker=NMAvatarPicker.new;__weak typeof(self) w=self;
  [self.photoPicker startEventPhotoIn:self completion:^(NSDictionary *result,NSString *error){NSString *url=NMString(result[@"photoURL"]);if(error.length||!url.length){w.picking=NO;[w render];if(error.length)[NMToast show:error inViewController:w];return;}
-  if(!NMCanAddEventPhotos(w.model.event,w.model.snapshot)){w.picking=NO;[w render];[NMToast show:@"Photo uploads are not available for this event." inViewController:w];return;}
+  if(!NMCanAddEventPhotos(w.model.event,w.model.snapshot)){w.picking=NO;[w render];[NMToast show:NML(@"Photo uploads are not available for this event.") inViewController:w];return;}
   [NMContentRepository.new photo:w.model.identifier url:url caption:@"" clientID:NSUUID.UUID.UUIDString completion:^(NSDictionary *json,NSError *failure){w.picking=NO;if(failure)[NMToast show:failure.localizedDescription inViewController:w];else{w.eventContent=json;w.contentLoaded=YES;}[w render];}];
  }];
 }
-- (void)likeComment:(NSDictionary *)comment {if(self.liking)return;
- self.liking=YES;++self.contentGeneration;[self.contentTask cancel];self.contentLoading=NO;[self render];__weak typeof(self) w=self;
- [NMContentRepository.new setLiked:![comment[@"liked"]boolValue] comment:NMInteger(comment[@"id"]) completion:^(NSDictionary *json,NSError *error){w.liking=NO;if(error)[NMToast show:error.localizedDescription inViewController:w];else{w.eventContent=json;w.contentLoaded=YES;}[w render];}];
+- (void)likeComment:(NSDictionary *)comment {
+ NSNumber *identifier=@(NMInteger(comment[@"id"]));
+ if(identifier.integerValue<=0||[self.likingComments containsObject:identifier])return;
+ [self.likingComments addObject:identifier];++self.contentGeneration;[self.contentTask cancel];self.contentLoading=NO;[self render];
+ __weak typeof(self) w=self;
+ [NMContentRepository.new setLiked:![comment[@"liked"]boolValue] comment:identifier.integerValue completion:^(NSDictionary *json,NSError *error){
+  if(!w)return;[w.likingComments removeObject:identifier];
+  if(error)[NMToast show:error.localizedDescription inViewController:w];
+  else {
+   NSDictionary *updated=nil;for(NSDictionary *item in NMArray(json[@"comments"]))if(NMInteger(item[@"id"])==identifier.integerValue){updated=item;break;}
+   if(updated){NSMutableDictionary *content=w.eventContent.mutableCopy;NSMutableArray *comments=[NMArray(content[@"comments"]) mutableCopy];
+    for(NSUInteger i=0;i<comments.count;i++)if(NMInteger(comments[i][@"id"])==identifier.integerValue){NSMutableDictionary *item=[comments[i] mutableCopy];item[@"liked"]=updated[@"liked"]?:@NO;item[@"likeCount"]=updated[@"likeCount"]?:@0;comments[i]=item;break;}
+    content[@"comments"]=comments;w.eventContent=content;
+   }
+  }[w render];
+ }];
 }
 - (void)commentOptions:(NSDictionary *)comment {
- __weak typeof(self) w=self;NMActionSheetAction *report=[NMActionSheetAction action:@"Report comment" detail:@"Tell us about inappropriate content or behavior." symbol:@"flag" handler:^{[NMRouter openRoute:@"composeContent" parameters:@{@"mode":@"report",@"target":@"comment",@"id":comment[@"id"]} from:w modal:NO];}];NSMutableArray *actions=[NSMutableArray arrayWithObject:report];
- if([comment[@"owned"]boolValue]){[actions addObject:[NMActionSheetAction action:@"Delete comment" detail:@"Remove your comment from this event." symbol:@"trash" handler:^{[NMContentRepository.new remove:NMInteger(comment[@"id"]) photo:NO completion:^(NSDictionary *json,NSError *error){if(error)[NMToast show:error.localizedDescription inViewController:w];else[w loadContent];}];}]];}
- [NMActionSheet presentFrom:self title:@"Comment options" subtitle:NMString(comment[@"name"]) actions:actions identifier:@"numie.event.commentOptions"];
+ __weak typeof(self) w=self;NMActionSheetAction *report=[NMActionSheetAction action:NML(@"Report comment") detail:NML(@"Tell us about inappropriate content or behavior.") symbol:@"flag" handler:^{[NMRouter openRoute:@"composeContent" parameters:@{@"mode":@"report",@"target":@"comment",@"id":comment[@"id"]} from:w modal:NO];}];NSMutableArray *actions=[NSMutableArray arrayWithObject:report];
+ if([comment[@"owned"]boolValue]){[actions addObject:[NMActionSheetAction action:NML(@"Delete comment") detail:NML(@"Remove your comment from this event.") symbol:@"trash" handler:^{[NMContentRepository.new remove:NMInteger(comment[@"id"]) photo:NO completion:^(NSDictionary *json,NSError *error){if(error)[NMToast show:error.localizedDescription inViewController:w];else[w loadContent];}];}]];}
+ [NMActionSheet presentFrom:self title:NML(@"Comment options") subtitle:NMString(comment[@"name"]) actions:actions identifier:@"numie.event.commentOptions"];
 }
 - (void)addCommentsTo:(UIStackView *)body event:(NMEvent *)event {
  __weak typeof(self) w=self;NSArray *comments=NMArray(self.eventContent[@"comments"]);[body addArrangedSubview:NMCommunityDivider()];
- [body addArrangedSubview:[self sectionHeading:@"Comments" count:[NSString stringWithFormat:@"%lu%@",(unsigned long)comments.count,[self.eventContent[@"hasMoreComments"]boolValue]?@"+":@""] actionTitle:@"View all ›" action:^{[w openContent:NO];}]];
+ [body addArrangedSubview:[self sectionHeading:NML(@"Comments") count:[NSString stringWithFormat:@"%lu%@",(unsigned long)comments.count,[self.eventContent[@"hasMoreComments"]boolValue]?@"+":@""] actionTitle:NML(@"View all ›") action:^{[w openContent:NO];}]];
  UIStackView *list=NMStack(UILayoutConstraintAxisVertical,12);list.accessibilityIdentifier=@"numie.event.comments";
  for(NSDictionary *comment in [comments subarrayWithRange:NSMakeRange(0,MIN(4,comments.count))]){
   UIStackView *row=NMStack(UILayoutConstraintAxisHorizontal,8);row.alignment=UIStackViewAlignmentTop;[row addArrangedSubview:[self avatarFor:comment size:30]];
   UIView *bubble=UIView.new;bubble.accessibilityIdentifier=[NSString stringWithFormat:@"numie.event.comment.%@",comment[@"id"]];bubble.backgroundColor=NMColor(0xfaf7f5);bubble.layer.cornerRadius=16;bubble.layer.borderWidth=1;bubble.layer.borderColor=NMColor(0xf1e8e3).CGColor;UIStackView *copy=NMStack(UILayoutConstraintAxisVertical,4);[bubble addSubview:copy];NMPin(copy,bubble,UIEdgeInsetsMake(6,10,6,10));
-  UIStackView *heading=NMStack(UILayoutConstraintAxisHorizontal,5);heading.alignment=UIStackViewAlignmentCenter;[heading addArrangedSubview:NMLabel(NMString(comment[@"name"]),11,UIFontWeightSemibold)];NSDate *created=NMISODate(comment[@"createdAt"]);NSRelativeDateTimeFormatter *relative=NSRelativeDateTimeFormatter.new;relative.locale=[NSLocale localeWithLocaleIdentifier:@"en_US"];relative.unitsStyle=NSRelativeDateTimeFormatterUnitsStyleShort;UILabel *time=NMLabel(created?[relative localizedStringForDate:created relativeToDate:NSDate.date]:@"",9,UIFontWeightRegular);time.textColor=NMColor(0x9a8780);[heading addArrangedSubview:time];[heading addArrangedSubview:UIView.new];NMButton *options=[NMButton button:@"" symbol:@"ellipsis" action:^{[w commentOptions:comment];}];options.backgroundColor=UIColor.clearColor;options.accessibilityLabel=[NSString stringWithFormat:@"Comment options %@",comment[@"id"]];[heading addArrangedSubview:options];[copy addArrangedSubview:heading];[copy addArrangedSubview:NMLabel(NMString(comment[@"text"]),13,UIFontWeightRegular)];
-  UIStackView *actions=NMStack(UILayoutConstraintAxisHorizontal,5);NMButton *like=[NMButton button:[NSString stringWithFormat:@"%ld",(long)NMInteger(comment[@"likeCount"])] symbol:[comment[@"liked"]boolValue]?@"heart.fill":@"heart" action:^{[w likeComment:comment];}];like.backgroundColor=UIColor.clearColor;like.titleLabel.font=[UIFont systemFontOfSize:11];like.accessibilityLabel=[NSString stringWithFormat:@"%@ comment %@",[comment[@"liked"]boolValue]?@"Unlike":@"Like",comment[@"id"]];like.accessibilityValue=[NSString stringWithFormat:@"%ld likes",(long)NMInteger(comment[@"likeCount"])];like.enabled=!self.liking;[actions addArrangedSubview:like];NMButton *reply=[NMButton button:@"Reply" symbol:nil action:^{[w composeComment:NMString(comment[@"name"])];}];reply.backgroundColor=UIColor.clearColor;reply.titleLabel.font=[UIFont systemFontOfSize:11];[actions addArrangedSubview:reply];[actions addArrangedSubview:UIView.new];[copy addArrangedSubview:actions];[row addArrangedSubview:bubble];[list addArrangedSubview:row];
+  UIStackView *heading=NMStack(UILayoutConstraintAxisHorizontal,5);heading.alignment=UIStackViewAlignmentCenter;[heading addArrangedSubview:NMLabel(NMString(comment[@"name"]),11,UIFontWeightSemibold)];NSDate *created=NMISODate(comment[@"createdAt"]);NSRelativeDateTimeFormatter *relative=NSRelativeDateTimeFormatter.new;relative.locale = NMAppLocale();relative.unitsStyle=NSRelativeDateTimeFormatterUnitsStyleShort;relative.locale=NMAppLocale();UILabel *time=NMLabel(created?[relative localizedStringForDate:created relativeToDate:NSDate.date]:@"",9,UIFontWeightRegular);time.textColor=NMColor(0x9a8780);[heading addArrangedSubview:time];[heading addArrangedSubview:UIView.new];NMButton *options=[NMButton button:@"" symbol:@"ellipsis" action:^{[w commentOptions:comment];}];options.backgroundColor=UIColor.clearColor;options.accessibilityLabel=[NSString stringWithFormat:NML(@"Comment options %@"),comment[@"id"]];[heading addArrangedSubview:options];[copy addArrangedSubview:heading];[copy addArrangedSubview:NMLabel(NMString(comment[@"text"]),13,UIFontWeightRegular)];
+  UIStackView *actions=NMStack(UILayoutConstraintAxisHorizontal,5);NMButton *like=[NMButton button:[NSString stringWithFormat:@"%ld",(long)NMInteger(comment[@"likeCount"])] symbol:[comment[@"liked"]boolValue]?@"heart.fill":@"heart" action:^{[w likeComment:comment];}];like.backgroundColor=UIColor.clearColor;like.titleLabel.font=[UIFont systemFontOfSize:11];like.accessibilityLabel=[NSString stringWithFormat:NML(@"%@ comment %@"),[comment[@"liked"]boolValue]?NML(@"Unlike"):NML(@"Like"),comment[@"id"]];like.accessibilityValue=[NSString stringWithFormat:NML(@"%ld likes"),(long)NMInteger(comment[@"likeCount"])];like.enabled=![self.likingComments containsObject:@(NMInteger(comment[@"id"]))];[actions addArrangedSubview:like];NMButton *reply=[NMButton button:NML(@"Reply") symbol:nil action:^{[w composeComment:NMString(comment[@"name"])];}];reply.backgroundColor=UIColor.clearColor;reply.titleLabel.font=[UIFont systemFontOfSize:11];[actions addArrangedSubview:reply];[actions addArrangedSubview:UIView.new];[copy addArrangedSubview:actions];[row addArrangedSubview:bubble];[list addArrangedSubview:row];
  }
- if(!comments.count)[list addArrangedSubview:NMLabel(@"Start a conversation about this plan.",13,UIFontWeightRegular)];[body addArrangedSubview:list];
+ if(!comments.count)[list addArrangedSubview:NMLabel(NML(@"Start a conversation about this plan."),13,UIFontWeightRegular)];[body addArrangedSubview:list];
  UIStackView *composer=NMStack(UILayoutConstraintAxisHorizontal,8);composer.alignment=UIStackViewAlignmentCenter;NMProfile *profile=self.model.snapshot.profile;[composer addArrangedSubview:[self avatarFor:@{@"avatar":profile.avatar?:@"",@"avatarPreset":@(profile.avatarPreset)} size:30]];
- NMButton *join=[NMButton button:@"" symbol:nil action:^{[w composeComment:@""];}];join.accessibilityLabel=@"Write a comment";join.backgroundColor=UIColor.whiteColor;join.layer.borderWidth=1;join.layer.borderColor=NMColor(0xf0e5e0).CGColor;
- UILabel *placeholder=NMLabel(@"Join the conversation…",12,UIFontWeightRegular);placeholder.textColor=NMColor(0x9b918b);placeholder.userInteractionEnabled=NO;[join addSubview:placeholder];placeholder.translatesAutoresizingMaskIntoConstraints=NO;UIImageView *send=[[UIImageView alloc]initWithImage:[UIImage systemImageNamed:@"arrow.up.circle.fill" withConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:28]]];send.tintColor=NMColor(0xd8d1cc);send.contentMode=UIViewContentModeCenter;send.userInteractionEnabled=NO;[join addSubview:send];send.translatesAutoresizingMaskIntoConstraints=NO;
+ NMButton *join=[NMButton button:@"" symbol:nil action:^{[w composeComment:@""];}];join.accessibilityLabel=NML(@"Write a comment");join.backgroundColor=UIColor.whiteColor;join.layer.borderWidth=1;join.layer.borderColor=NMColor(0xf0e5e0).CGColor;
+ UILabel *placeholder=NMLabel(NML(@"Join the conversation…"),12,UIFontWeightRegular);placeholder.textColor=NMColor(0x9b918b);placeholder.userInteractionEnabled=NO;[join addSubview:placeholder];placeholder.translatesAutoresizingMaskIntoConstraints=NO;UIImageView *send=[[UIImageView alloc]initWithImage:[UIImage systemImageNamed:@"arrow.up.circle.fill" withConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:28]]];send.tintColor=NMColor(0xd8d1cc);send.contentMode=UIViewContentModeCenter;send.userInteractionEnabled=NO;[join addSubview:send];send.translatesAutoresizingMaskIntoConstraints=NO;
  [NSLayoutConstraint activateConstraints:@[[placeholder.leadingAnchor constraintEqualToAnchor:join.leadingAnchor constant:12],[placeholder.centerYAnchor constraintEqualToAnchor:join.centerYAnchor],[placeholder.trailingAnchor constraintLessThanOrEqualToAnchor:send.leadingAnchor constant:-8],[send.trailingAnchor constraintEqualToAnchor:join.trailingAnchor constant:-6],[send.centerYAnchor constraintEqualToAnchor:join.centerYAnchor],[send.widthAnchor constraintEqualToConstant:30],[send.heightAnchor constraintEqualToConstant:30]]];[composer addArrangedSubview:join];[body addArrangedSubview:composer];
 }
 - (void)addUpcomingTo:(UIStackView *)body event:(NMEvent *)event {
  NSMutableArray<NMEvent *> *events=NSMutableArray.new;
  for(NMEvent *other in self.model.snapshot.events)if(other.identifier!=event.identifier&&other.groupID==event.groupID&&other.startAt&&[other.startAt compare:NSDate.date]==NSOrderedDescending&&![other.status isEqual:@"cancelled"])[events addObject:other];
  [events sortUsingComparator:^NSComparisonResult(NMEvent *a,NMEvent *b){return[a.startAt compare:b.startAt];}];
- [body addArrangedSubview:NMLabel(@"Upcoming events",16,UIFontWeightBold)];__weak typeof(self) w=self;
+ [body addArrangedSubview:NMLabel(NML(@"Upcoming events"),16,UIFontWeightBold)];__weak typeof(self) w=self;
  for(NMEvent *other in [events subarrayWithRange:NSMakeRange(0,MIN(3,events.count))]){
   UIView *card=UIView.new;UIStackView *stack=NMStack(UILayoutConstraintAxisVertical,8);[card addSubview:stack];NMPin(stack,card,UIEdgeInsetsZero);
-  NMButton *open=[NMButton button:@"" symbol:nil action:^{[NMRouter openRoute:@"event" parameters:@{@"id":@(other.identifier)} from:w modal:NO];}];open.backgroundColor=UIColor.clearColor;open.layer.cornerRadius=0;open.clipsToBounds=NO;open.accessibilityLabel=[@"Open " stringByAppendingString:other.title];
-  UIStackView *main=NMStack(UILayoutConstraintAxisHorizontal,12);main.alignment=UIStackViewAlignmentTop;main.userInteractionEnabled=NO;UIStackView *copy=NMStack(UILayoutConstraintAxisVertical,4);UILabel *title=NMLabel(other.title,14,UIFontWeightSemibold);title.textColor=NMAccent();[copy addArrangedSubview:title];UILabel *date=NMLabel([NSString stringWithFormat:@"%@ · %@",other.dateText,other.timeText],11,UIFontWeightRegular);date.textColor=NMColor(0x8e817b);[copy addArrangedSubview:date];UILabel *group=NMLabel([@"by " stringByAppendingString:other.groupName],11,UIFontWeightRegular);group.textColor=NMColor(0x8e817b);[copy addArrangedSubview:group];[main addArrangedSubview:copy];NMImageView *image=NMImageView.new;image.layer.cornerRadius=12;[image.widthAnchor constraintEqualToConstant:110].active=YES;[image.heightAnchor constraintEqualToConstant:68].active=YES;[image loadPath:NMCoverPath(other.cover,other.coverURL)];[main addArrangedSubview:image];[open addSubview:main];NMPin(main,open,UIEdgeInsetsZero);[stack addArrangedSubview:open];
+  NMButton *open=[NMButton button:@"" symbol:nil action:^{[NMRouter openRoute:@"event" parameters:@{@"id":@(other.identifier)} from:w modal:NO];}];open.backgroundColor=UIColor.clearColor;open.layer.cornerRadius=0;open.clipsToBounds=NO;open.accessibilityLabel=[NML(@"Open ") stringByAppendingString:other.title];
+  UIStackView *main=NMStack(UILayoutConstraintAxisHorizontal,12);main.alignment=UIStackViewAlignmentTop;main.userInteractionEnabled=NO;UIStackView *copy=NMStack(UILayoutConstraintAxisVertical,4);UILabel *title=NMLabel(other.title,14,UIFontWeightSemibold);title.textColor=NMAccent();[copy addArrangedSubview:title];UILabel *date=NMLabel([NSString stringWithFormat:@"%@ · %@",other.dateText,other.timeText],11,UIFontWeightRegular);date.textColor=NMColor(0x8e817b);[copy addArrangedSubview:date];UILabel *group=NMLabel([NML(@"by ") stringByAppendingString:other.groupName],11,UIFontWeightRegular);group.textColor=NMColor(0x8e817b);[copy addArrangedSubview:group];[main addArrangedSubview:copy];NMImageView *image=NMImageView.new;image.layer.cornerRadius=12;[image.widthAnchor constraintEqualToConstant:110].active=YES;[image.heightAnchor constraintEqualToConstant:68].active=YES;[image loadPath:NMCoverPath(other.cover,other.coverURL)];[main addArrangedSubview:image];[open addSubview:main];NMPin(main,open,UIEdgeInsetsZero);[stack addArrangedSubview:open];
   UIStackView *footer=NMStack(UILayoutConstraintAxisHorizontal,6);footer.alignment=UIStackViewAlignmentCenter;
   for(NSDictionary *person in [other.attendeePreviews subarrayWithRange:NSMakeRange(0,MIN(3,other.attendeePreviews.count))])[footer addArrangedSubview:[self avatarFor:person size:20]];
-  [footer addArrangedSubview:NMLabel([NSString stringWithFormat:@"%ld going",(long)other.count],11,UIFontWeightSemibold)];[footer addArrangedSubview:UIView.new];BOOL saved=[self.model.snapshot.saved containsObject:@(other.identifier)];NMButton *save=[NMButton button:@"" symbol:saved?@"heart.fill":@"heart" action:^{[w saveEvent:other];}];save.accessibilityLabel=[NSString stringWithFormat:saved?@"Unsave %@":@"Save %@",other.title];save.backgroundColor=NMColor(0xf6f3f1);save.enabled=!self.saving;[save.widthAnchor constraintEqualToConstant:44].active=YES;[footer addArrangedSubview:save];[stack addArrangedSubview:footer];[body addArrangedSubview:card];[body addArrangedSubview:NMCommunityDivider()];
+  [footer addArrangedSubview:NMLabel([NSString stringWithFormat:NML(@"%ld going"),(long)other.count],11,UIFontWeightSemibold)];[footer addArrangedSubview:UIView.new];BOOL saved=[self.model.snapshot.saved containsObject:@(other.identifier)];NMButton *save=[NMButton button:@"" symbol:saved?@"heart.fill":@"heart" action:^{[w saveEvent:other];}];save.accessibilityLabel=[NSString stringWithFormat:saved?NML(@"Unsave %@"):NML(@"Save %@"),other.title];save.backgroundColor=NMColor(0xf6f3f1);save.enabled=!self.saving;[save.widthAnchor constraintEqualToConstant:44].active=YES;[footer addArrangedSubview:save];[stack addArrangedSubview:footer];[body addArrangedSubview:card];[body addArrangedSubview:NMCommunityDivider()];
  }
- if(!events.count)[body addArrangedSubview:NMLabel(@"More plans from this group will appear here.",13,UIFontWeightRegular)];
- NMButton *all=[NMButton button:@"See all events from this group" symbol:nil action:^{[NMRouter openRoute:@"group" parameters:@{@"id":@(event.groupID)} from:w modal:NO];}];all.backgroundColor=NMColor(0x171717);[all setTitleColor:UIColor.whiteColor forState:UIControlStateNormal];[body addArrangedSubview:all];
+ if(!events.count)[body addArrangedSubview:NMLabel(NML(@"More plans from this group will appear here."),13,UIFontWeightRegular)];
+ NMButton *all=[NMButton button:NML(@"See all events from this group") symbol:nil action:^{[NMRouter openRoute:@"group" parameters:@{@"id":@(event.groupID)} from:w modal:NO];}];all.backgroundColor=NMColor(0x171717);[all setTitleColor:UIColor.whiteColor forState:UIControlStateNormal];[body addArrangedSubview:all];
 }
 
 - (void)loadContent {
@@ -443,7 +457,7 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
     NSMutableArray *actions=NSMutableArray.new;
     for(NSUInteger i=0;i<menuLabels.count;i++){
      NSString *label=menuLabels[i];NSString *symbol=[label hasPrefix:@"Report"]?@"flag":[label hasPrefix:@"Delete"]?@"trash":@"ellipsis";
-     NMActionSheetAction *option=[NMActionSheetAction action:label detail:[label hasPrefix:@"Report"]?@"Tell us about inappropriate content or behavior.":@"" symbol:symbol handler:^{
+     NMActionSheetAction *option=[NMActionSheetAction action:NML(label) detail:[label hasPrefix:@"Report"]?NML(@"Tell us about inappropriate content or behavior."):@"" symbol:symbol handler:^{
         NSString *action = labels[i];
         if ([action isEqual:@"View group"])
             [NMRouter openRoute:@"group" parameters:@{@"id" : @(weakSelf.model.event.groupID)} from:weakSelf modal:NO];
@@ -468,16 +482,16 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
             [weakSelf confirmRegistrationCancellation];
      }];[actions addObject:option];
     }
-    [NMActionSheet presentFrom:self title:@"Event options" subtitle:@"" actions:actions identifier:@"numie.event.options"];
+    [NMActionSheet presentFrom:self title:NML(@"Event options") subtitle:@"" actions:actions identifier:@"numie.event.options"];
 }
 - (void)confirmCancel {
     __weak typeof(self) weakSelf = self;
     UIAlertController *alert = [UIAlertController
-        alertControllerWithTitle:@"Cancel this event?"
-                         message:@"Attendees will be notified. Their registrations will remain on record."
+        alertControllerWithTitle:NML(@"Cancel this event?")
+                         message:NML(@"Attendees will be notified. Their registrations will remain on record.")
                   preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"Keep event" style:UIAlertActionStyleCancel handler:nil]];
-    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel event"
+    [alert addAction:[UIAlertAction actionWithTitle:NML(@"Keep event") style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:NML(@"Cancel event")
                                               style:UIAlertActionStyleDestructive
                                             handler:^(UIAlertAction *a) {
                                                 [weakSelf.model cancelEvent:^(NSDictionary *r, NSError *e) {
@@ -490,11 +504,11 @@ static UIView *NMEventInfoRow(NSString *symbol,NSString *title,NSString *subtitl
 - (void)confirmRegistrationCancellation {
     __weak typeof(self) weakSelf = self;
     UIAlertController *alert =
-        [UIAlertController alertControllerWithTitle:@"Cancel your registration?"
-                                            message:@"Your place and any guest places will be released."
+        [UIAlertController alertControllerWithTitle:NML(@"Cancel your registration?")
+                                            message:NML(@"Your place and any guest places will be released.")
                                      preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"Keep registration" style:UIAlertActionStyleCancel handler:nil]];
-    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel registration"
+    [alert addAction:[UIAlertAction actionWithTitle:NML(@"Keep registration") style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:NML(@"Cancel registration")
                                               style:UIAlertActionStyleDestructive
                                             handler:^(UIAlertAction *a) {
                                                 [weakSelf.model cancelRegistration:^(NSDictionary *r, NSError *e) {

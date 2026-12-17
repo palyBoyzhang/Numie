@@ -76,6 +76,13 @@ export function createApp({
       if (await (await liveMediaReady)(request,response,url)) return;
       if (await (await numieReady).media.serve(request,response,url)) return;
       if (await (await adminReady).handle(request, response, url)) return;
+      // Public design-library images used by the admin cover selector, not an H5 application.
+      const designImage=/^\/app\/assets\/(numie|meetup)\/([a-zA-Z0-9_-]+\.webp)$/.exec(url.pathname);
+      if(designImage&&['GET','HEAD'].includes(request.method)){
+        const roots=[process.env.NUMIE_DESIGN_ASSETS_DIR,fileURLToPath(new URL('../../app-assets/',import.meta.url)),fileURLToPath(new URL('../../Numie-App/Numie/NativeResources/Media/',import.meta.url))].filter(Boolean);
+        for(const root of roots){try{const bytes=await readFile(resolve(root,designImage[1],designImage[2]));response.writeHead(200,{'content-type':'image/webp','content-length':bytes.length,'cache-control':'public, max-age=86400','x-content-type-options':'nosniff'});response.end(request.method==='HEAD'?undefined:bytes);return;}catch(error){if(error.code!=='ENOENT')throw error;}}
+        sendJson(response,404,{error:'Image not found'});return;
+      }
       if (request.method === "GET" && (url.pathname === "/admin" || url.pathname.startsWith("/admin/"))) {
         const root=resolve(process.env.NUMIE_ADMIN_WEB_DIR || fileURLToPath(new URL("../../Numie-Admin/dist",import.meta.url)));
         const path=resolve(root,decodeURIComponent(url.pathname.replace(/^\/admin\/?/, "") || "index.html"));

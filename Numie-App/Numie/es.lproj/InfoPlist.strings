@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Numie usa la cámara para la vista previa de llamadas, hacer fotos de perfil o de eventos y escanear entradas como organizador.";
+"NSPhotoLibraryUsageDescription" = "Numie solicita acceso a tu fototeca para elegir tu foto de perfil, portadas o fotos que compartir en eventos.";
+"NSCalendarsUsageDescription" = "En iOS 16, Numie solo solicita acceso al calendario al elegir añadir un evento.";
+"NSCalendarsWriteOnlyAccessUsageDescription" = "Numie añade los eventos que eliges al calendario. No lee tus eventos existentes.";
+"NSMicrophoneUsageDescription" = "Numie solicita acceso al micrófono al abrir una vista previa de llamada o una función de audio. La vista previa no graba ni envía audio.";

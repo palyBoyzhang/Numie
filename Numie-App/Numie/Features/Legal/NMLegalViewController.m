@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMLegalViewController.h"
 #import "NMRouter.h"
 @interface NMLegalViewController ()
@@ -13,7 +14,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.view.accessibilityIdentifier = [@"numie.native.legal." stringByAppendingString:self.document];
-    [self configureTitle:[self.document isEqual:@"privacy"] ? @"Privacy Policy" : @"Terms of Service" close:NO];
+    [self configureTitle:[self.document isEqual:@"privacy"] ? NML(@"Privacy Policy") : NML(@"Terms of Service") close:NO];
     self.text = UITextView.new;
     self.text.editable = NO;
     self.text.selectable = YES;
@@ -42,10 +43,12 @@
 }
 - (void)render {
     NSString *name = [self.document isEqual:@"privacy"] ? @"privacy-policy" : @"terms-of-service";
-    NSURL *url = [NSBundle.mainBundle URLForResource:name withExtension:@"txt" subdirectory:@"NativeResources/Legal"];
+    NSString *localizedName = [NMAppLanguage() isEqual:@"en"] ? name : [name stringByAppendingFormat:@".%@", NMAppLanguage()];
+    NSURL *url = [NSBundle.mainBundle URLForResource:localizedName withExtension:@"txt" subdirectory:@"NativeResources/Legal"];
+    if (!url) url = [NSBundle.mainBundle URLForResource:name withExtension:@"txt" subdirectory:@"NativeResources/Legal"];
     NSString *source = url ? [NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:nil] : nil;
     if (!source) {
-        self.text.text = @"This document is unavailable. Please try again later.";
+        self.text.text = NML(@"This document is unavailable. Please try again later.");
         return;
     }
     NSMutableAttributedString *out = NSMutableAttributedString.new;
@@ -103,7 +106,7 @@ UIStackView *NMLegalLinks(UIViewController *source) {
     UIStackView *links = NMStack(UILayoutConstraintAxisHorizontal, 8);
     links.distribution = UIStackViewDistributionFillEqually;
     __weak UIViewController *weakSource = source;
-    for (NSArray *pair in @[ @[ @"terms", @"User Agreement" ], @[ @"privacy", @"Privacy Policy" ] ]) {
+    for (NSArray *pair in @[ @[ @"terms", NML(@"User Agreement") ], @[ @"privacy", NML(@"Privacy Policy") ] ]) {
         NMButton *button = [NMButton button:pair[1]
                                      symbol:nil
                                      action:^{

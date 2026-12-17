@@ -1,0 +1,400 @@
+{
+  "date": "2026-12-16",
+  "nativeUI": {
+    "environment": "isolated offline iOS 27.2 simulator QA app",
+    "cases": 60,
+    "languages": [
+      "es",
+      "zh-Hans",
+      "en"
+    ],
+    "widths": [
+      320,
+      393
+    ],
+    "assertions": [
+      "Selected image preview and reselect available before publishing",
+      "Four email categories plus master switch",
+      "Group mute disables dependent switches without losing choices",
+      "Saved privacy values are clean",
+      "Independent friend request states and out-of-order completion",
+      "Independent pending profile settings and failure recovery",
+      "Earlier search/reply/layout regressions remain passing"
+    ],
+    "casesReport": [
+      {
+        "case": "es-320-search",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-320-composeContent",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-320-groupAccess",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-320-blockedUsers",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-320-blockedLive",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-320-filters",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-320-emailPreferences",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-320-groupPrivacy",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-320-groupNotifications",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-320-groupPhoto",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-393-search",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-393-composeContent",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-393-groupAccess",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-393-blockedUsers",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-393-blockedLive",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-393-filters",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-393-emailPreferences",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-393-groupPrivacy",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-393-groupNotifications",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-393-groupPhoto",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "zh-Hans-320-search",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-320-composeContent",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-320-groupAccess",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-320-blockedUsers",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-320-blockedLive",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-320-filters",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-320-emailPreferences",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-320-groupPrivacy",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-320-groupNotifications",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-320-groupPhoto",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-393-search",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-393-composeContent",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-393-groupAccess",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-393-blockedUsers",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-393-blockedLive",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-393-filters",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-393-emailPreferences",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-393-groupPrivacy",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-393-groupNotifications",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-393-groupPhoto",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "en-320-search",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-320-composeContent",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-320-groupAccess",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-320-blockedUsers",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-320-blockedLive",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-320-filters",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-320-emailPreferences",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-320-groupPrivacy",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-320-groupNotifications",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-320-groupPhoto",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-393-search",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-393-composeContent",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-393-groupAccess",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-393-blockedUsers",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-393-blockedLive",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-393-filters",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-393-emailPreferences",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-393-groupPrivacy",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-393-groupNotifications",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-393-groupPhoto",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      }
+    ]
+  },
+  "backend": {
+    "tests": 77,
+    "passed": 52,
+    "skipped": 25,
+    "failures": 0,
+    "skipReason": "Optional external MySQL/configuration tests not enabled"
+  },
+  "onlineReadOnlyObservation": {
+    "person": "Sophie Bennett",
+    "profileHTTPStatus": 404,
+    "resolution": "Respect profile eligibility/privacy/block rules; management roster provides profileAvailable and omits invalid view-profile action"
+  },
+  "deployment": "API/admin deployed as 20261216-feedback on 2026-12-16; native App requires new build/install"
+}

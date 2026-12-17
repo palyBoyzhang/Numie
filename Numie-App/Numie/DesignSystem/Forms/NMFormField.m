@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMKeyboardAccessory.h"
 #import "NMFormField.h"
 #import "NMDesign.h"
@@ -34,7 +35,7 @@
             _visibility = [UIButton buttonWithType:UIButtonTypeSystem];
             _visibility.frame = CGRectMake(0, 0, 48, 56);
             _visibility.tintColor = NMAccent();
-            _visibility.accessibilityLabel = @"Show password";
+            _visibility.accessibilityLabel = NML(@"Show password");
             [_visibility setImage:[UIImage systemImageNamed:@"eye"] forState:UIControlStateNormal];
             [_visibility addTarget:self action:@selector(togglePassword) forControlEvents:UIControlEventTouchUpInside];
             _input.rightView = _visibility;
@@ -66,7 +67,7 @@
         if (a && b)
             field.selectedTextRange = [field textRangeFromPosition:a toPosition:b];
     }
-    self.visibility.accessibilityLabel = field.secureTextEntry ? @"Show password" : @"Hide password";
+    self.visibility.accessibilityLabel = field.secureTextEntry ? NML(@"Show password") : NML(@"Hide password");
     [self.visibility setImage:[UIImage systemImageNamed:field.secureTextEntry ? @"eye" : @"eye.slash"]
                      forState:UIControlStateNormal];
 }

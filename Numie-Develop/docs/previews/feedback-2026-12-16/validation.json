@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-16",
+  "ui": {
+    "environment": "iOS 27.2 simulator, offline isolated QA app",
+    "cases": 36,
+    "languages": [
+      "en",
+      "es",
+      "zh-Hans"
+    ],
+    "widths": [
+      320,
+      393
+    ],
+    "assertions": [
+      "Both Search segments highlight independently of localized titles",
+      "Reply recipient survives clearing editable text; empty body cannot be posted",
+      "Group request header and rule rows keep padding; no mixed-language member count"
+    ],
+    "results": [
+      {
+        "case": "es-320-search",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-320-composeContent",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-320-groupAccess",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-320-blockedUsers",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-320-blockedLive",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-320-filters",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-393-search",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-393-composeContent",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-393-groupAccess",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-393-blockedUsers",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-393-blockedLive",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "es-393-filters",
+        "language": "es",
+        "originalName": "Maya Brooks",
+        "settings": "Ajustes"
+      },
+      {
+        "case": "zh-Hans-320-search",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-320-composeContent",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-320-groupAccess",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-320-blockedUsers",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-320-blockedLive",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-320-filters",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-393-search",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-393-composeContent",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-393-groupAccess",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-393-blockedUsers",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-393-blockedLive",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "zh-Hans-393-filters",
+        "language": "zh-Hans",
+        "originalName": "Maya Brooks",
+        "settings": "设置"
+      },
+      {
+        "case": "en-320-search",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-320-composeContent",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-320-groupAccess",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-320-blockedUsers",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-320-blockedLive",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-320-filters",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-393-search",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-393-composeContent",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-393-groupAccess",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-393-blockedUsers",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-393-blockedLive",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      },
+      {
+        "case": "en-393-filters",
+        "language": "en",
+        "originalName": "Maya Brooks",
+        "settings": "Settings"
+      }
+    ]
+  },
+  "backend": {
+    "tests": 77,
+    "passed": 52,
+    "skipped": 25,
+    "failures": 0,
+    "skippedReason": "Optional external MySQL/configuration suites not enabled"
+  },
+  "build": "Debug build/analyze and Release build/analyze passed",
+  "deployment": "API/admin deployed as 20261216-feedback on 2026-12-16; native App requires new build/install"
+}

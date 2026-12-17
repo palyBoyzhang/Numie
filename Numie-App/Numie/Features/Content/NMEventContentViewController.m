@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMActionSheet.h"
 #import "NMContentScrollView.h"
 #import "NMAvatarPicker.h"
@@ -26,7 +27,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.view.accessibilityIdentifier = self.model.photos ? @"numie.native.eventPhotos" : @"numie.native.eventComments";
-    [self buildFormWithTitle:self.model.photos ? @"Photos" : @"Comments" close:NO];
+    [self buildFormWithTitle:self.model.photos ? NML(@"Photos") : NML(@"Comments") close:NO];
     self.scroll.hidden = YES;
     self.table = [[NMContentTableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
     self.table.dataSource = self;
@@ -54,7 +55,7 @@
     self.errorLabel.textColor = NMAccent();
     self.errorLabel.accessibilityIdentifier = @"numie.content.listError";
     [self.footer addArrangedSubview:self.errorLabel];
-    self.addButton = [NMButton button:self.model.photos ? @"Add photo" : @"Write a comment"
+    self.addButton = [NMButton button:self.model.photos ? NML(@"Add photo") : NML(@"Write a comment")
                                symbol:self.model.photos ? @"photo.badge.plus" : @"bubble.left"
                                action:^{
                                    if (w.model.photos)
@@ -92,7 +93,7 @@
 }
 - (void)requestBack {
     if (self.hasUnsavedChanges) {
-        [NMToast show:@"Please wait for the current request to finish." inViewController:self];
+        [NMToast show:NML(@"Please wait for the current request to finish.") inViewController:self];
         return;
     }
     [super requestBack];
@@ -123,7 +124,7 @@
         if (self.model.loading && !self.model.error)
             [state showLoading];
         else
-            [state showMessage:self.model.error?self.model.error.localizedDescription:self.model.loading?@"Loading…":self.model.photos?@"No photos yet.":@"No comments yet." retry:self.model.error?^{[w refresh];}:nil];
+            [state showMessage:self.model.error?self.model.error.localizedDescription:self.model.loading?NML(@"Loading…"):self.model.photos?NML(@"No photos yet."):NML(@"No comments yet.") retry:self.model.error?^{[w refresh];}:nil];
         self.table.backgroundView = state;
     } else
         self.table.backgroundView = nil;
@@ -142,7 +143,7 @@
     UIStackView *stack = NMStack(UILayoutConstraintAxisVertical, 9);
     UIStackView *head = NMStack(UILayoutConstraintAxisHorizontal, 8);
     head.alignment = UIStackViewAlignmentCenter;
-    [head addArrangedSubview:NMLabel(NMString(item[@"name"]).length ? item[@"name"] : @"Community", 14,
+    [head addArrangedSubview:NMLabel(NMString(item[@"name"]).length ? item[@"name"] : NML(@"Community"), 14,
                                      UIFontWeightSemibold)];
     [head addArrangedSubview:UIView.new];
     __weak typeof(self) w = self;
@@ -152,7 +153,7 @@
                                       [w options:item];
                                   }];
     options.accessibilityLabel =
-        [NSString stringWithFormat:@"%@ options %@", self.model.photos ? @"Photo" : @"Comment", item[@"id"]];
+        [NSString stringWithFormat:NML(@"%@ options %@"), self.model.photos ? NML(@"Photo") : NML(@"Comment"), item[@"id"]];
     [options.widthAnchor constraintEqualToConstant:44].active = YES;
     [head addArrangedSubview:options];
     [stack addArrangedSubview:head];
@@ -168,7 +169,7 @@
         [stack addArrangedSubview:NMLabel(body, 15, UIFontWeightRegular)];
     NSDate *date = NMISODate(item[@"createdAt"]);
     NSDateFormatter *f = NSDateFormatter.new;
-    f.locale = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US"];
+    f.locale = NMAppLocale();
     f.dateStyle = NSDateFormatterMediumStyle;
     f.timeStyle = NSDateFormatterShortStyle;
     UILabel *time = NMLabel(date ? [f stringFromDate:date] : @"", 10, UIFontWeightRegular);
@@ -189,13 +190,13 @@
     NSMutableArray *actions=NSMutableArray.new;
     for(NSUInteger i=0;i<menuLabels.count;i++){
      NSString *label=menuLabels[i];NSString *symbol=[label hasPrefix:@"Report"]?@"flag":[label hasPrefix:@"Delete"]?@"trash":@"ellipsis";
-     NMActionSheetAction *option=[NMActionSheetAction action:label detail:[label hasPrefix:@"Report"]?@"Tell us about inappropriate content or behavior.":@"" symbol:symbol handler:^{
+     NMActionSheetAction *option=[NMActionSheetAction action:NML(label) detail:[label hasPrefix:@"Report"]?NML(@"Tell us about inappropriate content or behavior."):@"" symbol:symbol handler:^{
         if (owned && i == 0) {
-            UIAlertController *a = [UIAlertController alertControllerWithTitle:@"Delete this content?"
-                                                                       message:@"This cannot be undone."
+            UIAlertController *a = [UIAlertController alertControllerWithTitle:NML(@"Delete this content?")
+                                                                       message:NML(@"This cannot be undone.")
                                                                 preferredStyle:UIAlertControllerStyleAlert];
-            [a addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
-            [a addAction:[UIAlertAction actionWithTitle:@"Delete"
+            [a addAction:[UIAlertAction actionWithTitle:NML(@"Cancel") style:UIAlertActionStyleCancel handler:nil]];
+            [a addAction:[UIAlertAction actionWithTitle:NML(@"Delete")
                                                   style:UIAlertActionStyleDestructive
                                                 handler:^(UIAlertAction *x) {
                                                     [w.model remove:NMInteger(item[@"id"])];
@@ -212,7 +213,7 @@
                           modal:NO];
      }];[actions addObject:option];
     }
-    [NMActionSheet presentFrom:self title:@"Content options" subtitle:@"" actions:actions identifier:@"numie.content.options"];
+    [NMActionSheet presentFrom:self title:NML(@"Content options") subtitle:@"" actions:actions identifier:@"numie.content.options"];
 }
 - (void)addPhoto {
     if(!self.model.canAddPhotos){[self render];return;}
@@ -240,21 +241,21 @@
 - (void)preview:(NSString *)url {
     __weak typeof(self) w = self;
     NMContentSheet *sheet = [[NMContentSheet alloc]
-        initWithTitle:@"Publish photo"
+        initWithTitle:NML(@"Publish photo")
                 build:^(NMContentSheet *s) {
                     NMImageView *image = NMImageView.new;
                     [image.heightAnchor constraintEqualToConstant:180].active = YES;
                     image.layer.cornerRadius = 18;
                     [image loadPath:url];
                     [s.form addArrangedSubview:image];
-                    NMFormField *caption = [[NMFormField alloc] initWithLabel:@"Caption"
-                                                                  placeholder:@"Optional caption"
+                    NMFormField *caption = [[NMFormField alloc] initWithLabel:NML(@"Caption")
+                                                                  placeholder:NML(@"Optional caption")
                                                                      password:NO];
                     [s.form addArrangedSubview:caption];
                     UILabel *failure = NMLabel(@"", 12, UIFontWeightRegular);
                     failure.textColor = NMAccent();
                     [s.form addArrangedSubview:failure];
-                    NMButton *post = [NMButton button:@"Publish photo"
+                    NMButton *post = [NMButton button:NML(@"Publish photo")
                                                symbol:nil
                                                action:^{
                                                }];

@@ -9,6 +9,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property(nonatomic, copy, nullable) void (^onChange)(void);
 - (instancetype)initWithRepository:(id<NMSocialRepositoryProtocol>)repository;
 - (void)refreshDiscover:(BOOL)discover;
+- (BOOL)isWorkingForPerson:(NSInteger)identifier;
+- (NSString *)operationForPerson:(NSInteger)identifier;
 - (void)block:(NMPerson *)person completion:(NMRepositoryCompletion)completion;
 - (void)changeFriend:(NMPerson *)person method:(NSString *)method completion:(NMRepositoryCompletion)completion;
 @end

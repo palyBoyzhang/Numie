@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMCallPreviewViewController.h"
 #import "NMAppStore.h"
 #import "NMCallCamera.h"
@@ -32,36 +33,35 @@
     [super viewDidLoad];self.view.accessibilityIdentifier=@"numie.native.callPreview";
     self.background=CAGradientLayer.layer;self.background.colors=@[(id)NMColor(0xfff0e8).CGColor,(id)NMColor(0xffdcea).CGColor];[self.view.layer insertSublayer:self.background atIndex:0];
     __weak typeof(self) w=self;
-    NMButton *close=[NMButton button:@"" symbol:@"xmark" action:^{[w goBack];}];close.accessibilityLabel=@"Close call";close.tintColor=NMColor(0x514744);close.backgroundColor=[UIColor.whiteColor colorWithAlphaComponent:.85];[close.widthAnchor constraintEqualToConstant:44].active=YES;
-    UILabel *friends=NMLabel(@"",11,UIFontWeightRegular);friends.textColor=NMColor(0x9b817b);friends.attributedText=NMSymbolText(@"lock",@"Friends only",11,NMColor(0x9b817b));
-    UILabel *preview=NMLabel(@"Preview",10,UIFontWeightRegular);preview.textColor=NMColor(0x9b817b);preview.textAlignment=NSTextAlignmentCenter;preview.backgroundColor=[UIColor.whiteColor colorWithAlphaComponent:.55];preview.layer.cornerRadius=12;preview.clipsToBounds=YES;
-    for(UIView *v in @[close,friends,preview]){[self.view addSubview:v];v.translatesAutoresizingMaskIntoConstraints=NO;}
-    [NSLayoutConstraint activateConstraints:@[[close.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor constant:8],[close.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:18],[friends.centerXAnchor constraintEqualToAnchor:self.view.centerXAnchor],[friends.centerYAnchor constraintEqualToAnchor:close.centerYAnchor],[preview.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-20],[preview.centerYAnchor constraintEqualToAnchor:close.centerYAnchor],[preview.widthAnchor constraintEqualToConstant:58],[preview.heightAnchor constraintEqualToConstant:25]]];
+    NMButton *close=[NMButton button:@"" symbol:@"xmark" action:^{[w goBack];}];close.accessibilityLabel=NML(@"Close call");close.tintColor=NMColor(0x514744);close.backgroundColor=[UIColor.whiteColor colorWithAlphaComponent:.85];[close.widthAnchor constraintEqualToConstant:44].active=YES;
+    UILabel *friends=NMLabel(@"",11,UIFontWeightRegular);friends.textColor=NMColor(0x9b817b);friends.attributedText=NMSymbolText(@"lock",NML(@"Friends only"),11,NMColor(0x9b817b));
+    for(UIView *v in @[close,friends]){[self.view addSubview:v];v.translatesAutoresizingMaskIntoConstraints=NO;}
+    [NSLayoutConstraint activateConstraints:@[[close.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor constant:8],[close.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:18],[friends.centerXAnchor constraintEqualToAnchor:self.view.centerXAnchor],[friends.centerYAnchor constraintEqualToAnchor:close.centerYAnchor]]];
     self.center=NMStack(UILayoutConstraintAxisVertical,12);self.center.alignment=UIStackViewAlignmentCenter;[self.view addSubview:self.center];self.center.translatesAutoresizingMaskIntoConstraints=NO;
     self.centerY=[self.center.centerYAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.centerYAnchor constant:-100];
     [NSLayoutConstraint activateConstraints:@[self.centerY,[self.center.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:24],[self.center.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-24]]];
     self.avatarHolder=UIView.new;[self.avatarHolder.widthAnchor constraintEqualToConstant:138].active=YES;[self.avatarHolder.heightAnchor constraintEqualToConstant:138].active=YES;[self.center addArrangedSubview:self.avatarHolder];
     NSMutableArray *rings=NSMutableArray.new;for(NSUInteger i=0;i<3;i++){CAShapeLayer *ring=CAShapeLayer.layer;ring.fillColor=UIColor.clearColor.CGColor;ring.strokeColor=[NMAccent() colorWithAlphaComponent:.1+(2-i)*.06].CGColor;ring.lineWidth=1;[self.avatarHolder.layer addSublayer:ring];[rings addObject:ring];}self.rings=rings;
     self.avatar=NMImageView.new;self.avatar.layer.cornerRadius=48;self.avatar.layer.borderWidth=4;self.avatar.layer.borderColor=UIColor.whiteColor.CGColor;[self.avatarHolder addSubview:self.avatar];self.avatar.translatesAutoresizingMaskIntoConstraints=NO;[NSLayoutConstraint activateConstraints:@[[self.avatar.centerXAnchor constraintEqualToAnchor:self.avatarHolder.centerXAnchor],[self.avatar.centerYAnchor constraintEqualToAnchor:self.avatarHolder.centerYAnchor],[self.avatar.widthAnchor constraintEqualToConstant:96],[self.avatar.heightAnchor constraintEqualToConstant:96]]];
-    self.nameLabel=NMLabel(@"Your friend",26,UIFontWeightBold);self.nameLabel.textAlignment=NSTextAlignmentCenter;[self.center addArrangedSubview:self.nameLabel];
+    self.nameLabel=NMLabel(NML(@"Your friend"),26,UIFontWeightBold);self.nameLabel.textAlignment=NSTextAlignmentCenter;[self.center addArrangedSubview:self.nameLabel];
     UIStackView *status=NMStack(UILayoutConstraintAxisHorizontal,3);status.alignment=UIStackViewAlignmentCenter;
-    self.statusLabel=NMLabel(@"Preparing",14,UIFontWeightMedium);self.statusLabel.textColor=NMAccent();self.statusLabel.accessibilityIdentifier=@"numie.call.status";[status addArrangedSubview:self.statusLabel];
+    self.statusLabel=NMLabel(NML(@"Preparing"),14,UIFontWeightMedium);self.statusLabel.textColor=NMAccent();self.statusLabel.accessibilityIdentifier=@"numie.call.status";[status addArrangedSubview:self.statusLabel];
     self.dots=UIView.new;[self.dots.widthAnchor constraintEqualToConstant:19].active=YES;[self.dots.heightAnchor constraintEqualToConstant:14].active=YES;[status addArrangedSubview:self.dots];for(NSUInteger i=0;i<3;i++){UIView *dot=[[UIView alloc]initWithFrame:CGRectMake(i*6,8,3,3)];dot.backgroundColor=NMAccent();dot.layer.cornerRadius=1.5;[self.dots addSubview:dot];}[self.center addArrangedSubview:status];
-    self.hint=NMLabel(@"Checking camera and microphone access",11,UIFontWeightRegular);self.hint.textColor=NMColor(0xa18c86);self.hint.textAlignment=NSTextAlignmentCenter;[self.center addArrangedSubview:self.hint];
-    self.localWindow=UIView.new;self.localWindow.layer.cornerRadius=18;self.localWindow.layer.borderColor=UIColor.whiteColor.CGColor;self.localWindow.layer.borderWidth=3;self.localWindow.clipsToBounds=YES;self.localWindow.accessibilityIdentifier=@"numie.call.localPreview";self.localWindow.accessibilityValue=@"Your profile photo";[self.view addSubview:self.localWindow];self.localWindow.translatesAutoresizingMaskIntoConstraints=NO;
+    self.hint=NMLabel(NML(@"Checking camera and microphone access"),11,UIFontWeightRegular);self.hint.textColor=NMColor(0xa18c86);self.hint.textAlignment=NSTextAlignmentCenter;[self.center addArrangedSubview:self.hint];
+    self.localWindow=UIView.new;self.localWindow.layer.cornerRadius=18;self.localWindow.layer.borderColor=UIColor.whiteColor.CGColor;self.localWindow.layer.borderWidth=3;self.localWindow.clipsToBounds=YES;self.localWindow.accessibilityIdentifier=@"numie.call.localPreview";self.localWindow.accessibilityValue=NML(@"Your profile photo");[self.view addSubview:self.localWindow];self.localWindow.translatesAutoresizingMaskIntoConstraints=NO;
     self.localWindow.backgroundColor=NMColor(0xffe7de);UIImageView *fallback=[[UIImageView alloc]initWithImage:[UIImage systemImageNamed:@"person.crop.square.fill"]];fallback.contentMode=UIViewContentModeScaleAspectFit;fallback.tintColor=NMColor(0xcda9a3);[self.localWindow addSubview:fallback];NMPin(fallback,self.localWindow,UIEdgeInsetsMake(15,8,15,8));
     self.ownAvatar=NMImageView.new;NSDictionary *profile=NMDictionary(NMAppStore.shared.snapshot[@"profile"]);NSString *ownPath=NMProfilePath(NMString(profile[@"avatar"]),NMInteger(profile[@"avatarPreset"]));[self.ownAvatar loadPath:ownPath];self.ownAvatar.hidden=!ownPath.length;[self.localWindow addSubview:self.ownAvatar];NMPin(self.ownAvatar,self.localWindow,UIEdgeInsetsZero);
     self.surface=NMCallPreviewSurface.new;self.surface.hidden=YES;[self.localWindow addSubview:self.surface];NMPin(self.surface,self.localWindow,UIEdgeInsetsZero);AVCaptureVideoPreviewLayer *layer=(id)self.surface.layer;layer.videoGravity=AVLayerVideoGravityResizeAspectFill;self.camera=[[NMCallCamera alloc]initWithPreviewLayer:layer];
-    UILabel *you=NMLabel(@"You",10,UIFontWeightMedium);you.textColor=UIColor.whiteColor;you.backgroundColor=[UIColor.blackColor colorWithAlphaComponent:.3];[self.localWindow addSubview:you];you.translatesAutoresizingMaskIntoConstraints=NO;[NSLayoutConstraint activateConstraints:@[[you.leadingAnchor constraintEqualToAnchor:self.localWindow.leadingAnchor constant:8],[you.bottomAnchor constraintEqualToAnchor:self.localWindow.bottomAnchor constant:-8]]];
+    UILabel *you=NMLabel(NML(@"You"),10,UIFontWeightMedium);you.textColor=UIColor.whiteColor;you.backgroundColor=[UIColor.blackColor colorWithAlphaComponent:.3];[self.localWindow addSubview:you];you.translatesAutoresizingMaskIntoConstraints=NO;[NSLayoutConstraint activateConstraints:@[[you.leadingAnchor constraintEqualToAnchor:self.localWindow.leadingAnchor constant:8],[you.bottomAnchor constraintEqualToAnchor:self.localWindow.bottomAnchor constant:-8]]];
     self.controls=UIView.new;self.controls.backgroundColor=[UIColor.whiteColor colorWithAlphaComponent:.7];self.controls.layer.cornerRadius=28;[self.view addSubview:self.controls];self.controls.translatesAutoresizingMaskIntoConstraints=NO;
     UIStackView *buttons=NMStack(UILayoutConstraintAxisHorizontal,0);buttons.distribution=UIStackViewDistributionEqualSpacing;[self.controls addSubview:buttons];NMPin(buttons,self.controls,UIEdgeInsetsMake(12,14,12,14));
-    self.micButton=[self control:@"mic" label:@"Mute microphone" color:UIColor.whiteColor action:^{[w toggleMicrophone];}];
-    self.cameraButton=[self control:@"video" label:@"Turn camera off" color:UIColor.whiteColor action:^{[w toggleCamera];}];
-    self.speakerButton=[self control:@"speaker.wave.2" label:@"Speaker on" color:NMColor(0x242124) action:^{w.speaker=!w.speaker;[w updateControls];}];
-    NMButton *hang=[self control:@"phone.down.fill" label:@"Hang up" color:NMColor(0xf02b73) action:^{[w goBack];}];for(UIView *v in @[self.micButton,self.cameraButton,self.speakerButton,hang])[buttons addArrangedSubview:v];
+    self.micButton=[self control:@"mic" label:NML(@"Mute microphone") color:UIColor.whiteColor action:^{[w toggleMicrophone];}];
+    self.cameraButton=[self control:@"video" label:NML(@"Turn camera off") color:UIColor.whiteColor action:^{[w toggleCamera];}];
+    self.speakerButton=[self control:@"speaker.wave.2" label:NML(@"Speaker on") color:NMColor(0x242124) action:^{w.speaker=!w.speaker;[w updateControls];}];
+    NMButton *hang=[self control:@"phone.down.fill" label:NML(@"Hang up") color:NMColor(0xf02b73) action:^{[w goBack];}];for(UIView *v in @[self.micButton,self.cameraButton,self.speakerButton,hang])[buttons addArrangedSubview:v];
     self.ending=NMStack(UILayoutConstraintAxisHorizontal,12);self.ending.distribution=UIStackViewDistributionFillEqually;self.ending.hidden=YES;[self.view addSubview:self.ending];self.ending.translatesAutoresizingMaskIntoConstraints=NO;
-    NMButton *again=[NMButton button:@"Call again" symbol:nil action:^{[w beginAttempt];}];again.gradient=YES;[again setTitleColor:NMColor(0x242424) forState:UIControlStateNormal];[self.ending addArrangedSubview:again];NMButton *back=[NMButton button:@"Back" symbol:nil action:^{[w goBack];}];back.backgroundColor=NMColor(0x181818);[back setTitleColor:UIColor.whiteColor forState:UIControlStateNormal];[self.ending addArrangedSubview:back];
-    UILabel *foot=NMLabel(@"Call preview · No live audio or video",10,UIFontWeightRegular);foot.textColor=NMColor(0x9c8580);foot.textAlignment=NSTextAlignmentCenter;[self.view addSubview:foot];foot.translatesAutoresizingMaskIntoConstraints=NO;
+    NMButton *again=[NMButton button:NML(@"Call again") symbol:nil action:^{[w beginAttempt];}];again.gradient=YES;[again setTitleColor:NMColor(0x242424) forState:UIControlStateNormal];[self.ending addArrangedSubview:again];NMButton *back=[NMButton button:NML(@"Back") symbol:nil action:^{[w goBack];}];back.backgroundColor=NMColor(0x181818);[back setTitleColor:UIColor.whiteColor forState:UIControlStateNormal];[self.ending addArrangedSubview:back];
+    UILabel *foot=NMLabel(NML(@"Call preview · No live audio or video"),10,UIFontWeightRegular);foot.textColor=NMColor(0x9c8580);foot.textAlignment=NSTextAlignmentCenter;[self.view addSubview:foot];foot.translatesAutoresizingMaskIntoConstraints=NO;
     [NSLayoutConstraint activateConstraints:@[[foot.bottomAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.bottomAnchor constant:-3],[foot.centerXAnchor constraintEqualToAnchor:self.view.centerXAnchor],[self.controls.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:20],[self.controls.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-20],[self.controls.bottomAnchor constraintEqualToAnchor:foot.topAnchor constant:-12],[self.ending.leadingAnchor constraintEqualToAnchor:self.controls.leadingAnchor],[self.ending.trailingAnchor constraintEqualToAnchor:self.controls.trailingAnchor],[self.ending.bottomAnchor constraintEqualToAnchor:self.controls.bottomAnchor],[self.localWindow.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-22],[self.localWindow.bottomAnchor constraintEqualToAnchor:self.controls.topAnchor constant:-24],[self.localWindow.widthAnchor constraintEqualToConstant:84],[self.localWindow.heightAnchor constraintEqualToConstant:112]]];
     for(NSDictionary *entry in NMArray(NMAppStore.shared.snapshot[@"conversations"]))if(NMInteger(entry[@"id"])==self.personID){self.nameLabel.text=NMString(entry[@"name"]);[self.avatar loadPath:NMProfilePath(NMString(entry[@"avatar"]),NMInteger(entry[@"avatarPreset"]))];break;}
     self.personTask=[NMSocialRepository.new profile:self.personID completion:^(NMPerson *person,NSError *error){if(w.exited)return;if(person){w.nameLabel.text=person.name;[w.avatar loadPath:person.imagePath];}}];
@@ -79,7 +79,7 @@
 - (void)dealloc {[self.personTask cancel];[NSNotificationCenter.defaultCenter removeObserver:self];}
 - (void)beginAttempt {
     if(self.exited||self.requesting)return;self.requesting=YES;self.noAnswer=NO;self.cameraOn=YES;self.speaker=YES;self.muted=NO;self.surface.hidden=YES;[self.camera stop];NSUInteger token=++self.generation;self.permissionGeneration=token;
-    self.statusLabel.text=@"Preparing";self.hint.text=@"Checking camera and microphone access";[self renderPhase];__weak typeof(self) w=self;
+    self.statusLabel.text=NML(@"Preparing");self.hint.text=NML(@"Checking camera and microphone access");[self renderPhase];__weak typeof(self) w=self;
     [NMMediaPermissions request:@"camera" presenter:self completion:^(NSDictionary *cameraResult){
         if(!w||w.exited||token!=w.generation)return;
         w.cameraGranted=[cameraResult[@"granted"]boolValue];
@@ -88,7 +88,7 @@
             if(!w||w.exited||token!=w.generation)return;
             w.micGranted=[micResult[@"granted"]boolValue];
             if([micResult[@"settingsOpened"]boolValue]){[w waitForSettings];return;}
-            w.requesting=NO;w.deadline=CACurrentMediaTime()+5;w.statusLabel.text=@"Calling";w.hint.text=@"Waiting for your friend to join";[w updateControls];[w startMotion];[w startCamera];[w scheduleNoAnswer];
+            w.requesting=NO;w.deadline=CACurrentMediaTime()+5;w.statusLabel.text=NML(@"Calling");w.hint.text=NML(@"Waiting for your friend to join");[w updateControls];[w startMotion];[w startCamera];[w scheduleNoAnswer];
         }];
     }];
 }
@@ -97,19 +97,19 @@
     // One-shot local presentation deadline. No network request or refresh is scheduled.
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(int64_t)(remaining*NSEC_PER_SEC)),dispatch_get_main_queue(),^{if(w.visible&&!w.exited&&!w.noAnswer&&token==w.generation)[w showNoAnswer];});
 }
-- (void)showNoAnswer {self.noAnswer=YES;++self.generation;self.surface.hidden=YES;[self.camera stop];[self stopMotion];self.statusLabel.text=@"No answer";self.hint.text=@"Try again when your friend is available";[self renderPhase];[UIView animateWithDuration:UIAccessibilityIsReduceMotionEnabled()?0:.3 delay:0 options:UIViewAnimationOptionBeginFromCurrentState|UIViewAnimationOptionAllowUserInteraction animations:^{[self.view layoutIfNeeded];} completion:nil];}
+- (void)showNoAnswer {self.noAnswer=YES;++self.generation;self.surface.hidden=YES;[self.camera stop];[self stopMotion];self.statusLabel.text=NML(@"No answer");self.hint.text=NML(@"Try again when your friend is available");[self renderPhase];[UIView animateWithDuration:UIAccessibilityIsReduceMotionEnabled()?0:.3 delay:0 options:UIViewAnimationOptionBeginFromCurrentState|UIViewAnimationOptionAllowUserInteraction animations:^{[self.view layoutIfNeeded];} completion:nil];}
 - (void)renderPhase {self.controls.hidden=self.noAnswer;self.localWindow.hidden=self.noAnswer;self.ending.hidden=!self.noAnswer;self.dots.hidden=self.noAnswer;self.centerY.constant=self.noAnswer?-35:-100;[self.view setNeedsLayout];}
 - (void)updateControls {
-    [self.micButton setImage:[UIImage systemImageNamed:self.muted||!self.micGranted?@"mic.slash":@"mic"] forState:UIControlStateNormal];self.micButton.accessibilityLabel=self.muted||!self.micGranted?@"Unmute microphone":@"Mute microphone";
-    [self.cameraButton setImage:[UIImage systemImageNamed:self.cameraOn&&self.cameraGranted?@"video":@"video.slash"] forState:UIControlStateNormal];self.cameraButton.accessibilityLabel=self.cameraOn&&self.cameraGranted?@"Turn camera off":@"Turn camera on";
-    self.speakerButton.backgroundColor=self.speaker?NMColor(0x242124):UIColor.whiteColor;self.speakerButton.tintColor=self.speaker?UIColor.whiteColor:NMColor(0x312930);self.speakerButton.accessibilityLabel=self.speaker?@"Speaker on":@"Speaker off";
+    [self.micButton setImage:[UIImage systemImageNamed:self.muted||!self.micGranted?@"mic.slash":@"mic"] forState:UIControlStateNormal];self.micButton.accessibilityLabel=self.muted||!self.micGranted?NML(@"Unmute microphone"):NML(@"Mute microphone");
+    [self.cameraButton setImage:[UIImage systemImageNamed:self.cameraOn&&self.cameraGranted?@"video":@"video.slash"] forState:UIControlStateNormal];self.cameraButton.accessibilityLabel=self.cameraOn&&self.cameraGranted?NML(@"Turn camera off"):NML(@"Turn camera on");
+    self.speakerButton.backgroundColor=self.speaker?NMColor(0x242124):UIColor.whiteColor;self.speakerButton.tintColor=self.speaker?UIColor.whiteColor:NMColor(0x312930);self.speakerButton.accessibilityLabel=self.speaker?NML(@"Speaker on"):NML(@"Speaker off");
 }
 - (void)startCamera {
     if(!self.visible||self.exited||self.noAnswer||!self.cameraOn||!self.cameraGranted||UIApplication.sharedApplication.applicationState!=UIApplicationStateActive)return;__weak typeof(self) w=self;
-    [self.camera start:^(BOOL running){if(!w.visible||w.exited||w.noAnswer||!w.cameraOn)return;w.surface.hidden=!running;w.localWindow.accessibilityValue=running?@"Local camera":@"Your profile photo";}];
+    [self.camera start:^(BOOL running){if(!w.visible||w.exited||w.noAnswer||!w.cameraOn)return;w.surface.hidden=!running;w.localWindow.accessibilityValue=running?NML(@"Local camera"):NML(@"Your profile photo");}];
 }
 - (void)waitForSettings {
-    self.requesting=NO;self.awaitingSettings=YES;[self.camera stop];self.surface.hidden=YES;self.statusLabel.text=@"Permissions required";self.hint.text=@"Manage camera and microphone access in Settings";[self updateControls];
+    self.requesting=NO;self.awaitingSettings=YES;[self.camera stop];self.surface.hidden=YES;self.statusLabel.text=NML(@"Permissions required");self.hint.text=NML(@"Manage camera and microphone access in Settings");[self updateControls];
 }
 - (void)requestControl:(NSString *)kind {
     if(self.requesting||self.exited||self.noAnswer)return;
@@ -125,7 +125,7 @@
 - (void)toggleCamera {
     if(self.requesting||self.exited||self.noAnswer)return;
     if(![NMMediaPermissions isCaptureAuthorized:@"camera"]){self.cameraGranted=NO;[self.camera stop];self.surface.hidden=YES;[self requestControl:@"camera"];return;}
-    BOOL wasOn=self.cameraGranted&&self.cameraOn;self.cameraGranted=YES;self.cameraOn=!wasOn;if(self.cameraOn)[self startCamera];else{self.surface.hidden=YES;self.localWindow.accessibilityValue=@"Your profile photo";[self.camera stop];}[self updateControls];
+    BOOL wasOn=self.cameraGranted&&self.cameraOn;self.cameraGranted=YES;self.cameraOn=!wasOn;if(self.cameraOn)[self startCamera];else{self.surface.hidden=YES;self.localWindow.accessibilityValue=NML(@"Your profile photo");[self.camera stop];}[self updateControls];
 }
 - (void)toggleMicrophone {
     if(self.requesting||self.exited||self.noAnswer)return;

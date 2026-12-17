@@ -1,3 +1,4 @@
+import {visibleGroupMemberSQL} from './group-members.js';
 import {createLiveComments} from './live-comments.js';
 import {liveVideoFields} from './live-media.js';
 import {createEventBlocks,blockedEventIDs} from './event-blocks.js';
@@ -5,6 +6,8 @@ import {createAppleLifecycle} from './apple-lifecycle.js';
 import {createAppleSecurity} from './apple-security.js';
 import {profileEligibility,validateBirthdate,requireCompleteProfile,restrictedSnapshot,eligibilityRouteAllowed} from './eligibility.js';
 import {createGroupActions} from './group-actions.js';
+import {createGroupFeatures} from './group-features.js';
+import {createNotificationPreferences,notificationKeys} from './notification-preferences.js';
 import {createGroupPolicy} from './group-policy.js';
 import {createGroupAccess} from './group-access.js';
 import {createDataExports} from './exports.js';
@@ -139,6 +142,7 @@ export async function createNumieApi({ databasePath, seed, appleProvider, purcha
         return visible.map(e=>({...e,attendeePreviews:previews.get(Number(e.id))||[]}));};
     const contentService=createContent(db,{community,media,policy});
     const groupAccess=createGroupAccess(db,{community,policy});
+    const groupFeatures=createGroupFeatures(db,{community,policy,access:groupAccess});
     const liveComments=createLiveComments(db);
     const eventBlocks=createEventBlocks(db,{policy,community});
     const groupActions=createGroupActions(db,{community});
@@ -167,7 +171,7 @@ export async function createNumieApi({ databasePath, seed, appleProvider, purcha
             emailVerified:user?db.prepare('SELECT verified_email,verified_at FROM account_security WHERE user_id=?').get(user.id).then(s=>Boolean(s?.verified_at&&s.verified_email===user.email)):false,
             profile: user ? parseJson(user.profile_json) : {name:"Guest",city:"",bio:""},
             events: events(user?.id,permissions),
-            groups: db.prepare("SELECT g.*, (SELECT 1 FROM group_join_requests r WHERE r.group_id=g.id AND r.user_id=? AND r.status='pending') AS pending_request,(SELECT 1 FROM group_invitations i WHERE i.group_id=g.id AND i.user_id=? AND i.status='pending' AND i.expires_at>?) AS invited, (SELECT COUNT(*) FROM group_members m WHERE m.group_id=g.id) AS members FROM groups g WHERE NOT EXISTS(SELECT 1 FROM moderation_states m WHERE m.entity_type='group' AND m.entity_id=g.id AND m.status='disabled')").all(user?.id||0,user?.id||0,Date.now()).then(rows => rows.map(g => ({id:g.id,pending:Boolean(g.pending_request),invitation:g.invited?true:false,ownerId:g.owner_id,name:g.name,cover:g.cover,members:g.members,description:g.description,city:g.city,fixture:Boolean(g.fixture)}))).then(rows=>community.enrich('group',rows)).then(rows=>rows.map(g=>policy.groupView(g,permissions))),
+            groups: db.prepare("SELECT g.*, (SELECT 1 FROM group_join_requests r WHERE r.group_id=g.id AND r.user_id=? AND r.status='pending') AS pending_request,(SELECT 1 FROM group_invitations i WHERE i.group_id=g.id AND i.user_id=? AND i.status='pending' AND i.expires_at>?) AS invited, (SELECT COUNT(*) FROM group_members m JOIN users u ON u.id=m.user_id WHERE m.group_id=g.id AND "+visibleGroupMemberSQL+") AS members FROM groups g WHERE NOT EXISTS(SELECT 1 FROM moderation_states m WHERE m.entity_type='group' AND m.entity_id=g.id AND m.status='disabled')").all(user?.id||0,user?.id||0,Date.now(),user?.id||0,user?.id||0).then(rows => rows.map(g => ({id:g.id,pending:Boolean(g.pending_request),invitation:g.invited?true:false,ownerId:g.owner_id,name:g.name,cover:g.cover,members:g.members,description:g.description,city:g.city,fixture:Boolean(g.fixture)}))).then(rows=>community.enrich('group',rows)).then(rows=>rows.map(g=>policy.groupView(g,permissions))),
             saved: user ? db.prepare("SELECT event_id FROM favorites WHERE user_id=?").all(user.id).then(rows => rows.map(r => r.event_id)) : [],
             waitlisted:user?db.prepare('SELECT event_id,guests FROM event_waitlist WHERE user_id=?').all(user.id).then(rows=>Object.fromEntries(rows.map(r=>[r.event_id,r.guests]))):{},
             going: user ? db.prepare("SELECT event_id,guests FROM registrations WHERE user_id=?").all(user.id).then(rows => Object.fromEntries(rows.map(r => [r.event_id,r.guests]))) : {},
@@ -235,6 +239,7 @@ export async function createNumieApi({ databasePath, seed, appleProvider, purcha
                 if(await security.handle({path,method,user,request,input:()=>body(request),reply}))return true;
                 if(await dataExports.handle({path,method,user,request,response,input:()=>body(request),reply}))return true;
                 if(await groupActions.handle({path,method,user,input:()=>body(request),reply,snapshot}))return true;
+                if(await groupFeatures.handle({path,method,user,input:()=>body(request),reply,url}))return true;
                 if(await groupAccess.handle({path,method,user,input:()=>body(request),reply,url,snapshot}))return true;
                 if(await groupManagement.handle({path,method,user,input:()=>body(request),reply,url,snapshot}))return true;
                 if(await admissionService.handle({path,method,user,input:()=>body(request),reply,url,snapshot}))return true;
@@ -368,11 +373,12 @@ export async function createNumieApi({ databasePath, seed, appleProvider, purcha
                 if(path==='/api/v1/iap/complete'&&method==='POST'){reply(200,await commerce.completePurchase(await body(request),user.id));return true;}
                 if(path==='/api/v1/wallet/consume'&&method==='POST'){reply(200,await commerce.consume(await body(request),user.id));return true;}
                 if(path==='/api/v1/iap/verify'&&method==='POST'){reply(200,await commerce.verify((await body(request)).transactionId,user.id));return true;}
+                if(path==='/api/v1/me/notification-preferences'&&['GET','PATCH'].includes(method)){const service=createNotificationPreferences(db);reply(200,method==='GET'?await service.view(user.id):await service.save(user.id,await body(request)));return true;}
                 if(path==='/api/v1/me/settings'&&method==='PATCH'){
                   const input=await body(request);
                   const settings=await transaction(db,async()=>{
                    const current=await lockActiveUser(db,user.id),settings={...(parseJson(current.settings_json)||{})};
-                   for(const key of ['notifications','emailUpdates','calendarConnected','darkMode','privateProfile','allowFriendRequests','showGroupsOnProfile','showInterestsOnProfile'])if(key in input){if(typeof input[key]!=='boolean')fail(422,'Invalid setting');settings[key]=input[key];}
+                   for(const key of [...notificationKeys,'calendarConnected','darkMode','privateProfile','allowFriendRequests','showGroupsOnProfile','showInterestsOnProfile'])if(key in input){if(typeof input[key]!=='boolean')fail(422,'Invalid setting');settings[key]=input[key];}
                    await db.prepare('UPDATE users SET settings_json=? WHERE id=?').run(JSON.stringify(settings),user.id);return settings;
                   });reply(200,{settings});return true;
                 }
@@ -437,8 +443,10 @@ export async function createNumieApi({ databasePath, seed, appleProvider, purcha
                 const members=/^\/api\/v1\/groups\/(\d+)\/members$/.exec(path);
                 if(members&&method==='GET'){
                   const id=Number(members[1]);if(!await db.prepare('SELECT id FROM groups WHERE id=?').get(id))fail(404,'Group not found');
-                  const rows=await db.prepare("SELECT u.id,u.profile_json,m.role FROM users u JOIN group_members m ON m.user_id=u.id WHERE m.group_id=? AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.user_id=? AND b.blocked_id=u.id) OR (b.user_id=u.id AND b.blocked_id=?)) AND NOT EXISTS(SELECT 1 FROM moderation_states s WHERE s.entity_type='user' AND s.entity_id=u.id AND s.status IN ('banned','deleted')) ORDER BY CASE WHEN m.role='owner' THEN 0 ELSE 1 END,u.id LIMIT 100").all(id,user.id,user.id);
-                  reply(200,{people:rows.map(u=>({id:u.id,name:parseJson(u.profile_json).name,avatar:parseJson(u.profile_json).avatar,avatarPreset:parseJson(u.profile_json).avatarPreset,role:u.role}))});return true;
+                  const pageText=url.searchParams.get('page')||'1';if(!/^[1-9]\d{0,5}$/.test(pageText))fail(422,'Invalid member page');const page=Number(pageText);
+                  const total=Number((await db.prepare('SELECT COUNT(*) AS n FROM group_members m JOIN users u ON u.id=m.user_id WHERE m.group_id=? AND '+visibleGroupMemberSQL).get(id,user.id,user.id)).n);
+                  const rows=await db.prepare("SELECT u.id,u.profile_json,m.role FROM users u JOIN group_members m ON m.user_id=u.id WHERE m.group_id=? AND "+visibleGroupMemberSQL+" ORDER BY CASE WHEN m.role='owner' THEN 0 ELSE 1 END,u.id LIMIT 100 OFFSET ?").all(id,user.id,user.id,(page-1)*100);
+                  reply(200,{people:rows.map(u=>({id:u.id,name:parseJson(u.profile_json).name,avatar:parseJson(u.profile_json).avatar,avatarPreset:parseJson(u.profile_json).avatarPreset,role:u.role})),total,page,hasMore:page*100<total});return true;
                 }
                 const attendees=/^\/api\/v1\/events\/(\d+)\/attendees$/.exec(path);
                 if(attendees&&method==='GET'){

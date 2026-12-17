@@ -1,0 +1,82 @@
+{
+  "release": "/srv/apps/numie/releases/20261216-feedback",
+  "previous": "/srv/apps/numie/releases/20261215-groups",
+  "backup": "/var/backups/numie/20261216T094141Z",
+  "schema": 22,
+  "archiveSha256": "379a8e804b72c4f7fb2cbd79a03f4f73eb74fbcecaf1940161f77cb82358104c",
+  "deltaSha256": "58e3b896eb4288dc21dc80befd9d4f78a2cb8e0149e4ad0bbd9a160dcb0b8b9a",
+  "verifiedFiles": 135,
+  "preflight": {
+    "schema": 22,
+    "readOnlyPreflight": "passed",
+    "groupsChecked": 7,
+    "business": {
+      "users": 11,
+      "groups": 7,
+      "events": 20,
+      "registrations": 64,
+      "wallet_ledger": 5,
+      "group_members": 46,
+      "event_comments": 41,
+      "event_comment_likes": 2,
+      "coinTotal": 60
+    }
+  },
+  "status": "active",
+  "activatedAt": "2026-12-16T09:54:29.387468+00:00",
+  "localSmoke": {
+    "health": 200,
+    "adminHTML": 200,
+    "adminAsset:/admin/assets/index-DluxkNr5.js": 200,
+    "adminAsset:/admin/assets/index-zR_ZIxeQ.css": 200,
+    "designImage": 200,
+    "bootstrap": 200,
+    "eventAttendancePrices": "all zero"
+  },
+  "businessAfter": {
+    "users": 11,
+    "events": 20,
+    "groups": 7,
+    "coinTotal": 60,
+    "group_members": 46,
+    "registrations": 64,
+    "wallet_ledger": 5,
+    "event_comments": 41,
+    "event_comment_likes": 2
+  },
+  "businessUnchanged": true,
+  "service": {
+    "state": "active",
+    "restarts": 0,
+    "errorPriorityJournalLines": 0
+  },
+  "validatedAt": "2026-12-16T09:58:29.077741+00:00",
+  "date": "2026-12-16",
+  "domain": "https://numieapi.numiesprout.store",
+  "publicSmoke": {
+    "health": 200,
+    "adminHTML": 200,
+    "adminAssets": 200,
+    "testAccountLogin": 200,
+    "bootstrap": 200,
+    "/api/v1/me/blocked-users": 200,
+    "/api/v1/me/blocked-live": 200,
+    "emailPreferenceCategories": 200,
+    "nearbyPeople": 7,
+    "memberProfileVisibility": 200,
+    "visibleMemberCounts": {
+      "groupsChecked": 7,
+      "result": "match"
+    },
+    "commentLikeFields": {
+      "commentsChecked": 5,
+      "result": "valid"
+    },
+    "liveRooms": 4,
+    "eventAttendancePrices": "all zero",
+    "testSessionLogout": 200
+  },
+  "appDistribution": "Native App changes require a new build/install. API and web admin are deployed.",
+  "providerStatus": "APNs and SMTP remain unconfigured; no delivery configuration changed.",
+  "verificationWrites": "Temporary test-account sign-in/sign-out only; no content, preference, friendship, coin or other business mutations."
+}

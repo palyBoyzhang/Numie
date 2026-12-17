@@ -11,5 +11,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)block:(NSInteger)identifier completion:(NMRepositoryCompletion)completion;
 @end
 @interface NMSocialRepository : NSObject <NMSocialRepositoryProtocol>
+- (NSURLSessionDataTask *_Nullable)blockedPeople:(BOOL)hostsOnly before:(NSString *)cursor completion:(void (^)(NSDictionary *,NSError *_Nullable))completion;
+- (void)unblock:(NSInteger)identifier completion:(NMRepositoryCompletion)completion;
 @end
 NS_ASSUME_NONNULL_END

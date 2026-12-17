@@ -1,0 +1,27 @@
+// Disposable local UI environment. Never reads the configured MySQL database.
+import {createApp} from '../../Numie-Node/src/app.js';
+import {createGroupFeatures} from '../../Numie-Node/src/numie/group-features.js';
+import {createGroupAccess} from '../../Numie-Node/src/numie/group-access.js';
+import {createCommunity} from '../../Numie-Node/src/numie/community.js';
+import {createGroupPolicy} from '../../Numie-Node/src/numie/group-policy.js';
+import {createAdminAccount} from '../../Numie-Node/src/numie/admin.js';
+import {mkdtemp,rm,readFile,writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';import {join} from 'node:path';import {randomUUID} from 'node:crypto';
+if(process.env.NODE_ENV==='production')throw Error('Never run acceptance fixtures in production');
+process.env.NODE_ENV='test';const directory=await mkdtemp(join(tmpdir(),'numie-group-ui-'));
+const app=createApp({databasePath:':memory:',seed:false,uploadDirectory:join(directory,'uploads'),exportDirectory:join(directory,'exports')});const n=await app.ready;
+await createAdminAccount(n.db,'admin','group-ui-admin-123');
+await new Promise(r=>app.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+app.address().port;
+const request=async(path,body,token)=>{const r=await fetch(base+'/api/v1'+path,{method:'POST',headers:{'content-type':'application/json','x-numie-client':'ios',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Error(JSON.stringify(data));return data};
+const register=async(email,name,preset)=>request('/auth/register',{email,password:'preview123',profile:{name,birthdate:'1990-01-01',gender:'Prefer not to say',city:'New York, NY',interests:['Reading','Art','Creativity'],avatarPreset:preset}});
+const owner=await register('group-owner@test.invalid','Sam Lee',1),member=await register('group-member@test.invalid','Maya Brooks',2);
+await n.db.prepare('INSERT INTO wallet_ledger(user_id,event_key,delta,reason,created_at) VALUES(?,?,?,?,?)').run(owner.userId,'isolated-ui-funding',40,'isolated_ui_fixture',new Date().toISOString());
+const group=await request('/groups',{name:'New York Reading Club',city:'New York, NY',description:'A book club where we get together over dinner and good conversation.',cover:2,topics:['Reading','Art','Creativity'],acceptedFeeCoins:20,requestId:randomUUID()},owner.sessionToken);
+const community=createCommunity(n.db),policy=createGroupPolicy(n.db),access=createGroupAccess(n.db,{community,policy}),features=createGroupFeatures(n.db,{community,policy,access});
+const user=await n.db.prepare('SELECT * FROM users WHERE id=?').get(owner.userId);await access.membership(group.id,await n.db.prepare('SELECT * FROM users WHERE id=?').get(member.userId),true);
+await features.post(group.id,{kind:'board',body:'What are you reading this week?',clientId:randomUUID()},{user});await features.post(group.id,{kind:'introduction',body:'Hello! I enjoy books, coffee and meeting new friends.',clientId:randomUUID()},{user});
+const image=(await readFile(new URL('../../Numie-App/Numie/NativeResources/Media/numie/cover-01.webp',import.meta.url))).toString('base64');const photo=await n.media.savePhoto(owner.userId,image);await features.post(group.id,{kind:'photo',body:'A moment from our last meetup.',url:photo.photoURL,clientId:randomUUID()},{user});
+await features.post(group.id,{kind:'announcement',body:'Our next book conversation is coming soon.',clientId:randomUUID()},{user});
+await writeFile('/tmp/numie-group-ui.json',JSON.stringify({base,groupID:group.id,directory}));
+console.log(JSON.stringify({base,groupID:group.id,isolated:true,ownerEmail:'group-owner@test.invalid'}));
+let closing=false;async function close(){if(closing)return;closing=true;await n.close();await new Promise(r=>app.close(r));await rm(directory,{recursive:true,force:true});process.exit(0)}process.on('SIGINT',close);process.on('SIGTERM',close);

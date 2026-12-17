@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMContentScrollView.h"
 #import "NMAppStore.h"
 #import "NMContentSheet.h"
@@ -85,16 +86,16 @@
     [self.photo loadPath:person.imagePath];
     self.name.text = person.name;
     self.tags.text = [person.interests componentsJoinedByString:@" · "];
-    self.more.accessibilityLabel=[@"Options for " stringByAppendingString:person.name];
+    self.more.accessibilityLabel=[NML(@"Options for ") stringByAppendingString:person.name];
     self.more.accessibilityIdentifier=[NSString stringWithFormat:@"numie.person.more.%ld",(long)person.identifier];
     self.more.enabled=!busy;
-    self.open.accessibilityLabel = [@"View " stringByAppendingString:person.name];
+    self.open.accessibilityLabel = [NML(@"View ") stringByAppendingString:person.name];
     self.connect.accessibilityLabel =
         [NSString stringWithFormat:@"%@ %@",
-                                   [person.relationship isEqual:@"friends"]    ? @"View friend"
-                                   : [person.relationship isEqual:@"received"] ? @"Review request from"
-                                   : [person.relationship isEqual:@"sent"]     ? @"Cancel request to"
-                                                                               : @"Add friend",
+                                   [person.relationship isEqual:@"friends"]    ? NML(@"View friend")
+                                   : [person.relationship isEqual:@"received"] ? NML(@"Review request from")
+                                   : [person.relationship isEqual:@"sent"]     ? NML(@"Cancel request to")
+                                                                               : NML(@"Add friend"),
                                    person.name];
     NSString *symbol = [person.relationship isEqual:@"friends"]    ? @"checkmark"
                        : [person.relationship isEqual:@"sent"]     ? @"clock"
@@ -163,8 +164,8 @@
         [self.grid.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
         [self.grid.bottomAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.bottomAnchor]
     ]];
-    UILabel *title = NMLabel(@"Friends", 23, UIFontWeightBold);
-    NSMutableAttributedString *titleText = [[NSMutableAttributedString alloc] initWithString:@"Friends "];
+    UILabel *title = NMLabel(NML(@"Friends"), 23, UIFontWeightBold);
+    NSMutableAttributedString *titleText = [[NSMutableAttributedString alloc] initWithString:NML(@"Friends ")];
     NSTextAttachment *heart = NSTextAttachment.new;
     heart.image = [[UIImage systemImageNamed:@"heart"] imageWithTintColor:NMAccent()
                                                             renderingMode:UIImageRenderingModeAlwaysOriginal];
@@ -179,7 +180,7 @@
                            action:^{
                                [weakSelf openConnections];
                            }];
-    self.entry.accessibilityLabel = @"My friends";
+    self.entry.accessibilityLabel = NML(@"My friends");
     self.entry.backgroundColor = NMColor(0x171717);
     [self.entry setTitleColor:UIColor.whiteColor forState:UIControlStateNormal];
     self.entry.tintColor = NMColor(0xffb7cf);
@@ -194,7 +195,7 @@
     users.contentMode = UIViewContentModeScaleAspectFit;
     [users.widthAnchor constraintEqualToConstant:17].active = YES;
     [entryContent addArrangedSubview:users];
-    UILabel *entryTitle = NMLabel(@"My friends", 11, UIFontWeightSemibold);
+    UILabel *entryTitle = NMLabel(NML(@"My friends"), 11, UIFontWeightSemibold);
     entryTitle.textColor = UIColor.whiteColor;
     entryTitle.numberOfLines=1;entryTitle.adjustsFontSizeToFitWidth=YES;entryTitle.minimumScaleFactor=.6;[entryTitle.widthAnchor constraintEqualToConstant:56].active=YES;
     [entryContent addArrangedSubview:entryTitle];
@@ -220,18 +221,18 @@
     self.pendingBadge.clipsToBounds = YES;
     self.pendingBadge.userInteractionEnabled = NO;
     [self.heading addSubview:self.pendingBadge];
-    self.distance = [NMButton button:@"Nearby 300+⌄"
+    self.distance = [NMButton button:[NSString stringWithFormat:NML(@"Nearby %lu⌄"), (unsigned long)self.model.people.count]
                               symbol:nil
                               action:^{
                                   [weakSelf chooseScope];
                               }];
-    self.distance.accessibilityLabel = @"Distance";
-    self.age = [NMButton button:@"Any age⌄"
+    self.distance.accessibilityLabel = NML(@"People source");
+    self.age = [NMButton button:NML(@"Any age⌄")
                          symbol:nil
                          action:^{
                              [weakSelf chooseAge];
                          }];
-    self.age.accessibilityLabel = @"Age range";
+    self.age.accessibilityLabel = NML(@"Age range");
     self.location = [NMButton button:@""
                               symbol:nil
                               action:^{
@@ -269,7 +270,6 @@
 }
 - (void)socialChanged:(NSNotification *)note {
  if(!note.userInfo[@"people"])return;
- if(self.model.working)return;
  if(!self.view.window||self.navigationController.topViewController!=self){self.socialDirty=YES;return;}
  [self.model refreshDiscover:YES];
 }
@@ -296,30 +296,30 @@
     self.pendingBadge.text = [NSString stringWithFormat:@"%lu", (unsigned long)self.model.received.count];
     self.pendingBadge.hidden = !self.model.received.count;
     self.entry.accessibilityValue =
-        [NSString stringWithFormat:@"%lu friends, %lu pending requests", (unsigned long)self.model.accepted.count,
+        [NSString stringWithFormat:NML(@"%lu friends, %lu pending requests"), (unsigned long)self.model.accepted.count,
                                    (unsigned long)self.model.received.count];
-    [self.distance setTitle:[self.model.scope isEqual:@"nearby"] ? @"Nearby 300+⌄" : @"My groups⌄"
+    [self.distance setTitle:[self.model.scope isEqual:@"nearby"] ? [NSString stringWithFormat:NML(@"Nearby %lu⌄"), (unsigned long)self.model.people.count] : NML(@"My groups⌄")
                    forState:UIControlStateNormal];
     [self.age setTitle:[self.model.age isEqual:@"any"]
-                           ? @"Any age⌄"
+                           ? NML(@"Any age⌄")
                            : [[self.model.age stringByReplacingOccurrencesOfString:@"-"
                                                                         withString:@"–"] stringByAppendingString:@"⌄"]
               forState:UIControlStateNormal];
     NSString *city = NMAppRepository.shared.current.profile.city;
-    NSString *location = [NSString stringWithFormat:@"People in %@", city.length ? city : @"your area"];
+    NSString *location = [NSString stringWithFormat:NML(@"People in %@"), city.length ? city : NML(@"your area")];
     if ([self.model.scope isEqual:@"groups"]) {
-        NSString *name = @"All my groups";
+        NSString *name = NML(@"All my groups");
         for (NMGroup *group in NMAppRepository.shared.current.groups)
             if ([@(group.identifier).stringValue isEqual:self.model.groupID])
                 name = group.name;
-        location = [@"From " stringByAppendingString:name];
+        location = [NML(@"From ") stringByAppendingString:name];
     }
     [self.location setTitle:location forState:UIControlStateNormal];
     [self.location setTitleColor:NMColor(0x93817b) forState:UIControlStateNormal];
     self.status.text = self.model.error        ? self.model.error.localizedDescription
                        : self.model.people.count ? @""
-                       : self.model.loading      ? @"Finding your people…"
-                                                 : @"No people to show yet.\nTry another age range or group.";
+                       : self.model.loading      ? NML(@"Finding your people…")
+                                                 : NML(@"No people to show yet.\nTry another age range or group.");
     // Keep retry accessible when the grid has no items.
     for (UIView *v in self.status.subviews)
         [v removeFromSuperview];
@@ -332,7 +332,7 @@
     }
     if (self.model.error) {
         __weak typeof(self) weakSelf = self;
-        NMButton *retry = [NMButton button:@"Try again"
+        NMButton *retry = [NMButton button:NML(@"Try again")
                                     symbol:nil
                                     action:^{
                                         [weakSelf refresh];
@@ -357,23 +357,23 @@
 }
 - (void)chooseScope {
     __weak typeof(self) weakSelf = self;
-    NMChoose(self, @"Distance", @[ @"Nearby 300+", @"My groups" ],
-             [self.model.scope isEqual:@"nearby"] ? @"Nearby 300+" : @"My groups", ^(NSUInteger i) {
+    NMChoose(self, NML(@"People source"), @[ NML(@"Nearby"), NML(@"My groups") ],
+             [self.model.scope isEqual:@"nearby"] ? NML(@"Nearby") : NML(@"My groups"), ^(NSUInteger i) {
                  weakSelf.model.scope = i ? @"groups" : @"nearby";
                  [weakSelf refresh];
              });
 }
 - (void)chooseAge {
     NSArray *values = @[ @"any", @"18-30", @"31-45", @"46-60", @"60+" ];
-    NSArray *labels = @[ @"Any age", @"18–30", @"31–45", @"46–60", @"60+" ];
+    NSArray *labels = @[ NML(@"Any age"), @"18–30", @"31–45", @"46–60", @"60+" ];
     __weak typeof(self) weakSelf = self;
-    NMChoose(self, @"Age range", labels, labels[[values indexOfObject:self.model.age]], ^(NSUInteger i) {
+    NMChoose(self, NML(@"Age range"), labels, labels[[values indexOfObject:self.model.age]], ^(NSUInteger i) {
         weakSelf.model.age = values[i];
         [weakSelf refresh];
     });
 }
 - (void)chooseGroup {
-    NSMutableArray *labels = [NSMutableArray arrayWithObject:@"All my groups"],
+    NSMutableArray *labels = [NSMutableArray arrayWithObject:NML(@"All my groups")],
                    *ids = [NSMutableArray arrayWithObject:@""];
     NMSnapshot *s = NMAppRepository.shared.current;
     for (NMGroup *g in s.groups)
@@ -382,7 +382,7 @@
             [ids addObject:@(g.identifier).stringValue];
         }
     __weak typeof(self) weakSelf = self;
-    NMChoose(self, @"From", labels,
+    NMChoose(self, NML(@"From"), labels,
              labels[[ids containsObject:self.model.groupID] ? [ids indexOfObject:self.model.groupID] : 0],
              ^(NSUInteger i) {
                  weakSelf.model.groupID = ids[i];
@@ -401,13 +401,13 @@
 - (__kindof UICollectionViewCell *)collectionView:(UICollectionView *)view cellForItemAtIndexPath:(NSIndexPath *)path {
     NMPersonPhotoCell *cell = [view dequeueReusableCellWithReuseIdentifier:@"person" forIndexPath:path];
     NMPerson *person = self.shown[path.item];
-    [cell show:person busy:self.model.working || self.model.loading];
+    [cell show:person busy:[self.model isWorkingForPerson:person.identifier] || self.model.loading];
     __weak typeof(self) weakSelf = self;
     cell.onOpen = ^{
         [NMRouter openRoute:@"person" parameters:@{@"id" : @(person.identifier)} from:weakSelf modal:NO];
     };
     cell.onMore=^{
-      [NMPersonOptionsPresenter presentFrom:weakSelf person:person busy:weakSelf.model.working block:^{[weakSelf.model block:person completion:^(NSError *error){[NMToast show:error?error.localizedDescription:@"User blocked" inViewController:weakSelf];}];} remove:^{[weakSelf.model changeFriend:person method:@"DELETE" completion:^(NSError *error){if(error)[NMToast show:error.localizedDescription inViewController:weakSelf];}];}];
+      [NMPersonOptionsPresenter presentFrom:weakSelf person:person busy:[weakSelf.model isWorkingForPerson:person.identifier] block:^{[weakSelf.model block:person completion:^(NSError *error){[NMToast show:error?error.localizedDescription:NML(@"User blocked") inViewController:weakSelf];}];} remove:^{[weakSelf.model changeFriend:person method:@"DELETE" completion:^(NSError *error){if(error)[NMToast show:error.localizedDescription inViewController:weakSelf];}];}];
     };
     cell.onConnect = ^{
         if ([person.relationship isEqual:@"received"]) {

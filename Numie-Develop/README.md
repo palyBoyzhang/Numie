@@ -258,7 +258,7 @@ Removed the unused ViewController/Main storyboard template, loading and StoreKit
 
 `Numie-Develop/StoreKit/numieStore.storekit` 包含 7 档 Consumable 商品，与后台 COIN_PACKS 一致：20/$0.99、60/$1.99、120/$4.99、300/$9.99、650/$19.99、1800/$49.99、4000/$99.99；ID 为 `com.numieapps.cn.coins<金币数>`。美国商店、英文，保留购买确认弹窗，不默认注入失败场景。历史 coins150 不作为新售卖商品。
 
-Numie Scheme 的 Run 已选中该文件；该文件不参与 App target 打包。测试 Apple Sandbox 的真实商品时，在 Edit Scheme → Run → Options 将 StoreKit Configuration 设为 None；本地配置不会创建或上传 App Store Connect 商品。
+Xcode 文件列表已引用该文件，选择 `Numie-StoreKit` Scheme 运行即可启用本地内购模拟；该文件不参与 App target 打包。日常运行、Apple Sandbox 及正式归档使用 `Numie` Scheme，不启用本地 StoreKit 配置。本地配置不会创建或上传 App Store Connect 商品。
 
 当前 App 的 API 仍为线上域名，本地模拟购买成功后也会向线上 `/iap/complete` 回报并给当前账号加币，请使用专用测试账号。更新配置时只检查了商品一致性、Xcode 编辑器识别及 Release 打包，未执行购买或改动线上余额。
 
@@ -286,3 +286,11 @@ Release 构建和静态检查通过；使用隔离的购买回调验证了成功
 2026-12-09 游客分支清理：移除消息、好友的游客空状态，以及首页、Explore、活动、群组、Live、内容页的按钮游客跳转分支和游客列表加载判断。账号访问由根控制器、路由和 API 会话过期统一处理；上传、购买、角色权限、请求身份隔离继续校验。报名中的 guests 是随行人数，保留原业务。
 
 素材校验清单位于 `Numie-Develop/scripts/media-manifest.json`，仅供开发提取和完整性检查使用，不参与 App 打包；原生资源检查会拒绝包含该清单的构建产物。
+
+2026-12-14：使用 numie@gmail.com 在 iPhone 18 Pro / iOS 27.2 模拟器执行原生页面验收，进入 45 个路由；逐项结果、修复及未覆盖状态见 [本轮验收记录](docs/previews/primary-account-ui-2026-12-14/results.json)。未提交线上付费、发布、删除、核销或社交关系变更；完整最终操作和真实设备验收仍需按记录补齐。
+
+2026-12-15：Figma 设计与交互复核，已建立 163 个状态的节点索引，并复测主要页面；补齐首页 See all、新消息入口和联系人搜索。仍有群组可选功能、通知分类及条件状态的视觉验收缺项，详见 [核对报告](docs/figma-audit-2026-12-15.md)。索引数量不代表全部状态已验收通过。
+
+2026-12-15：群组设置、四项可选功能、内容与通知分类已接入 App / Node / 中文管理系统；活动参加和群组加入不扣金币，移除活动系统价格标签。隔离回归和主要 UI 验收通过；线上 SSH 连接关闭，Schema 22 尚未部署，详见 [本轮功能与部署记录](docs/group-settings-notifications-2026-12-15.md)。
+
+2026-12-15 线上发布完成：群组功能与通知设置已部署至 20261215-groups，真实 MySQL 升级 Schema 22，备份、受限账号和公网接口验收通过。管理系统刷新即可使用；原生新增页面需重新编译安装。

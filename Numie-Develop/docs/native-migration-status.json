@@ -52,7 +52,11 @@
     "wallet",
     "settingsDetail",
     "callPreview",
-    "groupEvents"
+    "groupEvents",
+    "groupSettings",
+    "groupFeatures",
+    "blockedUsers",
+    "blockedLive"
   ],
   "rollout_configuration": "Numie-App/Numie/Navigation/NMRouter.m: unconditional native routes",
   "routes": [
@@ -357,6 +361,26 @@
       "route": "groupEvents",
       "status": "native",
       "controller": "NMGroupEventsViewController"
+    },
+    {
+      "route": "groupSettings",
+      "status": "native",
+      "controller": "NMGroupSettingsViewController"
+    },
+    {
+      "route": "groupFeatures",
+      "status": "native",
+      "controller": "NMGroupContentViewController"
+    },
+    {
+      "route": "blockedUsers",
+      "status": "native",
+      "controller": "NMBlockedPeopleViewController"
+    },
+    {
+      "route": "blockedLive",
+      "status": "native",
+      "controller": "NMBlockedPeopleViewController"
     }
   ],
   "design_business_gaps": [
@@ -1180,5 +1204,142 @@
       "40 private/generated paths verified ignored"
     ],
     "productionModified": false
+  },
+  "launch_branding": {
+    "date": "2026-12-14",
+    "appIcon": "Numie-App/Numie/Assets.xcassets/AppIcon.appiconset/Numie-AppIcon.jpg",
+    "source": "user supplied Numie-icon-1024x1024.png, opaque format conversion",
+    "launchLogo": "Numie-App/Numie/Assets.xcassets/LaunchLogo.imageset/Numie-LaunchLogo.png",
+    "launchScreen": "static white background, centered 112pt rounded logo, no delayed navigation"
+  },
+  "live_comment_options": {
+    "date": "2026-12-14",
+    "interaction": "tap comment bubble; shared NMActionSheet; tap recognizer preserves scroll pan; accessibility activation supported",
+    "report": "existing user report endpoint with live room ID/title, comment ID/body and author context",
+    "block": "existing user block endpoint; reload comments to apply server block filter; leave room when blocking host; notify live feed",
+    "ownComments": "no report/block action",
+    "badge": "LIVE single-line centered label, fixed width/height; existing host truncation and more hit area retained",
+    "verification": "Release build, static analysis, native/loading checks; no production reports or blocks created"
+  },
+  "primary_account_ui_acceptance": {
+    "date": "2026-12-14",
+    "account": "numie@gmail.com",
+    "device": "iPhone 18 Pro / iOS 27.2 simulator",
+    "report": "Numie-Develop/docs/previews/primary-account-ui-2026-12-14/results.json",
+    "enteredRoutes": 45,
+    "coverage": "actual native UI main flows and cancellation paths; not every state/final mutation",
+    "fixed": [
+      "RSVP drag-vs-tap navigation",
+      "data export proof gating",
+      "calendar system editor escape/presentation",
+      "manual ticket input gating",
+      "room/seat singular labels"
+    ],
+    "verification": [
+      "signed Debug build and static analysis",
+      "Release build",
+      "native/loading audits",
+      "isolated production-code export/ticket validator checks",
+      "device retests recorded in report"
+    ],
+    "remaining": [
+      "production mail delivery",
+      "real sandbox payment",
+      "physical device media/permissions",
+      "conditional and irreversible workflows recorded as untested"
+    ],
+    "productionFinancialWrites": false
+  },
+  "keyboard_dismissal": {
+    "date": "2026-12-15",
+    "implementation": [
+      "shared native page background tap delegate; non-cancelling, no touch delays, simultaneous recognition",
+      "exclude input/text views and UIControls from background handler",
+      "end editing on page disappearance, Back action, eligible navigation edge-pop start and transition source"
+    ],
+    "verified": [
+      "signed Debug build and static analysis",
+      "native/loading audits",
+      "search input accessory appears on focus and disappears after background tap",
+      "return button clears focus/accessory and returns to Explore"
+    ],
+    "notVerified": [
+      "full software keyboard on physical device",
+      "interactive edge-pop gesture could not be triggered through Device Hub automation"
+    ],
+    "dataModified": false
+  },
+  "figma_design_review_2026_12_15": {
+    "reference": "5DnKUVengZuUUOYnutTlnv",
+    "report": "docs/figma-audit-2026-12-15.md",
+    "inventory": "docs/figma-design-inventory-2026-12-15.json",
+    "cataloguedStates": 163,
+    "prototypeInteractions": 0,
+    "allStatesVisuallyAccepted": false,
+    "fixed": [
+      "Home See all upcoming navigation and header action order",
+      "Messages compose entry and accepted-friend recipient search",
+      "Compact message categories, separators, names, date labels and selected accessibility state"
+    ],
+    "remaining": [
+      "Group settings page structure",
+      "Group optional features end-to-end",
+      "Per-category and per-group notification delivery rules",
+      "Help/tour structural differences",
+      "Conditional-state visual acceptance"
+    ],
+    "validation": {
+      "signedDebugBuild": "passed",
+      "staticAnalysis": "passed",
+      "nativeBundleAudit": "passed",
+      "loadingAudit": "passed",
+      "simulatorInteraction": "Home upcoming list, card scroll, recipient search, existing chat, no-match state, keyboard dismissal, primary navigation",
+      "productionWrites": "No purchases, publishing, reporting, blocking or relationship changes"
+    }
+  },
+  "group_features_2026_12_15": {
+    "status": "deployed to production; isolated and public API verification passed",
+    "schemaVersion": 22,
+    "features": [
+      "basic information",
+      "new-member settings",
+      "irreversible privacy",
+      "message board",
+      "photo albums",
+      "mailing-list announcements",
+      "member introductions",
+      "per-group notifications",
+      "global notification categories"
+    ],
+    "billing": "No charge for event attendance or group membership; event publication and group creation remain 20 coins",
+    "delivery": "In-app generation and push/email eligibility recorded; APNs/SMTP not configured",
+    "backendTests": {
+      "passed": 51,
+      "skipped": 25,
+      "failed": 0
+    },
+    "nativeUI": "Independent Bundle ID and in-memory local API; settings scroll, feature save/return, privacy confirmation/cancel, group notification layout, global category persistence verified",
+    "adminUI": "Isolated save, publish and hide verified",
+    "deployment": {
+      "release": "/srv/apps/numie/releases/20261215-groups",
+      "schemaVersion": 22,
+      "backup": "/var/backups/numie/20261215T053321Z",
+      "rollback": "/srv/apps/numie/releases/20261215-pre-groups-rollback",
+      "publicVerification": {
+        "health": 200,
+        "groupSettings": 200,
+        "groupEntries": 200,
+        "userNotificationPreferences": 200,
+        "notifications": 200,
+        "admin": 200,
+        "adminAssets": 200,
+        "coverImage": 200,
+        "eventAttendancePrices": "all zero"
+      },
+      "appDistribution": "Native App needs a fresh build/install; server deployment does not replace installed binaries"
+    },
+    "releaseBuild": "passed",
+    "artifact": "/tmp/numie-groups-release-20261215.tgz",
+    "artifactSha256": "d06bd57e81a02153235f144fd551a9c88bf6c18ce2eeb245b5bc3da92dd7a56d"
   }
 }

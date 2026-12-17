@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMArchiveEmptyView.h"
 #import "NMDesign.h"
 // Native rendering of the original ZIP's empty-messages vector (220 × 190).
@@ -29,8 +30,8 @@
         [NSLayoutConstraint activateConstraints:@[[content.topAnchor constraintEqualToAnchor:self.topAnchor constant:80],[content.leadingAnchor constraintEqualToAnchor:self.leadingAnchor constant:8],[content.trailingAnchor constraintEqualToAnchor:self.trailingAnchor constant:-8]]];
         NMArchiveEnvelopeView *art=NMArchiveEnvelopeView.new;art.backgroundColor=UIColor.clearColor;art.contentMode=UIViewContentModeRedraw;art.accessibilityElementsHidden=YES;[content addArrangedSubview:art];
         [NSLayoutConstraint activateConstraints:@[[art.widthAnchor constraintEqualToAnchor:self.widthAnchor multiplier:220.0/392],[art.heightAnchor constraintEqualToAnchor:art.widthAnchor multiplier:190.0/220]]];[content setCustomSpacing:26 afterView:art];
-        UILabel *title=NMLabel(@"No archived conversations",16,UIFontWeightSemibold);title.textAlignment=NSTextAlignmentCenter;title.textColor=NMColor(0x262626);[content addArrangedSubview:title];
-        UILabel *detail=NMLabel(@"Conversations you archive will appear here.",14,UIFontWeightRegular);detail.textAlignment=NSTextAlignmentCenter;detail.textColor=NMColor(0x777777);[content addArrangedSubview:detail];
+        UILabel *title=NMLabel(NML(@"No archived conversations"),16,UIFontWeightSemibold);title.textAlignment=NSTextAlignmentCenter;title.textColor=NMColor(0x262626);[content addArrangedSubview:title];
+        UILabel *detail=NMLabel(NML(@"Conversations you archive will appear here."),14,UIFontWeightRegular);detail.textAlignment=NSTextAlignmentCenter;detail.textColor=NMColor(0x777777);[content addArrangedSubview:detail];
     }return self;
 }
 @end

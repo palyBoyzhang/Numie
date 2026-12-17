@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMSettingsViewModel.h"
 #import "NMAPIClient.h"
 #import "NMAppStore.h"
@@ -7,7 +8,7 @@
 @property(nonatomic, readwrite) NSArray *products;
 @property(nonatomic, copy, readwrite) NSString *productMessage;
 @property(nonatomic, strong, readwrite) NSError *error;
-@property(nonatomic, copy) NSDictionary *pendingPreference;
+@property(nonatomic,strong) NSMutableDictionary *pendingPreference;
 @property(nonatomic) NMPurchaseStage purchaseStage;
 @property(nonatomic, copy, readwrite) NSString *purchaseFeedback;
 @end
@@ -15,6 +16,7 @@
 - (instancetype)init {
     if ((self = [super init])) {
         _products = @[];
+        _pendingPreference=NSMutableDictionary.new;
         _productMessage = @"";
         _purchaseFeedback = @"";
         [NSNotificationCenter.defaultCenter addObserver:self
@@ -54,21 +56,11 @@
         }
     }];
 }
+- (BOOL)isSavingPreference:(NSString *)key {return self.pendingPreference[key]!=nil;}
 - (void)setPreference:(NSString *)key value:(BOOL)value {
-    if (self.working)
-        return;
-    self.pendingPreference = @{key : @(value)};
-    self.working = YES;
-    self.error = nil;
-    [self changed];
-    __weak typeof(self) w = self;
-    [NMAccountRepository.new saveSettings:@{key : @(value)}
-                               completion:^(NSError *e) {
-                                   w.pendingPreference = nil;
-                                   w.working = NO;
-                                   w.error = e;
-                                   [w changed];
-                               }];
+ if([self isSavingPreference:key])return;
+ self.pendingPreference[key]=@(value);self.working=YES;self.error=nil;[self changed];__weak typeof(self) w=self;
+ [NMAccountRepository.new saveSettings:@{key:@(value)} completion:^(NSError *error){[w.pendingPreference removeObjectForKey:key];w.working=w.pendingPreference.count>0;w.error=error;[w changed];}];
 }
 - (void)loadProducts {
     if (self.loadingProducts || self.working)
@@ -88,7 +80,7 @@
         if (r) {
             w.products = NMArray(r[@"products"]);
             [NMAppStore.shared acceptServerSnapshot:@{@"balance" : r[@"balance"] ?: @0} requestedAtVersion:version];
-            w.productMessage = w.products.count ? @"" : @"No coin packages are available in the App Store yet.";
+            w.productMessage = w.products.count ? @"" : NML(@"No coin packages are available in the App Store yet.");
         }
         if(failure)
             w.error = [NSError errorWithDomain:@"Numie.StoreKit"
@@ -106,9 +98,9 @@
 }
 - (NSString *)purchaseStatus {
     switch(self.purchaseStage){
-        case NMPurchaseStagePreparing:return @"Preparing your purchase…";
-        case NMPurchaseStageAwaitingPayment:return @"Waiting for App Store…";
-        case NMPurchaseStageDelivering:return @"Adding your coins…";
+        case NMPurchaseStagePreparing:return NML(@"Preparing your purchase…");
+        case NMPurchaseStageAwaitingPayment:return NML(@"Waiting for App Store…");
+        case NMPurchaseStageDelivering:return NML(@"Adding your coins…");
         case NMPurchaseStageIdle:return @"";
     }
 }
@@ -129,7 +121,7 @@
                       completion:^(NSDictionary *r, NSString *failure) {
                           w.working = NO;
                           w.purchaseStage = NMPurchaseStageIdle;
-                          w.purchaseFeedback = failure ?: @"Coins added to your balance.";
+                          w.purchaseFeedback = failure ?: NML(@"Coins added to your balance.");
                           if (failure)
                               w.error = [NSError errorWithDomain:@"Numie.StoreKit"
                                                             code:0

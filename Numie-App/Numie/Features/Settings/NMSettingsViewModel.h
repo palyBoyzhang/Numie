@@ -10,6 +10,7 @@
 @property(nonatomic, readonly) NSString *purchaseStatus, *purchaseFeedback;
 @property(nonatomic, readonly) NSError *error;
 - (void)refresh;
+- (BOOL)isSavingPreference:(NSString *)key;
 - (void)setPreference:(NSString *)key value:(BOOL)value;
 - (void)loadProducts;
 - (void)buy:(NSString *)identifier;

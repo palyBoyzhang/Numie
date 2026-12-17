@@ -15,13 +15,14 @@ NSDate *_Nullable NMISODate(id _Nullable value);
 @property(nonatomic,copy) NSArray<NSDictionary *> *attendeePreviews;
 @property(nonatomic) NSInteger identifier, cover, count, favoriteCount, hostID;
 @property(nonatomic) BOOL hosted, privateGroup, contentLocked, discussionLocked, canManageAttendance;
-@property(nonatomic) NSInteger groupID, capacity, priceCoins, waitlistCount;
+@property(nonatomic) NSInteger groupID, capacity, waitlistCount;
 @property(nonatomic, copy) NSString *eventDescription, *category, *timeZone;
 @property(nonatomic, copy) NSString *title, *groupName, *dateText, *timeText, *location, *coverURL, *status;
 @property(nonatomic, strong, nullable) NSDate *startAt, *endAt;
 - (instancetype)initWithJSON:(NSDictionary *)json;
 @end
 @interface NMGroup : NSObject
+@property(nonatomic,copy) NSDictionary *features;
 @property(nonatomic) BOOL approval, pending, invitation, privateGroup, requirePhoto, contentLocked, canReview;
 @property(nonatomic) NSInteger identifier, cover, members, ownerID;
 @property(nonatomic, copy) NSString *name, *coverURL;

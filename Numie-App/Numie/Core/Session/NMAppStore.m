@@ -30,7 +30,6 @@ NSNotificationName const NMAppStateDidChange = @"Numie.StateChanged";
     return self.values.copy;
 }
 - (void)acceptPatch:(NSDictionary *)patch {
-    NSAssert(NSThread.isMainThread, @"State updates must run on the main thread");
     [self synchronizeSession];
     if (patch[@"userId"] && self.values[@"userId"] && ![patch[@"userId"] isEqual:self.values[@"userId"]]) {
         [self.values removeAllObjects];

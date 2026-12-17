@@ -1,4 +1,5 @@
 #import <UIKit/UIKit.h>
+#import "NMLocalization.h"
 NS_ASSUME_NONNULL_BEGIN
 UIColor *NMColor(NSInteger hex);
 UIColor *NMAccent(void);
@@ -8,6 +9,7 @@ UIStackView *NMStack(UILayoutConstraintAxis axis, CGFloat spacing);
 void NMPin(UIView *child, UIView *parent, UIEdgeInsets insets);
 @interface NMButton : UIButton
 @property(nonatomic) BOOL gradient;
+@property(nonatomic,getter=isLoading) BOOL loading;
 + (instancetype)button:(NSString *)title symbol:(nullable NSString *)symbol action:(void (^)(void))action;
 @end
 @interface NMToast : NSObject

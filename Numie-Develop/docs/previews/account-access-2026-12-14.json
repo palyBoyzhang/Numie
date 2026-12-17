@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-14",
+  "account": "maya.brooks.5616a04645@gmail.com",
+  "checks": [
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/bootstrap",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/notifications",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/people/discover",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/people/21/profile",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/people/20/profile",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/people/connections",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/conversations",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/wallet",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/me/security/status",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/me/calendar",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/me/exports",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/events",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/live-rooms",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/live-rooms/1",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/live-rooms/1/comments",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/live-rooms/2",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/live-rooms/2/comments",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/live-rooms/3",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/live-rooms/3/comments",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/live-rooms?scope=Following",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/live-rooms?scope=Nearby",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/groups/2/members",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/groups/3/members",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/events/2/content",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/events/2/attendees",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/events/3/content",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/events/3/attendees",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/auth/logout",
+      "method": "POST",
+      "status": 200
+    }
+  ],
+  "scope": "Production login plus read-only business endpoints; fresh test session only. No purchases, reports, blocks or business mutations.",
+  "accountState": {
+    "userId": 12,
+    "authenticated": true,
+    "profileCompletionRequired": false,
+    "eligibility": {
+      "ready": true,
+      "minimumAge": 18,
+      "ageStatus": "adult",
+      "missingFields": []
+    },
+    "eventCount": 18,
+    "groupCount": 6
+  },
+  "balance": 0,
+  "security": {
+    "hasPassword": true,
+    "emailVerified": false,
+    "emailCodeAvailable": true
+  },
+  "primaryAccountReadOnlyCheck": {
+    "email": "numie@gmail.com",
+    "userId": 11,
+    "profileComplete": true,
+    "adult": true,
+    "restricted": false,
+    "balance": 20,
+    "groupsJoined": 6,
+    "registrations": 9,
+    "friends": 3,
+    "verification": "SELECT only on production DB; primary password login not performed (credentials unavailable)"
+  },
+  "regression": {
+    "tests": 75,
+    "pass": 50,
+    "skip": 25,
+    "fail": 0,
+    "database": "isolated SQLite in memory; MySQL suites skipped"
+  },
+  "manualNotCompleted": [
+    "Native UI automation timed out before app inspection",
+    "Primary account password login (no saved credentials)",
+    "Real StoreKit sandbox purchase and delivery",
+    "Real device camera/microphone/photo authorization and upload",
+    "Production email code delivery (not integrated)"
+  ],
+  "expectedLimits": [
+    "Friend-only call/message rules",
+    "Host/owner role required for management",
+    "20 coins per new group or event publication; insufficient balance stops publish",
+    "Call is local UI preview and five-second no-answer, no real remote call",
+    "Live content is licensed video looping, not actual broadcasting"
+  ]
+}

@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMDesign.h"
 #import <objc/runtime.h>
 UIColor *NMColor(NSInteger h) {
@@ -44,6 +45,7 @@ void NMPin(UIView *c, UIView *p, UIEdgeInsets i) {
 }
 @interface NMButton ()
 @property(nonatomic, strong) CAGradientLayer *gradientLayer;
+@property(nonatomic,strong) NMLoadingMark *loadingMark;
 @end
 @implementation NMButton
 + (instancetype)button:(NSString *)title symbol:(NSString *)symbol action:(void (^)(void))action {
@@ -51,6 +53,10 @@ void NMPin(UIView *c, UIView *p, UIEdgeInsets i) {
     [b setTitle:title forState:UIControlStateNormal];
     [b setTitleColor:NMAccent() forState:UIControlStateNormal];
     b.titleLabel.font = [UIFont systemFontOfSize:13 weight:UIFontWeightSemibold];
+    b.titleLabel.numberOfLines = 2;
+    b.titleLabel.textAlignment = NSTextAlignmentCenter;
+    b.titleLabel.adjustsFontSizeToFitWidth = YES;
+    b.titleLabel.minimumScaleFactor = .85;
     if (symbol)
         [b setImage:[UIImage systemImageNamed:symbol] forState:UIControlStateNormal];
     b.tintColor = NMAccent();
@@ -68,6 +74,12 @@ void NMPin(UIView *c, UIView *p, UIEdgeInsets i) {
         forControlEvents:UIControlEventTouchUpInside];
     return b;
 }
+- (void)setLoading:(BOOL)loading {
+ _loading=loading;
+ if(loading&&!self.loadingMark){self.loadingMark=NMLoadingMark.new;self.loadingMark.userInteractionEnabled=NO;[self addSubview:self.loadingMark];}
+ self.loadingMark.animating=loading;self.loadingMark.hidden=!loading;self.userInteractionEnabled=!loading;
+ self.titleLabel.alpha=loading?0:1;self.imageView.alpha=loading?0:1;[self setNeedsLayout];
+}
 - (void)setGradient:(BOOL)gradient {
     _gradient = gradient;
     if (gradient && !self.gradientLayer) {
@@ -83,6 +95,20 @@ void NMPin(UIView *c, UIView *p, UIEdgeInsets i) {
 - (void)layoutSubviews {
     [super layoutSubviews];
     self.gradientLayer.frame = self.bounds;
+    self.loadingMark.frame=CGRectMake((self.bounds.size.width-28)/2,(self.bounds.size.height-28)/2,28,28);
+    CGFloat textWidth = MAX(1, self.bounds.size.width - self.contentEdgeInsets.left - self.contentEdgeInsets.right - (self.currentImage ? self.currentImage.size.width + 8 : 0));
+    if (fabs(self.titleLabel.preferredMaxLayoutWidth - textWidth) > .5) {
+        self.titleLabel.preferredMaxLayoutWidth = textWidth;
+        [self invalidateIntrinsicContentSize];
+    }
+}
+- (CGSize)intrinsicContentSize {
+    CGSize size = [super intrinsicContentSize];
+    if (self.titleLabel.preferredMaxLayoutWidth > 1 && self.currentTitle.length) {
+        CGRect text = [self.currentTitle boundingRectWithSize:CGSizeMake(self.titleLabel.preferredMaxLayoutWidth, CGFLOAT_MAX) options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:self.titleLabel.font} context:nil];
+        size.height = MAX(size.height, MIN(ceil(text.size.height), ceil(self.titleLabel.font.lineHeight * 2)) + self.contentEdgeInsets.top + self.contentEdgeInsets.bottom);
+    }
+    return size;
 }
 - (void)setHighlighted:(BOOL)highlighted {
     [super setHighlighted:highlighted];
@@ -203,7 +229,7 @@ void NMPin(UIView *c, UIView *p, UIEdgeInsets i) {
 - (void)setForegroundColor:(UIColor *)color { _foregroundColor=color; self.message.textColor=color; }
 - (void)showLoading {
     self.hidden = NO;
-    self.message.text = @"Loading…";
+    self.message.text = NML(@"Loading…");
     self.spinner.hidden = NO;
     self.spinner.animating = YES;
     self.retry.hidden = YES;
@@ -219,7 +245,7 @@ void NMPin(UIView *c, UIView *p, UIEdgeInsets i) {
         self.retry = nil;
     }
     if (retry) {
-        self.retry = [NMButton button:@"Try again" symbol:nil action:retry];
+        self.retry = [NMButton button:NML(@"Try again") symbol:nil action:retry];
         self.retry.accessibilityIdentifier = @"numie.state.retry";
         self.retry.contentEdgeInsets = UIEdgeInsetsMake(12, 24, 12, 24);
         self.retry.titleLabel.numberOfLines = 0;

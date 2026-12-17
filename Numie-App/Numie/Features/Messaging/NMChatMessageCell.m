@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMChatMessageCell.h"
 #import "NMDesign.h"
 #import "NMImageView.h"
@@ -38,7 +39,7 @@
     text.attributedText=[[NSAttributedString alloc]initWithString:message.text attributes:@{NSFontAttributeName:text.font,NSForegroundColorAttributeName:text.textColor,NSParagraphStyleAttributeName:style}];
     NMChatBubble *paper=[[NMChatBubble alloc]initWithIncoming:message.incoming];[paper addSubview:text];NMPin(text,paper,UIEdgeInsetsMake(10,13,10,13));[copy addArrangedSubview:paper];
     if(!message.incoming&&end){
-        UILabel *status=NMLabel(message.readAt.length?@"Read ✓✓":@"Delivered ✓",10,UIFontWeightRegular);status.textColor=NMColor(0x9b8d86);status.textAlignment=NSTextAlignmentRight;[copy addArrangedSubview:status];
+        UILabel *status=NMLabel(message.readAt.length?NML(@"Read ✓✓"):NML(@"Delivered ✓"),10,UIFontWeightRegular);status.textColor=NMColor(0x9b8d86);status.textAlignment=NSTextAlignmentRight;[copy addArrangedSubview:status];
     }
     [top addSubview:copy];copy.translatesAutoresizingMaskIntoConstraints=NO;
     [NSLayoutConstraint activateConstraints:@[

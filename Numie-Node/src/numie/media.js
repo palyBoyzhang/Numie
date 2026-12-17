@@ -77,7 +77,7 @@ export function createMediaStore(db,{directory}={}){
    }catch(error){await removeFile({filename});throw error;}
   },
   async savePhoto(userId,image){return this.saveAvatar(userId,image,undefined,{cover:true,photo:true});},
-  async detachPhoto(userId,url){const match=/^\/media\/photos\/([a-f0-9-]{36})\.webp$/.exec(url);if(!match||await db.prepare('SELECT id FROM event_photos WHERE url=?').get(url))return [];const row=await db.prepare('SELECT filename FROM media_files WHERE id=? AND user_id=?').get(match[1],userId);if(row)await db.prepare('DELETE FROM media_files WHERE id=? AND user_id=?').run(match[1],userId);return row?[row]:[];},
+  async detachPhoto(userId,url){const match=/^\/media\/photos\/([a-f0-9-]{36})\.webp$/.exec(url);if(!match||await db.prepare('SELECT id FROM event_photos WHERE url=?').get(url)||await db.prepare('SELECT id FROM group_entries WHERE url=?').get(url))return [];const row=await db.prepare('SELECT filename FROM media_files WHERE id=? AND user_id=?').get(match[1],userId);if(row)await db.prepare('DELETE FROM media_files WHERE id=? AND user_id=?').run(match[1],userId);return row?[row]:[];},
   async saveCover(userId,image){return this.saveAvatar(userId,image,undefined,{cover:true});},
   async savePreset(userId,preset){
    if(!Number.isInteger(preset)||preset<1||preset>18)fail(422,'Choose a valid profile photo.','请选择有效的头像');
@@ -111,7 +111,8 @@ export function createMediaStore(db,{directory}={}){
     const user=await sessionUser(db,request);
     if(user?.id!==Number(file.user_id)){
      const posts=await db.prepare("SELECT p.event_id,e.group_id FROM event_photos p JOIN events e ON e.id=p.event_id WHERE p.url=? AND NOT EXISTS(SELECT 1 FROM moderation_states m WHERE (m.entity_type='photo' AND m.entity_id=p.id AND m.status='hidden') OR (m.entity_type='event' AND m.entity_id=e.id AND m.status='hidden') OR (m.entity_type='group' AND m.entity_id=e.group_id AND m.status='disabled'))").all(photoPath);
-     const c=await policy.context(user?.id||0);if(!posts.some(p=>c.canGroup(p.group_id)))file=null;
+     const groupPhotos=await db.prepare("SELECT p.group_id FROM group_entries p WHERE p.url=? AND p.kind='photo' AND p.status='active' AND NOT EXISTS(SELECT 1 FROM moderation_states m WHERE m.entity_type='group' AND m.entity_id=p.group_id AND m.status='disabled')").all(photoPath);
+     const c=await policy.context(user?.id||0);if(!posts.some(p=>c.canGroup(p.group_id))&&!groupPhotos.some(p=>c.canGroup(p.group_id)&&c.meta.get(Number(p.group_id))?.features?.photoAlbums!==false))file=null;
     }
    }
    if(!file){response.writeHead(404,{'content-type':'text/plain','cache-control':'private, no-store','x-content-type-options':'nosniff'});response.end('Not found');return true;}

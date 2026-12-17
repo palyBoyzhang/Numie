@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMGroupWelcomeViewModel.h"
 @interface NMGroupWelcomeViewModel ()
 @property(nonatomic, readwrite) NSInteger groupID, notificationID;
@@ -28,7 +29,7 @@
         if (!w || generation!=w.generation) return;
         w.loading=NO;
         if (!e && w.editing && ![r[@"group"][@"welcome"] isKindOfClass:NSString.class])
-            e=[NSError errorWithDomain:@"Numie.API" code:403 userInfo:@{NSLocalizedDescriptionKey:@"Only the group owner can edit the welcome message."}];
+            e=[NSError errorWithDomain:@"Numie.API" code:403 userInfo:@{NSLocalizedDescriptionKey:NML(@"Only the group owner can edit the welcome message.")}];
         w.error=e;
         if (!e) { w.loaded=YES;
             if (w.editing) { w.text=NMString(r[@"group"][@"welcome"]); w.baseline=w.text; w.groupName=NMString(r[@"group"][@"name"]); }

@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMContentScrollView.h"
 #import "NMActionSheet.h"
 #import "NMAppStore.h"
@@ -61,19 +62,19 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.view.accessibilityIdentifier = @"numie.native.chat";
-    [self buildFormWithTitle:@"Conversation" close:NO];
+    [self buildFormWithTitle:NML(@"Conversation") close:NO];
     self.scroll.hidden = YES;
     __weak typeof(self) w = self;
     for(UIView *v in self.toolbar.subviews)if([v isKindOfClass:UILabel.class])v.hidden=YES;
     self.profileButton=[NMButton button:@"" symbol:nil action:^{[NMRouter openRoute:@"person" parameters:@{@"id":@(w.model.identifier)} from:w modal:NO];}];
-    self.profileButton.backgroundColor=UIColor.clearColor;self.profileButton.clipsToBounds=NO;self.profileButton.accessibilityLabel=@"View contact profile";
+    self.profileButton.backgroundColor=UIColor.clearColor;self.profileButton.clipsToBounds=NO;self.profileButton.accessibilityLabel=NML(@"View contact profile");
     UIStackView *contact=NMStack(UILayoutConstraintAxisHorizontal,9);contact.alignment=UIStackViewAlignmentCenter;contact.userInteractionEnabled=NO;
     self.contactAvatar=NMImageView.new;self.contactAvatar.layer.cornerRadius=15;[self.contactAvatar.widthAnchor constraintEqualToConstant:30].active=YES;[self.contactAvatar.heightAnchor constraintEqualToConstant:30].active=YES;[contact addArrangedSubview:self.contactAvatar];
-    UIStackView *names=NMStack(UILayoutConstraintAxisVertical,1);self.contactName=NMLabel(@"Conversation",14,UIFontWeightSemibold);self.contactName.numberOfLines=1;self.contactName.lineBreakMode=NSLineBreakByTruncatingTail;
+    UIStackView *names=NMStack(UILayoutConstraintAxisVertical,1);self.contactName=NMLabel(NML(@"Conversation"),14,UIFontWeightSemibold);self.contactName.numberOfLines=1;self.contactName.lineBreakMode=NSLineBreakByTruncatingTail;
     self.relationship=NMLabel(@"",10,UIFontWeightRegular);self.relationship.textColor=NMColor(0x9b8980);[names addArrangedSubview:self.contactName];[names addArrangedSubview:self.relationship];[contact addArrangedSubview:names];
     [self.profileButton addSubview:contact];NMPin(contact,self.profileButton,UIEdgeInsetsMake(0,0,0,0));[self.toolbar addSubview:self.profileButton];self.profileButton.translatesAutoresizingMaskIntoConstraints=NO;
-    NMChatRoundButton *video=[NMChatRoundButton button:@"" symbol:nil action:^{[NMRouter openRoute:@"callPreview" parameters:@{@"id":@(w.model.identifier)} from:w modal:NO];}];[video decorate:@"video" color:NMColor(0xe5397f)];video.accessibilityLabel=@"Video call";self.videoButton=video;[video.widthAnchor constraintEqualToConstant:44].active=YES;[self.toolbarActions addArrangedSubview:video];
-    NMChatRoundButton *more=[NMChatRoundButton button:@"" symbol:nil action:^{[w more];}];[more decorate:@"ellipsis" color:NMColor(0x191919)];more.accessibilityLabel=@"More conversation options";self.moreButton=more;[more.widthAnchor constraintEqualToConstant:44].active=YES;[self.toolbarActions addArrangedSubview:more];self.toolbarActions.spacing=0;
+    NMChatRoundButton *video=[NMChatRoundButton button:@"" symbol:nil action:^{[NMRouter openRoute:@"callPreview" parameters:@{@"id":@(w.model.identifier)} from:w modal:NO];}];[video decorate:@"video" color:NMColor(0xe5397f)];video.accessibilityLabel=NML(@"Video call");self.videoButton=video;[video.widthAnchor constraintEqualToConstant:44].active=YES;[self.toolbarActions addArrangedSubview:video];
+    NMChatRoundButton *more=[NMChatRoundButton button:@"" symbol:nil action:^{[w more];}];[more decorate:@"ellipsis" color:NMColor(0x191919)];more.accessibilityLabel=NML(@"More conversation options");self.moreButton=more;[more.widthAnchor constraintEqualToConstant:44].active=YES;[self.toolbarActions addArrangedSubview:more];self.toolbarActions.spacing=0;
     [NSLayoutConstraint activateConstraints:@[[self.profileButton.leadingAnchor constraintEqualToAnchor:self.toolbar.leadingAnchor constant:58],[self.profileButton.trailingAnchor constraintEqualToAnchor:self.toolbarActions.leadingAnchor constant:-4],[self.profileButton.centerYAnchor constraintEqualToAnchor:self.toolbar.centerYAnchor],[self.profileButton.heightAnchor constraintEqualToConstant:44]]];
     UIView *line=UIView.new;line.backgroundColor=NMColor(0xf1e8e2);[self.toolbar addSubview:line];line.translatesAutoresizingMaskIntoConstraints=NO;[NSLayoutConstraint activateConstraints:@[[line.leadingAnchor constraintEqualToAnchor:self.toolbar.leadingAnchor],[line.trailingAnchor constraintEqualToAnchor:self.toolbar.trailingAnchor],[line.bottomAnchor constraintEqualToAnchor:self.toolbar.bottomAnchor],[line.heightAnchor constraintEqualToConstant:.5]]];
     self.table = [[NMContentTableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
@@ -110,16 +111,16 @@
     [self.footer addArrangedSubview:self.errorLabel];
     UIView *outline=UIView.new;outline.backgroundColor=UIColor.whiteColor;outline.layer.borderWidth=1;outline.layer.borderColor=NMColor(0xeee6e0).CGColor;outline.layer.cornerRadius=25;outline.accessibilityIdentifier=@"numie.chat.composer";
     UIStackView *composer = NMStack(UILayoutConstraintAxisHorizontal, 0);composer.alignment = UIStackViewAlignmentBottom;
-    NMChatRoundButton *options=[NMChatRoundButton button:@"" symbol:nil action:^{[w chatOptions];}];[options decorate:@"plus" color:NMColor(0xfff0e8)];options.glyph.tintColor=NMAccent();options.accessibilityLabel=@"Chat options";[options.widthAnchor constraintEqualToConstant:44].active=YES;[composer addArrangedSubview:options];
+    NMChatRoundButton *options=[NMChatRoundButton button:@"" symbol:nil action:^{[w chatOptions];}];[options decorate:@"plus" color:NMColor(0xfff0e8)];options.glyph.tintColor=NMAccent();options.accessibilityLabel=NML(@"Chat options");[options.widthAnchor constraintEqualToConstant:44].active=YES;[composer addArrangedSubview:options];
     self.input = UITextView.new;
     self.input.delegate = self;
     self.input.font = [UIFont systemFontOfSize:14];
     self.input.backgroundColor = UIColor.clearColor;
     self.input.layer.cornerRadius = 21;
     self.input.textContainerInset = UIEdgeInsetsMake(12, 0, 10, 0);
-    self.input.accessibilityLabel = @"Message";
+    self.input.accessibilityLabel = NML(@"Message");
     self.input.returnKeyType = UIReturnKeyDefault;
-    self.placeholder = NMLabel(@"Message…", 14, UIFontWeightRegular);
+    self.placeholder = NMLabel(NML(@"Message…"), 14, UIFontWeightRegular);
     self.placeholder.textColor = NMColor(0xa1968f);
     self.placeholder.userInteractionEnabled = NO;
     self.placeholder.isAccessibilityElement = NO;
@@ -132,7 +133,7 @@
     self.inputHeight = [self.input.heightAnchor constraintEqualToConstant:44];
     self.inputHeight.active = YES;
     [composer addArrangedSubview:self.input];
-    NMChatRoundButton *send=[NMChatRoundButton button:@"" symbol:nil action:^{[w send];}];[send decorate:@"arrow.up" color:NMColor(0xf2efed)];send.composerSend=YES;self.sendButton=send;self.sendButton.accessibilityLabel=@"Send message";[self.sendButton.widthAnchor constraintEqualToConstant:44].active=YES;[composer addArrangedSubview:self.sendButton];
+    NMChatRoundButton *send=[NMChatRoundButton button:@"" symbol:nil action:^{[w send];}];[send decorate:@"arrow.up" color:NMColor(0xf2efed)];send.composerSend=YES;self.sendButton=send;self.sendButton.accessibilityLabel=NML(@"Send message");[self.sendButton.widthAnchor constraintEqualToConstant:44].active=YES;[composer addArrangedSubview:self.sendButton];
     [outline addSubview:composer];NMPin(composer,outline,UIEdgeInsetsMake(3,3,3,3));[self.footer addArrangedSubview:outline];
     for(NSLayoutConstraint *c in self.view.constraints)if(c.firstItem==self.footer){if(c.firstAttribute==NSLayoutAttributeLeading)c.constant=16;if(c.firstAttribute==NSLayoutAttributeTrailing)c.constant=-16;if(c.firstAttribute==NSLayoutAttributeBottom)c.constant=-8;}
     self.model.onChange = ^{
@@ -158,7 +159,7 @@
 }
 - (void)requestBack {
     if ((self.model.sending || self.model.archiving || self.moderating)) {
-        [NMToast show:@"Your message is being sent." inViewController:self];
+        [NMToast show:NML(@"Your message is being sent.") inViewController:self];
         return;
     }
     [super requestBack];
@@ -201,8 +202,8 @@
     NSString *oldFirst = self.shown.firstObject.identifier;
     NSString *oldLast = self.shown.lastObject.identifier;
     self.shown = self.model.items.copy;
-    self.contactName.text=self.model.person.name.length?self.model.person.name:self.contactPreview.name.length?self.contactPreview.name:@"Conversation";
-    self.relationship.text=[self.model.person.relationship isEqual:@"friends"]?@"Friends":@"Conversation";
+    self.contactName.text=self.model.person.name.length?self.model.person.name:self.contactPreview.name.length?self.contactPreview.name:NML(@"Conversation");
+    self.relationship.text=[self.model.person.relationship isEqual:@"friends"]?NML(@"Friends"):NML(@"Conversation");
     [self.contactAvatar loadPath:self.model.person?NMProfilePath(self.model.person.avatar,self.model.person.avatarPreset):NMProfilePath(self.contactPreview.avatar,self.contactPreview.avatarPreset)];
     self.profileButton.accessibilityValue=[NSString stringWithFormat:@"%@, %@",self.contactName.text,self.relationship.text];
     self.moreButton.enabled=self.model.person!=nil&&!self.moderating;
@@ -225,7 +226,7 @@
         if (self.model.loading && !self.model.error)
             [state showLoading];
         else
-            [state showMessage:self.model.error?self.model.error.localizedDescription:self.model.loading?@"Loading messages…":@"Start with a hello." retry:self.model.error?^{[w.model refresh];}:nil];
+            [state showMessage:self.model.error?self.model.error.localizedDescription:self.model.loading?NML(@"Loading messages…"):NML(@"Start with a hello.") retry:self.model.error?^{[w.model refresh];}:nil];
         self.table.backgroundView = state;
     } else {
         self.table.backgroundView = nil;
@@ -259,8 +260,8 @@
 }
 - (NSString *)dayLabel:(NSDate *)date {
     if(!date)return @"";NSCalendar *calendar=NSCalendar.currentCalendar;
-    if([calendar isDateInToday:date])return @"Today";if([calendar isDateInYesterday:date])return @"Yesterday";
-    NSDateFormatter *format=NSDateFormatter.new;format.locale=[NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];format.calendar=[[NSCalendar alloc]initWithCalendarIdentifier:NSCalendarIdentifierGregorian];format.dateFormat=@"MMM d, yyyy";return [format stringFromDate:date];
+    if([calendar isDateInToday:date])return NML(@"Today");if([calendar isDateInYesterday:date])return NML(@"Yesterday");
+    NSDateFormatter *format=NSDateFormatter.new;format.locale=[NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];format.calendar=[[NSCalendar alloc]initWithCalendarIdentifier:NSCalendarIdentifierGregorian];format.locale=NMAppLocale();format.dateFormat=[NSDateFormatter dateFormatFromTemplate:@"yyyyMMMd" options:0 locale:NMAppLocale()];return [format stringFromDate:date];
 }
 - (UITableViewCell *)tableView:(UITableView *)table cellForRowAtIndexPath:(NSIndexPath *)path {
     NMChatMessageCell *cell=[table dequeueReusableCellWithIdentifier:@"bubble" forIndexPath:path];
@@ -271,10 +272,10 @@
 }
 - (void)chatOptions {
     [self.view endEditing:YES];__weak typeof(self) w=self;
-    NMActionSheetAction *refresh=[NMActionSheetAction action:@"Refresh messages" detail:@"Load the latest messages in this conversation." symbol:@"arrow.clockwise" handler:^{[w.model refresh];}];
-    NMActionSheetAction *archive=[NMActionSheetAction action:self.model.archived?@"Unarchive conversation":@"Archive conversation" detail:@"Manage this conversation in your inbox." symbol:@"archivebox" handler:^{[w.model setArchived:!w.model.archived completion:^(BOOL ok){if(ok)[NMToast show:w.model.archived?@"Conversation archived":@"Conversation unarchived" inViewController:w];}];}];
+    NMActionSheetAction *refresh=[NMActionSheetAction action:NML(@"Refresh messages") detail:NML(@"Load the latest messages in this conversation.") symbol:@"arrow.clockwise" handler:^{[w.model refresh];}];
+    NMActionSheetAction *archive=[NMActionSheetAction action:self.model.archived?NML(@"Unarchive conversation"):NML(@"Archive conversation") detail:NML(@"Manage this conversation in your inbox.") symbol:@"archivebox" handler:^{[w.model setArchived:!w.model.archived completion:^(BOOL ok){if(ok)[NMToast show:w.model.archived?NML(@"Conversation archived"):NML(@"Conversation unarchived") inViewController:w];}];}];
     refresh.enabled=archive.enabled=!(self.model.sending||self.model.archiving||self.moderating);
-    [NMActionSheet presentFrom:self title:@"Conversation" subtitle:self.model.person.name?:@"" actions:@[refresh,archive] identifier:@"numie.chat.options"];
+    [NMActionSheet presentFrom:self title:NML(@"Conversation") subtitle:self.model.person.name?:@"" actions:@[refresh,archive] identifier:@"numie.chat.options"];
 }
 - (void)more {
     [self.view endEditing:YES];__weak typeof(self) w=self;
@@ -282,7 +283,7 @@
 }
 - (void)moderate:(BOOL)block {
     if(self.moderating||self.model.sending||self.model.archiving)return;
-    if(self.input.text.length){[NMToast show:@"Send or clear your draft before changing this conversation." inViewController:self];return;}
+    if(self.input.text.length){[NMToast show:NML(@"Send or clear your draft before changing this conversation.") inViewController:self];return;}
     [self.model cancel];self.moderating=YES;[self render];__weak typeof(self) w=self;
     void (^done)(NSError *)=^(NSError *error){w.moderating=NO;if(error){[w render];[NMToast show:error.localizedDescription inViewController:w];}else[w finishEditing];};
     if(block)[NMSocialRepository.new block:self.model.identifier completion:done];else [NMSocialRepository.new changeFriend:self.model.identifier method:@"DELETE" completion:done];

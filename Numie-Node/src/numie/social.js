@@ -26,6 +26,13 @@ export function createSocial(db,notify=async()=>{},{policy}={}){
  return rows.map(m=>({id:m.sender_id===userId?m.recipient_id:m.sender_id,name:json(m.profile_json).name,avatar:json(m.profile_json).avatar,avatarPreset:json(m.profile_json).avatarPreset,text:m.text,createdAt:m.created_at,unread:Number(m.unread_count)>0,unreadCount:Number(m.unread_count),archived:Boolean(m.archived)}));
  }
  return {people,inbox,async handle({path,method,user,input,reply,url}){
+  if(['/api/v1/me/blocked-users','/api/v1/me/blocked-live'].includes(path)&&method==='GET'){
+   const before=url.searchParams.get('before');if(before&&(!/^[1-9]\d{0,15}$/.test(before)||!Number.isSafeInteger(Number(before))))fail(422,'Invalid blocked user cursor');
+   const hostsOnly=path.endsWith('/blocked-live');
+   const rows=await db.prepare('SELECT u.id,u.profile_json FROM blocks b JOIN users u ON u.id=b.blocked_id WHERE b.user_id=?'+(hostsOnly?' AND EXISTS(SELECT 1 FROM live_rooms l WHERE l.host_id=u.id)':'')+(before?' AND u.id<?':'')+' ORDER BY u.id DESC LIMIT 51').all(user.id,...(before?[Number(before)]:[]));
+   const selected=rows.slice(0,50),people=selected.map(row=>{const p=json(row.profile_json)||{};return {id:Number(row.id),name:p.name||'',avatar:p.avatar||'',avatarPreset:p.avatarPreset||0,city:p.city||''};});
+   reply(200,{people,hasMore:rows.length>50,nextCursor:rows.length>50?String(selected.at(-1).id):null});return true;
+  }
   if(path==='/api/v1/people/connections'&&method==='GET'){reply(200,{connections:await people(user.id,true)});return true;}
   if(path==='/api/v1/people/discover'&&method==='GET'){
    const scope=url.searchParams.get('scope')||'nearby',age=url.searchParams.get('age')||'any',groupId=url.searchParams.get('groupId');
@@ -103,7 +110,8 @@ export function createSocial(db,notify=async()=>{},{policy}={}){
      await lockActiveUser(db,user.id);
      const prior=await db.prepare('SELECT recipient_id,text FROM messages WHERE sender_id=? AND client_id=?').get(user.id,data.clientId);
      if(prior&&(prior.recipient_id!==id||prior.text!==data.text.trim()))fail(409,'Message ID already used');
-     await db.prepare('INSERT OR IGNORE INTO messages(sender_id,recipient_id,client_id,text,created_at) VALUES(?,?,?,?,?)').run(user.id,id,data.clientId,data.text.trim(),new Date().toISOString());
+     const inserted=await db.prepare('INSERT OR IGNORE INTO messages(sender_id,recipient_id,client_id,text,created_at) VALUES(?,?,?,?,?)').run(user.id,id,data.clientId,data.text.trim(),new Date().toISOString());
+     if(inserted.changes)await notify(id,'message','New message',json(user.profile_json).name+' sent you a message.','chat',{id:user.id});
     });
    }
    const before=url.searchParams.get('before');if(before&&!/^[1-9]\d{0,17}$/.test(before))fail(422,'Invalid message cursor');

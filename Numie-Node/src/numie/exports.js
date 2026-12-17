@@ -67,6 +67,7 @@ export async function createDataExports(db,{security,media,directory,ephemeral=f
      blockedAccounts:['SELECT blocked_id FROM blocks WHERE user_id=?',1],
      archivedConversations:['SELECT person_id,created_at FROM conversation_archives WHERE user_id=?',1],
      notifications:['SELECT id,type,title,body,route,params_json,read_at,created_at FROM notifications WHERE user_id=?',1],
+     groupPosts:['SELECT id,group_id,kind,body,url,status,created_at FROM group_entries WHERE user_id=?',1],
      liveComments:['SELECT id,room_id,text,created_at FROM live_comments WHERE user_id=?',1],
      commentLikes:['SELECT comment_id,created_at FROM event_comment_likes WHERE user_id=?',1],
      comments:['SELECT id,event_id,text,created_at FROM event_comments WHERE user_id=?',1],

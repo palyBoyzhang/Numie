@@ -1,3 +1,5 @@
+#import "NMLocalization.h"
+#import "NMLanguagePicker.h"
 #import "NMContentScrollView.h"
 #import "NMAuthViewControllers.h"
 #import "NMAppCoordinator.h"
@@ -80,9 +82,9 @@ static void NMEnterMain(UIViewController *source) {
     UIStackView *copy = NMStack(UILayoutConstraintAxisVertical, 11);
     [actions addSubview:copy];
     NMPin(copy, actions, UIEdgeInsetsMake(0, 20, 0, 20));
-    UILabel *plans = NMLabel(@"Good plans.", 25, UIFontWeightBold);
+    UILabel *plans = NMLabel(NML(@"Good plans."), 25, UIFontWeightBold);
     plans.textAlignment = NSTextAlignmentCenter;
-    UILabel *company = NMLabel(@"Great company.", 25, UIFontWeightBold);
+    UILabel *company = NMLabel(NML(@"Great company."), 25, UIFontWeightBold);
     company.textColor = NMAccent();
     company.textAlignment = NSTextAlignmentCenter;
     UIStackView *headline = NMStack(UILayoutConstraintAxisVertical, 0);
@@ -91,7 +93,7 @@ static void NMEnterMain(UIViewController *source) {
     [copy addArrangedSubview:headline];
     [copy setCustomSpacing:22 afterView:headline];
     __weak typeof(self) weakSelf = self;
-    NMButton *loginButton = [NMButton button:@"Log in"
+    NMButton *loginButton = [NMButton button:NML(@"Log in")
                                  symbol:nil
                                  action:^{
                                      [NMRouter openRoute:@"login" parameters:@{} from:weakSelf modal:NO];
@@ -100,7 +102,7 @@ static void NMEnterMain(UIViewController *source) {
     [loginButton setTitleColor:NMColor(0x171717) forState:UIControlStateNormal];
     loginButton.tintColor = NMColor(0x171717);
     loginButton.accessibilityIdentifier = @"numie.welcome.login";
-    NMButton *registerButton = [NMButton button:@"Create an account" symbol:nil action:^{
+    NMButton *registerButton = [NMButton button:NML(@"Create an account") symbol:nil action:^{
         [NMRouter openRoute:@"onboarding" parameters:@{} from:weakSelf modal:NO];
     }];
     registerButton.accessibilityIdentifier = @"numie.welcome.register";
@@ -110,12 +112,17 @@ static void NMEnterMain(UIViewController *source) {
         [b.heightAnchor constraintEqualToConstant:46].active = YES;
         [copy addArrangedSubview:b];
     }
-    UILabel *consent = NMLabel(@"By continuing, you agree to our User Agreement and acknowledge our Privacy Policy.",
+    UILabel *consent = NMLabel(NML(@"By continuing, you agree to our User Agreement and acknowledge our Privacy Policy."),
                                11, UIFontWeightRegular);
     consent.textColor = NMColor(0x96857e);
     consent.textAlignment = NSTextAlignmentCenter;
     [copy addArrangedSubview:consent];
     [copy addArrangedSubview:NMLegalLinks(self)];
+    NMButton *language = [NMButton button:@"Español · English · 简体中文" symbol:@"globe" action:^{ NMPresentLanguagePicker(weakSelf); }];
+    language.backgroundColor = UIColor.clearColor;
+    language.titleLabel.font = [UIFont systemFontOfSize:12];
+    language.accessibilityIdentifier = @"numie.welcome.language";
+    [copy addArrangedSubview:language];
     [stack addArrangedSubview:actions];
 }
 - (void)viewDidLayoutSubviews {
@@ -138,21 +145,21 @@ static void NMEnterMain(UIViewController *source) {
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.view.accessibilityIdentifier = @"numie.native.login";
-    [self buildFormWithTitle:@"Log in" close:NO];
-    UILabel *eyebrow = NMLabel(@"WELCOME BACK", 11, UIFontWeightSemibold);
+    [self buildFormWithTitle:NML(@"Log in") close:NO];
+    UILabel *eyebrow = NMLabel(NML(@"WELCOME BACK"), 11, UIFontWeightSemibold);
     eyebrow.textColor = NMAccent();
     [self.form addArrangedSubview:eyebrow];
-    [self.form addArrangedSubview:NMLabel(@"Your people are waiting.", 27, UIFontWeightBold)];
-    UILabel *hint = NMLabel(@"Log in to pick up where you left off.", 14, UIFontWeightRegular);
+    [self.form addArrangedSubview:NMLabel(NML(@"Your people are waiting."), 27, UIFontWeightBold)];
+    UILabel *hint = NMLabel(NML(@"Log in to pick up where you left off."), 14, UIFontWeightRegular);
     hint.textColor = NMColor(0x96857e);
     [self.form addArrangedSubview:hint];
-    NMFormField *email = [[NMFormField alloc] initWithLabel:@"Email" placeholder:@"you@example.com" password:NO];
+    NMFormField *email = [[NMFormField alloc] initWithLabel:NML(@"Email") placeholder:@"you@example.com" password:NO];
     email.input.keyboardType = UIKeyboardTypeEmailAddress;
     email.input.textContentType = UITextContentTypeUsername;
     email.input.autocapitalizationType = UITextAutocapitalizationTypeNone;
     email.input.autocorrectionType = UITextAutocorrectionTypeNo;
     email.input.returnKeyType = UIReturnKeyNext;
-    NMFormField *password = [[NMFormField alloc] initWithLabel:@"Password" placeholder:@"Your password" password:YES];
+    NMFormField *password = [[NMFormField alloc] initWithLabel:NML(@"Password") placeholder:NML(@"Your password") password:YES];
     password.input.returnKeyType = UIReturnKeyGo;
     email.nextInput = password.input;
     __weak typeof(self) weakSelf = self;
@@ -174,7 +181,7 @@ static void NMEnterMain(UIViewController *source) {
     self.failure.hidden = YES;
     self.failure.accessibilityIdentifier = @"numie.auth.error";
     [self.form addArrangedSubview:self.failure];
-    self.submit = [NMButton button:@"Continue"
+    self.submit = [NMButton button:NML(@"Continue")
                             symbol:nil
                             action:^{
                                 [weakSelf submitLogin];
@@ -182,7 +189,7 @@ static void NMEnterMain(UIViewController *source) {
     self.submit.gradient = YES;
     [self.submit setTitleColor:NMColor(0x171717) forState:UIControlStateNormal];
     [self.form addArrangedSubview:self.submit];
-    [self.form addArrangedSubview:[NMButton button:@"Create an account"
+    [self.form addArrangedSubview:[NMButton button:NML(@"Create an account")
                                             symbol:nil
                                             action:^{
                                                 [NMRouter openRoute:@"onboarding"
@@ -190,7 +197,7 @@ static void NMEnterMain(UIViewController *source) {
                                                                from:weakSelf
                                                               modal:NO];
                                             }]];
-    [self.form addArrangedSubview:[NMButton button:@"Forgot password?"
+    [self.form addArrangedSubview:[NMButton button:NML(@"Forgot password?")
                                             symbol:nil
                                             action:^{
                                                 [NMRouter openRoute:@"accountSecurity"
@@ -205,7 +212,7 @@ static void NMEnterMain(UIViewController *source) {
 }
 - (void)updateControls {
     self.submit.enabled = self.model.validLogin && !self.model.working;
-    [self.submit setTitle:self.model.working ? @"Logging in…" : @"Continue" forState:UIControlStateNormal];
+    [self.submit setTitle:self.model.working ? NML(@"Logging in…") : NML(@"Continue") forState:UIControlStateNormal];
     self.submitting = self.model.working;
     self.form.userInteractionEnabled = !self.model.working;
     self.footer.userInteractionEnabled = !self.model.working;
@@ -259,18 +266,18 @@ static void NMEnterMain(UIViewController *source) {
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.view.accessibilityIdentifier = @"numie.native.onboarding";
-    [self buildFormWithTitle:self.completing?@"Complete your profile":@"Create an account" close:NO];
+    [self buildFormWithTitle:self.completing?NML(@"Complete your profile"):NML(@"Create an account") close:NO];
     if(self.completing)self.view.accessibilityIdentifier=@"numie.native.profileCompletion";
     if(self.completing && self.step==0){
-        for(UIView *v in self.toolbar.subviews)if([v.accessibilityLabel isEqual:@"Back"])v.hidden=YES;
+        for(UIView *v in self.toolbar.subviews)if([v.accessibilityLabel isEqual:NML(@"Back")])v.hidden=YES;
         __weak typeof(self) page=self;
-        [self.toolbarActions addArrangedSubview:[NMButton button:@"Log out" symbol:nil action:^{
+        [self.toolbarActions addArrangedSubview:[NMButton button:NML(@"Log out") symbol:nil action:^{
             NMLogOutFromViewController(page);
         }]];
     }
     if(self.completing && self.step==0){
         __weak typeof(self) w=self;
-        [self.form addArrangedSubview:[NMButton button:@"Account security" symbol:@"lock.shield" action:^{
+        [self.form addArrangedSubview:[NMButton button:NML(@"Account security") symbol:@"lock.shield" action:^{
             [NMRouter openRoute:@"accountSecurity" parameters:@{} from:w modal:NO];
         }]];
     }
@@ -278,7 +285,7 @@ static void NMEnterMain(UIViewController *source) {
     UIStackView *progress = NMStack(UILayoutConstraintAxisHorizontal, 5);
     progress.distribution = UIStackViewDistributionFillEqually;
     progress.isAccessibilityElement = YES;
-    progress.accessibilityLabel = [NSString stringWithFormat:@"Step %ld of %ld", (long)self.step + 1,(long)steps];
+    progress.accessibilityLabel = [NSString stringWithFormat:NML(@"Step %ld of %ld"), (long)self.step + 1,(long)steps];
     for (NSInteger i = 0; i < steps; i++) {
         UIView *bar = UIView.new;
         bar.backgroundColor = NMColor(i <= self.step ? 0xb33355 : 0xf2e9e6);
@@ -289,13 +296,13 @@ static void NMEnterMain(UIViewController *source) {
     [self.form addArrangedSubview:progress];
     NSArray *titles =
                 @[
-                    @"What should we call you?", @"When’s your birthday?", @"How do you identify?",
-                    @"Where are you based?", @"What are you interested in?", @"Create your account"
+                    NML(@"What should we call you?"), NML(@"When’s your birthday?"), NML(@"How do you identify?"),
+                    NML(@"Where are you based?"), NML(@"What are you interested in?"), NML(@"Create your account")
                 ],
             *hints = @[
-                @"Your name helps people get to know you.", @"Numie is for adults aged 18 and above. Confirm your birth date to continue.",
-                @"Choose what feels right for you.", @"Discover good plans close to home.",
-                @"Pick a few things you love.", @"Use your email and a password of at least 8 characters."
+                NML(@"Your name helps people get to know you."), NML(@"Numie is for adults aged 18 and above. Confirm your birth date to continue."),
+                NML(@"Choose what feels right for you."), NML(@"Discover good plans close to home."),
+                NML(@"Pick a few things you love."), NML(@"Use your email and a password of at least 8 characters.")
             ];
     [self.form addArrangedSubview:NMLabel(titles[self.step], 27, UIFontWeightBold)];
     UILabel *hint = NMLabel(hints[self.step], 14, UIFontWeightRegular);
@@ -304,8 +311,8 @@ static void NMEnterMain(UIViewController *source) {
     __weak typeof(self) weakSelf = self;
     if (self.step == 0 || self.step == 3) {
         BOOL name = self.step == 0;
-        NMFormField *field = [[NMFormField alloc] initWithLabel:name ? @"Name" : @"City"
-                                                    placeholder:name ? @"Your name" : @"Your city"
+        NMFormField *field = [[NMFormField alloc] initWithLabel:name ? NML(@"Name") : NML(@"City")
+                                                    placeholder:name ? NML(@"Your name") : NML(@"Your city")
                                                        password:NO];
         field.maximumLength = name ? 80 : 120;
         field.input.text = name ? self.model.name : self.model.city;
@@ -321,7 +328,7 @@ static void NMEnterMain(UIViewController *source) {
         [self.form addArrangedSubview:field];
     }
     if (self.step == 1) {
-        [self.form addArrangedSubview:NMLabel(@"Birth date", 13, UIFontWeightSemibold)];
+        [self.form addArrangedSubview:NMLabel(NML(@"Birth date"), 13, UIFontWeightSemibold)];
         self.dateButton = [NMButton button:NMDisplayBirthdate(self.model.birthdate)
                                     symbol:@"calendar"
                                     action:^{
@@ -332,7 +339,7 @@ static void NMEnterMain(UIViewController *source) {
                                                           [weakSelf.model inputDidChange];
                                                       }];
                                     }];
-        self.dateButton.accessibilityLabel = @"Birth date";
+        self.dateButton.accessibilityLabel = NML(@"Birth date");
         self.dateButton.backgroundColor = NMColor(0xf5f4f4);
         [self.dateButton.heightAnchor constraintEqualToConstant:56].active = YES;
         [self.form addArrangedSubview:self.dateButton];
@@ -340,7 +347,7 @@ static void NMEnterMain(UIViewController *source) {
     if (self.step == 2) {
         NSMutableArray *buttons = NSMutableArray.new;
         for (NSString *gender in @[ @"Woman", @"Man", @"Non-binary", @"Prefer not to say" ]) {
-            NMButton *button = [NMButton button:gender
+            NMButton *button = [NMButton button:NML(gender)
                                          symbol:nil
                                          action:^{
                                              weakSelf.model.gender = gender;
@@ -364,15 +371,15 @@ static void NMEnterMain(UIViewController *source) {
         [self.form addArrangedSubview:self.tags];
     }
     if (self.step == 5) {
-        NMFormField *email = [[NMFormField alloc] initWithLabel:@"Email" placeholder:@"you@example.com" password:NO];
+        NMFormField *email = [[NMFormField alloc] initWithLabel:NML(@"Email") placeholder:@"you@example.com" password:NO];
         email.input.keyboardType = UIKeyboardTypeEmailAddress;
         email.input.textContentType = UITextContentTypeUsername;
         email.input.autocapitalizationType = UITextAutocapitalizationTypeNone;
         email.input.autocorrectionType = UITextAutocorrectionTypeNo;
         email.input.returnKeyType = UIReturnKeyNext;
         email.input.text = self.model.email;
-        NMFormField *password = [[NMFormField alloc] initWithLabel:@"Password"
-                                                       placeholder:@"At least 8 characters"
+        NMFormField *password = [[NMFormField alloc] initWithLabel:NML(@"Password")
+                                                       placeholder:NML(@"At least 8 characters")
                                                           password:YES];
         // Offer password generation once a username exists. An empty username can
         // activate the system-generated-password overlay while typing manually.
@@ -398,14 +405,14 @@ static void NMEnterMain(UIViewController *source) {
         [self.form
             addArrangedSubview:
                 NMLabel(
-                    @"By creating an account, you agree to the Terms of Service and acknowledge the Privacy Policy.",
+                    NML(@"By creating an account, you agree to the Terms of Service and acknowledge the Privacy Policy."),
                     11, UIFontWeightRegular)];
         [self.form addArrangedSubview:NMLegalLinks(self)];
     }
     self.failure = NMLabel(@"", 13, UIFontWeightRegular);
     self.failure.textColor = NMAccent();
     [self.form addArrangedSubview:self.failure];
-    self.next = [NMButton button:self.completing && self.step==4 ? @"Finish profile" : self.step == 5 ? @"Create account" : @"Next"
+    self.next = [NMButton button:self.completing && self.step==4 ? NML(@"Finish profile") : self.step == 5 ? NML(@"Create account") : NML(@"Next")
                           symbol:nil
                           action:^{
                               [weakSelf advance];
@@ -414,7 +421,7 @@ static void NMEnterMain(UIViewController *source) {
     [self.next setTitleColor:NMColor(0x171717) forState:UIControlStateNormal];
     [self.footer addArrangedSubview:self.next];
     if (self.step > 0) {
-        NMButton *previous = [NMButton button:@"Previous step"
+        NMButton *previous = [NMButton button:NML(@"Previous step")
                                        symbol:nil
                                        action:^{
                                            [weakSelf requestBack];

@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMContentScrollView.h"
 #import "NMActionSheet.h"
 @implementation NMActionSheetAction
@@ -68,7 +69,7 @@
  UILabel *heading=NMLabel(self.heading,23,UIFontWeightBold);heading.font=[[UIFontMetrics metricsForTextStyle:UIFontTextStyleTitle2]scaledFontForFont:heading.font];heading.adjustsFontForContentSizeCategory=YES;heading.numberOfLines=0;heading.accessibilityTraits|=UIAccessibilityTraitHeader;[content addArrangedSubview:heading];UILabel *subtitle=NMLabel(self.subtitle,14,UIFontWeightRegular);subtitle.textColor=NMColor(0x8e7f79);subtitle.numberOfLines=0;subtitle.font=[[UIFontMetrics metricsForTextStyle:UIFontTextStyleSubheadline]scaledFontForFont:subtitle.font];subtitle.adjustsFontForContentSizeCategory=YES;[content addArrangedSubview:subtitle];[content setCustomSpacing:20 afterView:subtitle];
  __weak typeof(self) w=self;
  for(NMActionSheetAction *a in self.actions){NMSheetActionRow *row=[[NMSheetActionRow alloc]initWithAction:a];row.action=^{[w closeWithAction:a.handler velocity:0];};[content addArrangedSubview:row];}
- NMButton *cancel=[NMButton button:@"Cancel" symbol:nil action:^{[w cancel];}];cancel.backgroundColor=NMColor(0xf7f3f2);[cancel.heightAnchor constraintGreaterThanOrEqualToConstant:48].active=YES;[content addArrangedSubview:cancel];
+ NMButton *cancel=[NMButton button:NML(@"Cancel") symbol:nil action:^{[w cancel];}];cancel.backgroundColor=NMColor(0xf7f3f2);[cancel.heightAnchor constraintGreaterThanOrEqualToConstant:48].active=YES;[content addArrangedSubview:cancel];
  UIPanGestureRecognizer *pan=[[UIPanGestureRecognizer alloc]initWithTarget:self action:@selector(pan:)];pan.delegate=self;[self.panel addGestureRecognizer:pan];
 }
 - (void)viewDidLayoutSubviews {

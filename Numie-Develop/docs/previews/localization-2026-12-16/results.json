@@ -1,0 +1,368 @@
+{
+  "cases": [
+    {
+      "case": "es-320-welcome",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-320-login",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-320-onboarding",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-320-settings",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-320-wallet",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-320-explore",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-320-profileEdit",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-320-composeContent",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-320-legal",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-320-languageSheet",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-393-welcome",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-393-login",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-393-onboarding",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-393-settings",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-393-wallet",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-393-explore",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-393-profileEdit",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-393-composeContent",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-393-legal",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "es-393-languageSheet",
+      "language": "es",
+      "originalName": "Maya Brooks",
+      "settings": "Ajustes"
+    },
+    {
+      "case": "zh-Hans-320-welcome",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-320-login",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-320-onboarding",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-320-settings",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-320-wallet",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-320-explore",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-320-profileEdit",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-320-composeContent",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-320-legal",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-320-languageSheet",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-393-welcome",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-393-login",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-393-onboarding",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-393-settings",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-393-wallet",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-393-explore",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-393-profileEdit",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-393-composeContent",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-393-legal",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "zh-Hans-393-languageSheet",
+      "language": "zh-Hans",
+      "originalName": "Maya Brooks",
+      "settings": "设置"
+    },
+    {
+      "case": "en-320-welcome",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-320-login",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-320-onboarding",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-320-settings",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-320-wallet",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-320-explore",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-320-profileEdit",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-320-composeContent",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-320-legal",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-320-languageSheet",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-393-welcome",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-393-login",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-393-onboarding",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-393-settings",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-393-wallet",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-393-explore",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-393-profileEdit",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-393-composeContent",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-393-legal",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    },
+    {
+      "case": "en-393-languageSheet",
+      "language": "en",
+      "originalName": "Maya Brooks",
+      "settings": "Settings"
+    }
+  ],
+  "languageSwitch": "passed; selected tab and original profile preserved",
+  "runtimeLayoutWarnings": false,
+  "network": "Offline fixture transport; no production requests",
+  "source": "Temporary QA app outside production target"
+}

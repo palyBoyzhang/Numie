@@ -1,3 +1,4 @@
+import {notificationKeys} from './notification-preferences.js';
 const object = (properties) => ({ type: "object", properties });
 const string = { type: "string" };
 const appleProof=object({challengeId:string,code:string,identityToken:string});
@@ -14,6 +15,17 @@ const credentials = object({
   }),
 });
 const definitions = [
+ ["/me/blocked-users","get","Own blocked users only; before=user ID cursor, 50/page; public profile fields only"],
+ ["/me/blocked-live","get","Own blocked users who host Live rooms; before=user ID cursor, 50/page; shares user-level block state"],
+ ["/groups/{id}/settings","get","Owner-only group information, membership rules, privacy and optional features"],
+ ["/groups/{id}/settings","patch","Owner-only transactional group settings update; private conversion requires PRIVATE and is irreversible",object({basic:object({name:string,description:string,city:string,country:string,zipCode:string,videoURL:string,memberLabel:string,slug:string,topics:{type:'array',maxItems:15,items:string},cover:{type:'integer'},coverURL:string}),approval:{type:'boolean'},requirePhoto:{type:'boolean'},welcome:{type:'string',maxLength:2000},private:{type:'boolean'},confirmation:string,features:object(Object.fromEntries(['messageBoard','photoAlbums','mailingList','memberIntroductions'].map(k=>[k,{type:'boolean'}])) )})],
+ ["/groups/{id}/notification-preferences","get","Member's own group notification preferences"],
+ ["/groups/{id}/notification-preferences","patch","Save own group preferences; existing notifications remain",object({enabled:{type:'boolean'},photosComments:{type:'boolean'},newEventAnnouncements:{type:'boolean'}})],
+ ["/groups/{id}/entries","get","Visible group entries; kind=board|photo|announcement|introduction, page, 20/page; private-group access, feature switches and user blocks enforced"],
+ ["/groups/{id}/entries","post","Member post with idempotent clientId; owner-only announcements; uploaded photos must belong to author; 10 posts/minute",object({kind:{enum:['board','photo','announcement','introduction']},body:{type:'string',maxLength:2000},url:string,clientId:string})],
+ ["/groups/{id}/entries/{entryId}","patch","Author or group owner can hide; only owner can restore",object({status:{enum:['active','hidden']}})],
+ ["/me/notification-preferences","get","Own global notification preferences and per-group choices"],
+ ["/me/notification-preferences","patch","Persist master and per-category preferences; push/email statuses do not claim delivery before provider setup",object(Object.fromEntries(notificationKeys.map(k=>[k,{type:'boolean'}])))],
  ["/live-rooms/{id}/comments","get","Latest 30 visible room messages, chronological; before=id reads earlier notes; no polling required",undefined,false],
  ["/live-rooms/{id}/comments","post","Authenticated room message, max 200 characters, idempotent clientId, 10 messages/minute; returns refreshed latest messages",object({text:string,clientId:{type:'string',format:'uuid'}})],
  ["/live-rooms/{id}","get","Read a visible room and licensed video metadata; published clips use native playback with HTTP range support",undefined,false],
@@ -226,3 +238,5 @@ for(const [path,methods] of Object.entries(numiePaths))if(path.includes('{userId
 }
 
 for(const path of ["/api/v1/groups","/api/v1/events"])numiePaths[path].post.requestBody.content["application/json"].schema.required=["acceptedFeeCoins","requestId"];
+
+for(const [path,methods] of Object.entries(numiePaths))if(path.includes('{entryId}'))for(const op of Object.values(methods)){op.parameters ||= [];op.parameters.push({name:'entryId',in:'path',required:true,schema:{type:'integer',minimum:1}});}

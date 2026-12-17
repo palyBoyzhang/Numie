@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMSharePresenter.h"
 #import "NMCommunityUI.h"
 #import "NMCommunityViewControllers.h"
@@ -20,7 +21,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.view.accessibilityIdentifier = @"numie.native.registration";
-    [self buildFormWithTitle:@"Complete registration" close:self.presentingViewController != nil];
+    [self buildFormWithTitle:NML(@"Complete registration") close:self.presentingViewController != nil];
     self.scroll.delaysContentTouches = NO;
     __weak typeof(self) weakSelf = self;
     self.model.onChange = ^{
@@ -52,7 +53,7 @@
     if (!e) {
         NMPageStateView *loading = NMPageStateView.new;
         if (self.model.loading) [loading showLoading];
-        else [loading showMessage:self.model.error.localizedDescription ?: @"Event unavailable" retry:nil];
+        else [loading showMessage:self.model.error.localizedDescription ?: NML(@"Event unavailable") retry:nil];
         [self.form addArrangedSubview:loading];
         return;
     }
@@ -62,10 +63,10 @@
                                           ^{
                                           })];
     [self.form addArrangedSubview:NMCommunityInfo(@"person.crop.circle.badge.checkmark",
-                                                  self.model.snapshot.profile.name, @"You're attending")];
+                                                  self.model.snapshot.profile.name, NML(@"You're attending"))];
     [self.form addArrangedSubview:NMCommunityDivider()];
-    [self.form addArrangedSubview:NMLabel(@"Bring a guest", 18, UIFontWeightSemibold)];
-    UILabel *hint = NMLabel(@"Good plans are better together.", 13, UIFontWeightRegular);
+    [self.form addArrangedSubview:NMLabel(NML(@"Bring a guest"), 18, UIFontWeightSemibold)];
+    UILabel *hint = NMLabel(NML(@"Good plans are better together."), 13, UIFontWeightRegular);
     hint.textColor = NMColor(0x93817b);
     [self.form addArrangedSubview:hint];
     NSInteger previous = self.model.snapshot.going[@(e.identifier).stringValue]
@@ -74,7 +75,7 @@
               remaining = e.capacity ? MAX(0, e.capacity - e.count + previous) : 4;
     NSInteger maximum = MIN(3, MAX(0, remaining - 1));
     if (remaining < 1)
-        [self.form addArrangedSubview:NMLabel(@"This event is full.", 14, UIFontWeightSemibold)];
+        [self.form addArrangedSubview:NMLabel(NML(@"This event is full."), 14, UIFontWeightSemibold)];
     UIStackView *stepper = NMStack(UILayoutConstraintAxisHorizontal, 16);
     stepper.alignment = UIStackViewAlignmentCenter;
     NMButton *minus = [NMButton button:@"−"
@@ -84,7 +85,7 @@
                                         weakSelf.guests--;
                                     [weakSelf render];
                                 }];
-    minus.accessibilityLabel = @"Remove guest";
+    minus.accessibilityLabel = NML(@"Remove guest");
     minus.enabled = self.guests > 0 && !self.model.working;
     UILabel *count = NMLabel([NSString stringWithFormat:@"%ld", (long)self.guests], 22, UIFontWeightSemibold);
     count.textAlignment = NSTextAlignmentCenter;
@@ -95,7 +96,7 @@
                                    weakSelf.guests++;
                                    [weakSelf render];
                                }];
-    plus.accessibilityLabel = @"Add guest";
+    plus.accessibilityLabel = NML(@"Add guest");
     plus.enabled = self.guests < maximum && !self.model.working;
     [stepper addArrangedSubview:minus];
     [stepper addArrangedSubview:count];
@@ -103,11 +104,10 @@
     [self.form addArrangedSubview:stepper];
     [self.form
         addArrangedSubview:NMCommunityInfo(@"ticket",
-                                           [NSString stringWithFormat:@"Total · %ld %@", (long)self.guests + 1,
+                                           [NSString stringWithFormat:NML(@"Total · %ld %@"), (long)self.guests + 1,
                                                                       self.guests ? @"people" : @"person"],
-                                           e.priceCoins > 0 ? @"Paid event booking is not available yet." : @"Free")];
-    [self.form addArrangedSubview:NMLabel(@"By attending, you agree to respect the group's guidelines and let the host "
-                                          @"know if your plans change.",
+                                           NML(@"Each guest needs a ticket."))];
+    [self.form addArrangedSubview:NMLabel(NML(@"By attending, you agree to respect the group's guidelines and let the host know if your plans change."),
                                           12, UIFontWeightRegular)];
     if (self.model.actionError)
         [self.form addArrangedSubview:NMLabel(self.model.actionError.localizedDescription, 13, UIFontWeightRegular)];
@@ -119,19 +119,19 @@
                      }];
         [self.form addArrangedSubview:state];
     }
-    NMButton *confirm = [NMButton button:self.model.working ? @"Confirming…" : @"Confirm registration"
+    NMButton *confirm = [NMButton button:self.model.working ? NML(@"Confirming…") : NML(@"Confirm registration")
                                   symbol:nil
                                   action:^{
                                       [weakSelf confirm];
                                   }];
-    confirm.accessibilityLabel = @"Confirm registration";
+    confirm.accessibilityLabel = NML(@"Confirm registration");
     confirm.gradient = YES;
-    confirm.enabled = !self.model.working && e.priceCoins == 0 && ![e.status isEqual:@"cancelled"] &&
+    confirm.enabled = !self.model.working && ![e.status isEqual:@"cancelled"] &&
                       (!e.endAt || [e.endAt compare:NSDate.date] == NSOrderedDescending) && self.guests <= maximum &&
                       remaining > 0 && (previous > 0 || e.waitlistCount == 0);
     [self.footer addArrangedSubview:confirm];
     if ((remaining < 1 || e.waitlistCount > 0) && previous == 0)
-        [self.footer addArrangedSubview:[NMButton button:@"Join waitlist"
+        [self.footer addArrangedSubview:[NMButton button:NML(@"Join waitlist")
                                                   symbol:nil
                                                   action:^{
                                                       [NMRouter openRoute:@"waitlist"
@@ -194,7 +194,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.view.accessibilityIdentifier = @"numie.native.registered";
-    [self buildFormWithTitle:@"You're going!" close:NO];
+    [self buildFormWithTitle:NML(@"You're going!") close:NO];
     __weak typeof(self) weakSelf = self;
     self.model.onChange = ^{
         [weakSelf render];
@@ -228,7 +228,7 @@
             [v removeFromSuperview];
         NMEvent *e = weakSelf.model.event;
         if (!e) {
-            [weakSelf.form addArrangedSubview:NMLabel(@"Event unavailable", 18, UIFontWeightSemibold)];
+            [weakSelf.form addArrangedSubview:NMLabel(NML(@"Event unavailable"), 18, UIFontWeightSemibold)];
             return;
         }
         UIImageView *success = [[UIImageView alloc] initWithImage:[UIImage systemImageNamed:@"checkmark.circle.fill"]];
@@ -236,10 +236,10 @@
         success.contentMode = UIViewContentModeScaleAspectFit;
         [success.heightAnchor constraintEqualToConstant:82].active = YES;
         [weakSelf.form addArrangedSubview:success];
-        UILabel *heading = NMLabel(@"You're on the list!", 28, UIFontWeightBold);
+        UILabel *heading = NMLabel(NML(@"You're on the list!"), 28, UIFontWeightBold);
         heading.textAlignment = NSTextAlignmentCenter;
         [weakSelf.form addArrangedSubview:heading];
-        UILabel *tagline = NMLabel(@"Good plans. Great company.", 14, UIFontWeightRegular);
+        UILabel *tagline = NMLabel(NML(@"Good plans. Great company."), 14, UIFontWeightRegular);
         tagline.textAlignment = NSTextAlignmentCenter;
         tagline.textColor = NMColor(0x93817b);
         [weakSelf.form addArrangedSubview:tagline];
@@ -248,14 +248,14 @@
         [weakSelf.form addArrangedSubview:NMCommunityInfo(@"calendar", e.dateText, e.timeText)];
         [weakSelf.form addArrangedSubview:NMCommunityInfo(@"mappin.and.ellipse", e.location, @"")];
         NMButton *ticket =
-            [NMButton button:@"View your ticket"
+            [NMButton button:NML(@"View your ticket")
                       symbol:@"ticket"
                       action:^{
                           [NMRouter openRoute:@"ticket" parameters:@{@"id" : @(e.identifier)} from:weakSelf modal:NO];
                       }];
         ticket.gradient = YES;
         [weakSelf.footer addArrangedSubview:ticket];
-        [weakSelf.form addArrangedSubview:[NMButton button:@"Add to calendar"
+        [weakSelf.form addArrangedSubview:[NMButton button:NML(@"Add to calendar")
                                                     symbol:@"calendar.badge.plus"
                                                     action:^{
                                                         [NMRouter openRoute:@"calendar"
@@ -265,7 +265,7 @@
                                                                        from:weakSelf
                                                                       modal:NO];
                                                     }]];
-        [weakSelf.footer addArrangedSubview:[NMButton button:@"Back to Home"
+        [weakSelf.footer addArrangedSubview:[NMButton button:NML(@"Back to Home")
                                                       symbol:nil
                                                       action:^{
                                                           NMCommunityHome(weakSelf);
@@ -296,7 +296,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.view.accessibilityIdentifier = @"numie.native.ticket";
-    [self buildFormWithTitle:@"Your ticket" close:NO];
+    [self buildFormWithTitle:NML(@"Your ticket") close:NO];
     self.view.backgroundColor = NMColor(0xfaf7f5);
     self.scroll.alwaysBounceVertical = YES;
     self.scroll.refreshControl = NMRefreshControl.new;
@@ -354,8 +354,8 @@
             [state showLoading];
         else
             [state showMessage:self.ticketError                           ? self.ticketError.localizedDescription
-                           : self.ticketLoading || self.model.loading ? @"Loading ticket…"
-                                                                      : @"Ticket unavailable"
+                           : self.ticketLoading || self.model.loading ? NML(@"Loading ticket…")
+                                                                      : NML(@"Ticket unavailable")
                      retry:^{
                          [weakSelf refresh];
                      }];
@@ -377,7 +377,7 @@
     self.qrView = qr;
     qr.contentMode = UIViewContentModeScaleAspectFit;
     qr.layer.magnificationFilter = kCAFilterNearest;
-    qr.accessibilityLabel = @"Registration QR code";
+    qr.accessibilityLabel = NML(@"Registration QR code");
     [qr.heightAnchor constraintEqualToConstant:180].active = YES;
     [body addArrangedSubview:qr];
     __weak UIImageView *weakQR = qr;
@@ -403,9 +403,9 @@
     location.textColor = NMColor(0x8b7b72);
     [body addArrangedSubview:location];
     for (NSArray *pair in @[
-             @[ @"Name", self.model.snapshot.profile.name ], @[ @"Group", e.groupName ], @[ @"Date", e.dateText ],
-             @[ @"Time", e.timeText ],
-             @[ @"Attendees", [NSString stringWithFormat:@"%ld", (long)NMInteger(self.ticket[@"guests"]) + 1] ]
+             @[ NML(@"Name"), self.model.snapshot.profile.name ], @[ NML(@"Group"), e.groupName ], @[ NML(@"Date"), e.dateText ],
+             @[ NML(@"Time"), e.timeText ],
+             @[ NML(@"Attendees"), [NSString stringWithFormat:@"%ld", (long)NMInteger(self.ticket[@"guests"]) + 1] ]
          ]) {
         UIStackView *row = NMStack(UILayoutConstraintAxisHorizontal, 10);
         UILabel *label = NMLabel(pair[0], 12, UIFontWeightRegular);
@@ -417,18 +417,18 @@
         [row addArrangedSubview:value];
         [body addArrangedSubview:row];
     }
-    UILabel *reference = NMLabel([@"Registration reference\n" stringByAppendingString:code], 10, UIFontWeightRegular);
+    UILabel *reference = NMLabel([NML(@"Registration reference\n") stringByAppendingString:code], 10, UIFontWeightRegular);
     reference.accessibilityIdentifier = @"numie.ticket.reference";
     reference.textColor = NMColor(0xa18e84);
     [body addArrangedSubview:reference];
     if ([e.status isEqual:@"cancelled"])
-        [body addArrangedSubview:NMLabel(@"This event has been cancelled.", 14, UIFontWeightSemibold)];
+        [body addArrangedSubview:NMLabel(NML(@"This event has been cancelled."), 14, UIFontWeightSemibold)];
     [self.form addArrangedSubview:self.paper];
     [self.form addArrangedSubview:NMLabel(NMString(self.ticket[@"checked_at"]).length
-                                              ? @"Checked in · This ticket and its guests have been admitted."
-                                              : @"Not checked in · Show this QR code to the organizer.",
+                                              ? NML(@"Checked in · This ticket and its guests have been admitted.")
+                                              : NML(@"Not checked in · Show this QR code to the organizer."),
                                           12, UIFontWeightRegular)];
-    NMButton *download = [NMButton button:@"Download"
+    NMButton *download = [NMButton button:NML(@"Download")
                                    symbol:@"square.and.arrow.down"
                                    action:^{
                                        [weakSelf download];
@@ -438,14 +438,14 @@
     self.downloadButton = download;
     [self.footer addArrangedSubview:download];
     NMButton *calendar =
-        [NMButton button:@"Add to calendar"
+        [NMButton button:NML(@"Add to calendar")
                   symbol:@"calendar.badge.plus"
                   action:^{
                       [NMRouter openRoute:@"calendar" parameters:@{@"id" : @(e.identifier)} from:weakSelf modal:NO];
                   }];
     calendar.enabled = ![e.status isEqual:@"cancelled"];
     [self.form addArrangedSubview:calendar];
-    [self.footer addArrangedSubview:[NMButton button:@"Back to Home"
+    [self.footer addArrangedSubview:[NMButton button:NML(@"Back to Home")
                                               symbol:nil
                                               action:^{
                                                   NMCommunityHome(weakSelf);
@@ -473,7 +473,7 @@
                           }
                                 error:&error];
     if (!ok) {
-        [NMToast show:@"Unable to prepare your ticket. Please try again." inViewController:self];
+        [NMToast show:NML(@"Unable to prepare your ticket. Please try again.") inViewController:self];
         return;
     }
     [NMSharePresenter presentItems:@[url] from:self identifier:@"numie.ticket.share" completion:nil];

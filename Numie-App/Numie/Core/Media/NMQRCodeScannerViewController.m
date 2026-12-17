@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMQRCodeScannerViewController.h"
 #import "NMMediaPermissions.h"
 #import <AVFoundation/AVFoundation.h>
@@ -13,16 +14,16 @@
 @implementation NMQRCodeScannerViewController
 - (void)viewDidLoad {
     [super viewDidLoad];
-    [self configureTitle:@"Scan a ticket" close:YES];
+    [self configureTitle:NML(@"Scan a ticket") close:YES];
     self.view.accessibilityIdentifier = @"numie.native.ticketScanner";
     self.captureQueue = dispatch_queue_create("cn.numieapps.ticket-scanner", DISPATCH_QUEUE_SERIAL);
     self.cameraView = UIView.new;
     self.cameraView.backgroundColor = UIColor.blackColor;
     self.cameraView.layer.cornerRadius = 24;
     self.cameraView.clipsToBounds = YES;
-    self.status = NMLabel(@"Point the camera at the ticket QR code.", 15, UIFontWeightRegular);
+    self.status = NMLabel(NML(@"Point the camera at the ticket QR code."), 15, UIFontWeightRegular);
     __weak typeof(self) w = self;
-    NMButton *manual = [NMButton button:@"Enter code instead"
+    NMButton *manual = [NMButton button:NML(@"Enter code instead")
                                  symbol:@"keyboard"
                                  action:^{
                                      [w goBack];
@@ -52,8 +53,8 @@
         if(!w)return;w.requestingAccess=NO;
         if(w.finished||!w.view.window)return;
         w.cameraAuthorized=[result[@"granted"]boolValue];
-        if(!w.cameraAuthorized){w.status.text=@"Camera access is unavailable. You can enter the ticket code manually.";return;}
-        w.status.text=@"Point the camera at the ticket QR code.";
+        if(!w.cameraAuthorized){w.status.text=NML(@"Camera access is unavailable. You can enter the ticket code manually.");return;}
+        w.status.text=NML(@"Point the camera at the ticket QR code.");
         if(w.session){w.preview.session=w.session;AVCaptureSession *session=w.session;dispatch_async(w.captureQueue,^{if(!w.finished&&[NMMediaPermissions isCaptureAuthorized:@"camera"])[session startRunning];});}
         else [w configureCapture];
     }];
@@ -62,7 +63,7 @@
     if(self.finished||!self.view.window||self.requestingAccess)return;
     BOOL authorized=[NMMediaPermissions isCaptureAuthorized:@"camera"];
     if(authorized&&!self.cameraAuthorized){[self requestCameraAccess];return;}
-    if(!authorized&&self.cameraAuthorized){self.cameraAuthorized=NO;AVCaptureSession *session=self.session;self.preview.session=nil;dispatch_async(self.captureQueue,^{[session stopRunning];});self.status.text=@"Camera access is off. Reopen the scanner or enter the ticket code manually.";}
+    if(!authorized&&self.cameraAuthorized){self.cameraAuthorized=NO;AVCaptureSession *session=self.session;self.preview.session=nil;dispatch_async(self.captureQueue,^{[session stopRunning];});self.status.text=NML(@"Camera access is off. Reopen the scanner or enter the ticket code manually.");}
 }
 - (void)configureCapture {
     __weak typeof(self) w = self;
@@ -75,7 +76,7 @@
         AVCaptureMetadataOutput *output = AVCaptureMetadataOutput.new;
         if (!input || ![session canAddInput:input] || ![session canAddOutput:output]) {
             dispatch_async(dispatch_get_main_queue(), ^{
-                w.status.text = @"The camera is unavailable. Enter the ticket code manually.";
+                w.status.text = NML(@"The camera is unavailable. Enter the ticket code manually.");
             });
             return;
         }
@@ -86,7 +87,7 @@
         if (![output.availableMetadataObjectTypes containsObject:AVMetadataObjectTypeQRCode]) {
             [session commitConfiguration];
             dispatch_async(dispatch_get_main_queue(), ^{
-                w.status.text = @"QR scanning is unavailable. Enter the ticket code manually.";
+                w.status.text = NML(@"QR scanning is unavailable. Enter the ticket code manually.");
             });
             return;
         }
@@ -137,7 +138,7 @@
     __weak typeof(self) w = self;
     dispatch_async(dispatch_get_main_queue(), ^{
         if (!w.finished)
-            w.status.text = @"Camera paused or unavailable. You can enter the ticket code manually.";
+            w.status.text = NML(@"Camera paused or unavailable. You can enter the ticket code manually.");
     });
 }
 - (void)cameraResumed:(NSNotification *)notification {

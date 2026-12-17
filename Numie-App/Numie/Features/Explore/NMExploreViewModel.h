@@ -6,7 +6,6 @@ NSArray<NSString *> *NMExploreCategories(void);
 @property(nonatomic, copy) NSString *query, *city, *category, *period, *source, *searchType;
 @property(nonatomic, readonly) NSArray<NMEvent *> *events;
 @property(nonatomic, readonly) NSArray<NMGroup *> *groups;
-@property(nonatomic, readonly) NSArray<NSString *> *cities;
 @property(nonatomic, readonly) BOOL switchingFilter;
 - (void)refreshFilters;
 - (BOOL)isSaving:(NSInteger)identifier;

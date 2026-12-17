@@ -26,6 +26,7 @@ typedef NS_ENUM(NSUInteger, NMCommunityResourceKind) {
 @end
 @interface NMCommunityRepository : NSObject <NMCommunityRepositoryProtocol>
 + (instancetype)shared;
+- (NSURLSessionDataTask *_Nullable)members:(NSInteger)identifier page:(NSInteger)page completion:(NMCommunityResponse)completion;
 - (NSURLSessionDataTask *_Nullable)calendarPlans:(NMCommunityResponse)completion;
 @end
 NS_ASSUME_NONNULL_END

@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMCommunityRepository.h"
 #import "NMAPIClient.h"
 #import "NMAccountRepository.h"
@@ -13,6 +14,9 @@
 @property(nonatomic, strong) NSMutableArray<void (^)(void)> *queue;
 @end
 @implementation NMCommunityRepository
+- (NSURLSessionDataTask *)members:(NSInteger)identifier page:(NSInteger)page completion:(NMCommunityResponse)completion {
+ return [self read:[NSString stringWithFormat:@"/api/v1/groups/%ld/members?page=%ld",(long)identifier,(long)page] completion:completion];
+}
 + (instancetype)shared {
     static NMCommunityRepository *r;
     static dispatch_once_t once;
@@ -107,7 +111,7 @@
                        [NSError
                            errorWithDomain:@"Numie.Community"
                                       code:409
-                                  userInfo:@{NSLocalizedDescriptionKey : @"Your account changed. Please try again."}]);
+                                  userInfo:@{NSLocalizedDescriptionKey : NML(@"Your account changed. Please try again.")}]);
             [repository finish];
             return;
         }

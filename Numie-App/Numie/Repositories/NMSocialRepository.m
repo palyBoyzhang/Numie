@@ -62,4 +62,12 @@
 - (void)block:(NSInteger)identifier completion:(NMRepositoryCompletion)completion {
     [self mutate:identifier resource:@"block" method:@"PUT" completion:completion];
 }
+- (NSURLSessionDataTask *)blockedPeople:(BOOL)hostsOnly before:(NSString *)cursor completion:(void (^)(NSDictionary *,NSError *))completion {
+ NSString *path=hostsOnly?@"/api/v1/me/blocked-live":@"/api/v1/me/blocked-users";
+ if(cursor.length) {NSURLComponents *components=NSURLComponents.new;components.queryItems=@[[NSURLQueryItem queryItemWithName:@"before" value:cursor]];path=[path stringByAppendingFormat:@"?%@",components.percentEncodedQuery];}
+ return [NMAPIClient requestPath:path method:@"GET" body:nil completion:^(NSDictionary *json,NSInteger status,NSString *failure){completion(json,NMAccountError(json,status,failure));}];
+}
+- (void)unblock:(NSInteger)identifier completion:(NMRepositoryCompletion)completion {
+ [self mutate:identifier resource:@"block" method:@"DELETE" completion:completion];
+}
 @end

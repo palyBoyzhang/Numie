@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMAdmissionRepository.h"
 #import "NMAdmissionViewControllers.h"
 #import "NMCommunityUI.h"
@@ -28,7 +29,7 @@
 }
 - (void)viewDidLoad {
     [super viewDidLoad];
-    [self buildFormWithTitle:@"Waitlist" close:NO];
+    [self buildFormWithTitle:NML(@"Waitlist") close:NO];
     self.view.accessibilityIdentifier = @"numie.native.waitlist";
     self.scroll.delaysContentTouches = NO;
     __weak typeof(self) w = self;
@@ -97,7 +98,7 @@
     if (!e) {
         NMPageStateView *loading = NMPageStateView.new;
         if (self.model.loading) [loading showLoading];
-        else [loading showMessage:self.model.error.localizedDescription ?: @"Event unavailable" retry:nil];
+        else [loading showMessage:self.model.error.localizedDescription ?: NML(@"Event unavailable") retry:nil];
         [self.form addArrangedSubview:loading];
         return;
     }
@@ -112,9 +113,9 @@
         return;
     }
     if (self.registered) {
-        [self.form addArrangedSubview:NMLabel(@"Your place is confirmed!", 22, UIFontWeightBold)];
+        [self.form addArrangedSubview:NMLabel(NML(@"Your place is confirmed!"), 22, UIFontWeightBold)];
         NMButton *ticket =
-            [NMButton button:@"View your ticket"
+            [NMButton button:NML(@"View your ticket")
                       symbol:@"ticket"
                       action:^{
                           [NMRouter openRoute:@"ticket" parameters:@{@"id" : @(e.identifier)} from:w modal:NO];
@@ -124,9 +125,9 @@
         return;
     }
     if (self.state.count) {
-        [self.form addArrangedSubview:NMLabel(@"You're on the waitlist", 22, UIFontWeightBold)];
+        [self.form addArrangedSubview:NMLabel(NML(@"You're on the waitlist"), 22, UIFontWeightBold)];
         UILabel *position =
-            NMLabel([NSString stringWithFormat:@"Position %@ · %ld seats requested", self.state[@"position"],
+            NMLabel([NSString stringWithFormat:NML(@"Position %@ · %ld seats requested"), self.state[@"position"],
                                                (long)NMInteger(self.state[@"guests"]) + 1],
                     15, UIFontWeightSemibold);
         position.accessibilityIdentifier = @"numie.waitlist.position";
@@ -134,16 +135,15 @@
     }
     [self.form
         addArrangedSubview:
-            NMLabel(@"The organizer confirms requests in order when enough places are available. Joining does not "
-                    @"reserve a place or charge coins. You'll receive a notification when your place is confirmed.",
+            NMLabel(NML(@"The organizer confirms requests in order when enough places are available. Joining does not reserve a place or charge coins. You'll receive a notification when your place is confirmed."),
                     14, UIFontWeightRegular)];
     if (self.state.count) {
-        [self.form addArrangedSubview:[NMButton button:@"Refresh status"
+        [self.form addArrangedSubview:[NMButton button:NML(@"Refresh status")
                                                 symbol:@"arrow.clockwise"
                                                 action:^{
                                                     [w refresh];
                                                 }]];
-        [self.form addArrangedSubview:[NMButton button:@"Add to calendar"
+        [self.form addArrangedSubview:[NMButton button:NML(@"Add to calendar")
                                                 symbol:@"calendar.badge.plus"
                                                 action:^{
                                                     [NMRouter openRoute:@"calendar"
@@ -153,13 +153,13 @@
                                                                    from:w
                                                                   modal:NO];
                                                 }]];
-        [self.form addArrangedSubview:[NMButton button:@"Forward to a friend"
+        [self.form addArrangedSubview:[NMButton button:NML(@"Forward to a friend")
                                                 symbol:@"square.and.arrow.up"
                                                 action:^{
                                                     NMCommunityShare(w, e.title);
                                                 }]];
     }
-    [self.form addArrangedSubview:NMLabel(@"Bring a guest", 17, UIFontWeightSemibold)];
+    [self.form addArrangedSubview:NMLabel(NML(@"Bring a guest"), 17, UIFontWeightSemibold)];
     UIStackView *stepper = NMStack(UILayoutConstraintAxisHorizontal, 16);
     stepper.distribution = UIStackViewDistributionFillEqually;
     NMButton *minus = [NMButton button:@"−"
@@ -169,7 +169,7 @@
                                     w.touched = YES;
                                     [w render];
                                 }];
-    minus.accessibilityLabel = @"Remove waitlist guest";
+    minus.accessibilityLabel = NML(@"Remove waitlist guest");
     minus.enabled = self.guests > 0 && !self.working;
     [stepper addArrangedSubview:minus];
     UILabel *count = NMLabel(@(self.guests).stringValue, 22, UIFontWeightBold);
@@ -182,7 +182,7 @@
                                    w.touched = YES;
                                    [w render];
                                }];
-    plus.accessibilityLabel = @"Add waitlist guest";
+    plus.accessibilityLabel = NML(@"Add waitlist guest");
     plus.enabled = self.guests < MIN(3, e.capacity - 1) && !self.working;
     [stepper addArrangedSubview:plus];
     [self.form addArrangedSubview:stepper];
@@ -194,31 +194,31 @@
                      }];
         [self.form addArrangedSubview:state];
     }
-    NMButton *join = [NMButton button:self.state.count ? @"Update waitlist request" : @"Join waitlist"
+    NMButton *join = [NMButton button:self.state.count ? NML(@"Update waitlist request") : NML(@"Join waitlist")
                                symbol:nil
                                action:^{
                                    [w submit:NO];
                                }];
     join.gradient = YES;
-    join.enabled = !self.working && !self.loading && ![e.status isEqual:@"cancelled"] && e.priceCoins == 0 &&
+    join.enabled = !self.working && !self.loading && ![e.status isEqual:@"cancelled"] &&
                    (!e.endAt || [e.endAt compare:NSDate.date] == NSOrderedDescending);
     [self.footer addArrangedSubview:join];
     if (self.state.count) {
         [self.footer
             addArrangedSubview:
-                [NMButton button:@"Leave waitlist"
+                [NMButton button:NML(@"Leave waitlist")
                           symbol:nil
                           action:^{
                               if (w.working)
                                   return;
                               UIAlertController *a = [UIAlertController
-                                  alertControllerWithTitle:@"Leave the waitlist?"
-                                                   message:@"Joining again will place you at the end of the queue."
+                                  alertControllerWithTitle:NML(@"Leave the waitlist?")
+                                                   message:NML(@"Joining again will place you at the end of the queue.")
                                             preferredStyle:UIAlertControllerStyleAlert];
-                              [a addAction:[UIAlertAction actionWithTitle:@"Stay"
+                              [a addAction:[UIAlertAction actionWithTitle:NML(@"Stay")
                                                                     style:UIAlertActionStyleCancel
                                                                   handler:nil]];
-                              [a addAction:[UIAlertAction actionWithTitle:@"Leave"
+                              [a addAction:[UIAlertAction actionWithTitle:NML(@"Leave")
                                                                     style:UIAlertActionStyleDestructive
                                                                   handler:^(UIAlertAction *x) {
                                                                       [w submit:YES];
@@ -244,7 +244,7 @@
                            w.state = NMDictionary(r[@"waitlist"]);
                            w.registered = [r[@"registered"] boolValue];
                            w.touched = NO;
-                           [NMToast show:leave ? @"You left the waitlist." : @"Waitlist request saved"
+                           [NMToast show:leave ? NML(@"You left the waitlist.") : NML(@"Waitlist request saved")
                                inViewController:w];
                        }
                        [w render];

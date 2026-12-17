@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMMediaPermissions.h"
 #import <AVFoundation/AVFoundation.h>
 #import <Photos/Photos.h>
@@ -11,11 +12,11 @@
         BOOL granted=[@[@"authorized",@"limited"] containsObject:status];
         NSDictionary *result=@{@"permission":kind,@"status":status,@"granted":@(granted),@"limited":@([status isEqual:@"limited"])};
         if(explain&&[status isEqual:@"denied"]&&presenter.view.window&&!presenter.presentedViewController){
-            NSString *name=[@{@"camera":@"Camera",@"microphone":@"Microphone",@"photos":@"Photo library"} objectForKey:kind]?:@"Media";
-            UIAlertController *alert=[UIAlertController alertControllerWithTitle:[name stringByAppendingString:@" access is off"] message:[NSString stringWithFormat:@"Allow %@ access for Numie in Settings to use this feature.",name.lowercaseString] preferredStyle:UIAlertControllerStyleAlert];
+            NSString *name=[@{@"camera":NML(@"Camera"),@"microphone":NML(@"Microphone"),@"photos":NML(@"Photo library")} objectForKey:kind]?:NML(@"Media");
+            UIAlertController *alert=[UIAlertController alertControllerWithTitle:[name stringByAppendingString:NML(@" access is off")] message:[NSString stringWithFormat:NML(@"Allow %@ access for Numie in Settings to use this feature."),name.lowercaseString] preferredStyle:UIAlertControllerStyleAlert];
             __weak UIAlertController *weakAlert=alert;
-            [alert addAction:[UIAlertAction actionWithTitle:@"Not now" style:UIAlertActionStyleCancel handler:^(UIAlertAction *action){[weakAlert dismissViewControllerAnimated:YES completion:^{completion(result);}];}]];
-            [alert addAction:[UIAlertAction actionWithTitle:@"Open Settings" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){[weakAlert dismissViewControllerAnimated:YES completion:^{[UIApplication.sharedApplication openURL:[NSURL URLWithString:UIApplicationOpenSettingsURLString] options:@{} completionHandler:^(BOOL opened){dispatch_async(dispatch_get_main_queue(),^{NSMutableDictionary *updated=result.mutableCopy;updated[@"settingsOpened"]=@(opened);completion(updated);});}];}];}]];
+            [alert addAction:[UIAlertAction actionWithTitle:NML(@"Not now") style:UIAlertActionStyleCancel handler:^(UIAlertAction *action){[weakAlert dismissViewControllerAnimated:YES completion:^{completion(result);}];}]];
+            [alert addAction:[UIAlertAction actionWithTitle:NML(@"Open Settings") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){[weakAlert dismissViewControllerAnimated:YES completion:^{[UIApplication.sharedApplication openURL:[NSURL URLWithString:UIApplicationOpenSettingsURLString] options:@{} completionHandler:^(BOOL opened){dispatch_async(dispatch_get_main_queue(),^{NSMutableDictionary *updated=result.mutableCopy;updated[@"settingsOpened"]=@(opened);completion(updated);});}];}];}]];
             [presenter presentViewController:alert animated:YES completion:nil];
         }else completion(result);
     });

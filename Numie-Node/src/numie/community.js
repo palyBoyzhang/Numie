@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import {lockActiveUser} from './auth.js';
+import {createNotificationPreferences} from './notification-preferences.js';
 const parse=v=>typeof v==='string'?JSON.parse(v):v;
 const fail=(status,message)=>{throw Object.assign(new Error(message),{status});};
 const text=(v,key,max,optional=false)=>{if(optional&&(v==null||v===''))return '';if(typeof v!=='string'||!v.trim()||v.length>max)fail(422,'Enter a valid '+key);return v.trim();};
@@ -13,7 +14,8 @@ export function localInstant(value,timeZone){
 }
 export function eventDetails(data,previous={}){
  if(data.localStart!==undefined||data.localEnd!==undefined){data={...data,startAt:localInstant(data.localStart,data.timeZone||previous.timeZone||'America/New_York'),endAt:localInstant(data.localEnd,data.timeZone||previous.timeZone||'America/New_York')};}
- const value={...previous};
+ const value={...previous,priceCoins:0};
+ if(data.priceCoins!==undefined&&data.priceCoins!==0)fail(422,'Attendance does not use coins.');
  if(data.startAt!==undefined||data.endAt!==undefined){
   const start=new Date(data.startAt??previous.startAt),end=new Date(data.endAt??previous.endAt);
   if(!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())||end<=start)fail(422,'Choose valid start and end times');
@@ -26,11 +28,12 @@ export function eventDetails(data,previous={}){
 export function createCommunity(db){
  const details=async(type,id)=>parse((await db.prepare('SELECT detail_json FROM entity_details WHERE entity_type=? AND entity_id=?').get(type,id))?.detail_json||'{}');
  const saveDetails=async(type,id,value)=>db.prepare('INSERT INTO entity_details(entity_type,entity_id,detail_json) VALUES(?,?,?) ON CONFLICT(entity_type,entity_id) DO UPDATE SET detail_json=excluded.detail_json').run(type,id,JSON.stringify(value));
- const notify=async(userId,type,title,body,route,params={})=>db.prepare('INSERT INTO notifications(user_id,type,title,body,route,params_json,created_at) VALUES(?,?,?,?,?,?,?)').run(userId,type,title,body,route,JSON.stringify(params),new Date().toISOString());
+ const notify=createNotificationPreferences(db).notify;
  const groupNotice=async(groupId,actor,type,title,body,route,params)=>{for(const m of await db.prepare('SELECT user_id FROM group_members WHERE group_id=? AND user_id<>?').all(groupId,actor))await notify(m.user_id,type,title,body,route,params);};
  const enrich=async(type,rows)=>{const extras=await db.prepare('SELECT entity_id,detail_json FROM entity_details WHERE entity_type=?').all(type),map=new Map(extras.map(r=>[Number(r.entity_id),parse(r.detail_json)]));return rows.map(row=>({...row,...map.get(Number(row.id))}));};
  return {details,saveDetails,notify,groupNotice,enrich,async handle({path,method,user,input,reply,snapshot}){
   if(path==='/api/v1/notifications'&&method==='GET'){
+   await createNotificationPreferences(db).remind(user.id);
    const items=(await db.prepare('SELECT * FROM notifications WHERE user_id=? ORDER BY id DESC LIMIT 100').all(user.id)).map(n=>({id:n.id,type:n.type,title:n.title,body:n.body,route:n.route,params:parse(n.params_json),readAt:n.read_at,createdAt:n.created_at}));const unread=Number((await db.prepare('SELECT COUNT(*) AS n FROM notifications WHERE user_id=? AND read_at IS NULL').get(user.id)).n);reply(200,{notifications:items,unread});return true;
   }
   const notification=/^\/api\/v1\/notifications\/(\d+)\/read$/.exec(path);

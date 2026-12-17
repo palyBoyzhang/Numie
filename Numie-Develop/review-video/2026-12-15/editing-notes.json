@@ -1,0 +1,226 @@
+{
+  "device": "iPhone 18 Pro Simulator",
+  "os": "iOS 27.2",
+  "registrationShown": false,
+  "accountDeleted": false,
+  "purchasePerformed": false,
+  "chapters": [
+    {
+      "start": 0,
+      "end": 3,
+      "title": "Welcome page",
+      "sourceStart": 23,
+      "sourceEnd": 26
+    },
+    {
+      "start": 3,
+      "end": 11,
+      "title": "Welcome and login",
+      "sourceStart": 34,
+      "sourceEnd": 42
+    },
+    {
+      "start": 11,
+      "end": 16,
+      "title": "Login email",
+      "sourceStart": 112,
+      "sourceEnd": 117
+    },
+    {
+      "start": 16,
+      "end": 21,
+      "title": "Password hidden",
+      "sourceStart": 132,
+      "sourceEnd": 137
+    },
+    {
+      "start": 21,
+      "end": 32,
+      "title": "Login and home",
+      "sourceStart": 150,
+      "sourceEnd": 161
+    },
+    {
+      "start": 32,
+      "end": 40,
+      "title": "Event details",
+      "sourceStart": 178,
+      "sourceEnd": 186
+    },
+    {
+      "start": 40,
+      "end": 48,
+      "title": "Event options",
+      "sourceStart": 249,
+      "sourceEnd": 257
+    },
+    {
+      "start": 48,
+      "end": 56,
+      "title": "Report form",
+      "sourceStart": 265,
+      "sourceEnd": 273
+    },
+    {
+      "start": 56,
+      "end": 64,
+      "title": "Report reasons",
+      "sourceStart": 289,
+      "sourceEnd": 297
+    },
+    {
+      "start": 64,
+      "end": 73,
+      "title": "Group details",
+      "sourceStart": 344,
+      "sourceEnd": 353
+    },
+    {
+      "start": 73,
+      "end": 80,
+      "title": "Group members",
+      "sourceStart": 384,
+      "sourceEnd": 391
+    },
+    {
+      "start": 80,
+      "end": 88,
+      "title": "User profile",
+      "sourceStart": 417,
+      "sourceEnd": 425
+    },
+    {
+      "start": 88,
+      "end": 95,
+      "title": "Report and block options",
+      "sourceStart": 449,
+      "sourceEnd": 456
+    },
+    {
+      "start": 95,
+      "end": 102,
+      "title": "Block confirmation",
+      "sourceStart": 461,
+      "sourceEnd": 468
+    },
+    {
+      "start": 102,
+      "end": 109,
+      "title": "Messaging",
+      "sourceStart": 489,
+      "sourceEnd": 496
+    },
+    {
+      "start": 109,
+      "end": 116,
+      "title": "Explore",
+      "sourceStart": 569,
+      "sourceEnd": 576
+    },
+    {
+      "start": 116,
+      "end": 123,
+      "title": "Search",
+      "sourceStart": 582,
+      "sourceEnd": 589
+    },
+    {
+      "start": 123,
+      "end": 131,
+      "title": "Live rooms",
+      "sourceStart": 608,
+      "sourceEnd": 616
+    },
+    {
+      "start": 131,
+      "end": 142,
+      "title": "Video and comments",
+      "sourceStart": 628,
+      "sourceEnd": 639
+    },
+    {
+      "start": 142,
+      "end": 150,
+      "title": "Comment reporting and blocking",
+      "sourceStart": 645,
+      "sourceEnd": 653
+    },
+    {
+      "start": 150,
+      "end": 158,
+      "title": "Friends",
+      "sourceStart": 692,
+      "sourceEnd": 700
+    },
+    {
+      "start": 158,
+      "end": 166,
+      "title": "Friend requests",
+      "sourceStart": 727,
+      "sourceEnd": 735
+    },
+    {
+      "start": 166,
+      "end": 175,
+      "title": "Create event entry",
+      "sourceStart": 789,
+      "sourceEnd": 798
+    },
+    {
+      "start": 175,
+      "end": 184,
+      "title": "Event editor and publishing fee",
+      "sourceStart": 805,
+      "sourceEnd": 814
+    },
+    {
+      "start": 184,
+      "end": 191,
+      "title": "Notifications",
+      "sourceStart": 853,
+      "sourceEnd": 860
+    },
+    {
+      "start": 191,
+      "end": 199,
+      "title": "Own profile",
+      "sourceStart": 893,
+      "sourceEnd": 901
+    },
+    {
+      "start": 199,
+      "end": 207,
+      "title": "Settings",
+      "sourceStart": 931,
+      "sourceEnd": 939
+    },
+    {
+      "start": 207,
+      "end": 216,
+      "title": "Coin packages",
+      "sourceStart": 951,
+      "sourceEnd": 960
+    },
+    {
+      "start": 216,
+      "end": 223,
+      "title": "Choose coin package",
+      "sourceStart": 976,
+      "sourceEnd": 983
+    },
+    {
+      "start": 223,
+      "end": 237,
+      "title": "Account deletion information",
+      "sourceStart": 1005,
+      "sourceEnd": 1019
+    },
+    {
+      "start": 237,
+      "end": 243,
+      "title": "Exit without deleting",
+      "sourceStart": 1032,
+      "sourceEnd": 1038
+    }
+  ]
+}

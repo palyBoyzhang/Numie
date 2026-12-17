@@ -6,7 +6,7 @@ const now=()=>new Date().toISOString();
 const active="NOT EXISTS(SELECT 1 FROM moderation_states m WHERE m.entity_type='user' AND m.entity_id=w.user_id AND m.status IN ('banned','deleted'))";
 export function createAdmission(db,{community,availableEvent,policy}){
  async function open(id){const e=await availableEvent(id),meta=await community.details('event',id);if(meta.status==='cancelled')fail(409,'This event has been cancelled.','活动已取消，不能继续操作。');return {e,meta};}
- function writable(meta){if(meta.status==='cancelled')fail(409,'This event has been cancelled.','活动已取消。');if(meta.endAt&&Date.parse(meta.endAt)<=Date.now())fail(409,'This event is no longer open for registration.','活动已结束，不能报名或确认候补。');if(Number(meta.priceCoins||meta.price)>0)fail(409,'Paid event registration is not available yet.','收费活动报名暂未开放。');}
+ function writable(meta){if(meta.status==='cancelled')fail(409,'This event has been cancelled.','活动已取消。');if(meta.endAt&&Date.parse(meta.endAt)<=Date.now())fail(409,'This event is no longer open for registration.','活动已结束，不能报名或确认候补。');}
  async function queue(id){return db.prepare('SELECT w.*,u.profile_json FROM event_waitlist w JOIN users u ON u.id=w.user_id WHERE w.event_id=? AND '+active+' ORDER BY w.id LIMIT 1001').all(id);}
  async function occupied(id){return Number((await db.prepare('SELECT COALESCE(SUM(guests+1),0) AS n FROM registrations WHERE event_id=?').get(id)).n);}
  async function requireHost(id,user,admin){const e=await availableEvent(id),result={e,meta:await community.details('event',id)};if(!admin&&result.e.host_id!==user?.id&&!(policy&&await policy.canReview(result.e.group_id,user?.id||0)))fail(403,'Only the event organizer can manage admissions.','仅活动主办人可以管理入场。');return result;}

@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMHomeCells.h"
 #import "NMImageView.h"
 @interface NMHomeEventCollectionCell ()
@@ -24,8 +25,8 @@
     [self.card setMoreAction:more];
     self.isAccessibilityElement=YES;
     self.accessibilityTraits=UIAccessibilityTraitButton;
-    self.accessibilityCustomActions=@[[[UIAccessibilityCustomAction alloc]initWithName:@"Event options" actionHandler:^BOOL(UIAccessibilityCustomAction *action){more();return YES;}],[[UIAccessibilityCustomAction alloc]initWithName:@"Share event" actionHandler:^BOOL(UIAccessibilityCustomAction *action){share();return YES;}]];
-    self.accessibilityLabel = [@"Open " stringByAppendingString:event.title];
+    self.accessibilityCustomActions=@[[[UIAccessibilityCustomAction alloc]initWithName:NML(@"Event options") actionHandler:^BOOL(UIAccessibilityCustomAction *action){more();return YES;}],[[UIAccessibilityCustomAction alloc]initWithName:NML(@"Share event") actionHandler:^BOOL(UIAccessibilityCustomAction *action){share();return YES;}]];
+    self.accessibilityLabel = [NML(@"Open ") stringByAppendingString:event.title];
     self.accessibilityIdentifier = [NSString stringWithFormat:@"numie.home.upcoming.%ld", (long)event.identifier];
 }
 - (void)prepareForReuse {
@@ -74,7 +75,7 @@
 - (void)configure:(NMGroup *)group {
     [self.cover loadPath:NMCoverPath(group.cover, group.coverURL)];
     self.nameLabel.text = group.name;
-    self.accessibilityLabel = [@"Open " stringByAppendingString:group.name];
+    self.accessibilityLabel = [NML(@"Open ") stringByAppendingString:group.name];
     self.accessibilityIdentifier = [NSString stringWithFormat:@"numie.home.group.%ld", (long)group.identifier];
 }
 @end
@@ -98,8 +99,8 @@
     [self.card setMoreAction:more];
     self.isAccessibilityElement=YES;
     self.accessibilityTraits=UIAccessibilityTraitButton;
-    self.accessibilityCustomActions=@[[[UIAccessibilityCustomAction alloc]initWithName:@"Event options" actionHandler:^BOOL(UIAccessibilityCustomAction *action){more();return YES;}],[[UIAccessibilityCustomAction alloc]initWithName:@"Share event" actionHandler:^BOOL(UIAccessibilityCustomAction *action){share();return YES;}]];
-    self.accessibilityLabel = [@"Open " stringByAppendingString:event.title];
+    self.accessibilityCustomActions=@[[[UIAccessibilityCustomAction alloc]initWithName:NML(@"Event options") actionHandler:^BOOL(UIAccessibilityCustomAction *action){more();return YES;}],[[UIAccessibilityCustomAction alloc]initWithName:NML(@"Share event") actionHandler:^BOOL(UIAccessibilityCustomAction *action){share();return YES;}]];
+    self.accessibilityLabel = [NML(@"Open ") stringByAppendingString:event.title];
     self.accessibilityIdentifier = [NSString stringWithFormat:@"numie.home.event.%ld", (long)event.identifier];
 }
 @end

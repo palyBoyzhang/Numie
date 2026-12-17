@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMGroupAccessViewController.h"
 #import "NMAppRepository.h"
 #import "NMContentScrollView.h"
@@ -25,49 +26,56 @@
 }
 - (void)viewDidLoad {
     [super viewDidLoad];
-    [self buildFormWithTitle:@"Requests & invitations" close:NO];
+    [self buildFormWithTitle:NML(@"Requests & invitations") close:NO];
     self.view.accessibilityIdentifier = @"numie.native.groupAccess";
     self.scroll.hidden = YES;
-    self.head = NMStack(UILayoutConstraintAxisVertical, 12);
-    self.summary = NMLabel(@"Loading group…", 15, UIFontWeightSemibold);
+    self.head = NMStack(UILayoutConstraintAxisVertical, 16);
+    self.summary = NMLabel(NML(@"Loading group…"), 15, UIFontWeightSemibold);
+    self.summary.accessibilityIdentifier=@"numie.groupAccess.summary";
     [self.head addArrangedSubview:self.summary];
     self.ownerControls = NMStack(UILayoutConstraintAxisVertical, 12);
     self.policyControls = NMStack(UILayoutConstraintAxisVertical, 12);
     UIStackView *row = NMStack(UILayoutConstraintAxisHorizontal, 8);
-    [row addArrangedSubview:NMLabel(@"Require approval for new members", 14, UIFontWeightMedium)];
+    [row addArrangedSubview:NMLabel(NML(@"Require approval for new members"), 14, UIFontWeightMedium)];
     self.approval = UISwitch.new;
-    self.approval.accessibilityLabel = @"Require approval for new members";
+    self.approval.accessibilityLabel = NML(@"Require approval for new members");
     [self.approval addTarget:self action:@selector(toggleApproval) forControlEvents:UIControlEventValueChanged];
+    row.alignment=UIStackViewAlignmentCenter;
+    [self.approval setContentCompressionResistancePriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
     [row addArrangedSubview:self.approval];
     [self.policyControls addArrangedSubview:row];
-    [self.policyControls addArrangedSubview:NMLabel(@"Existing requests stay pending until reviewed. Invitations let "
-                                                    @"your friends confirm membership directly.",
+    [self.policyControls addArrangedSubview:NMLabel(NML(@"Existing requests stay pending until reviewed. Invitations let your friends confirm membership directly."),
                                                     12, UIFontWeightRegular)];
     UIStackView *photoRow = NMStack(UILayoutConstraintAxisHorizontal, 8);
-    [photoRow addArrangedSubview:NMLabel(@"Require profile photo", 14, UIFontWeightMedium)];
+    [photoRow addArrangedSubview:NMLabel(NML(@"Require profile photo"), 14, UIFontWeightMedium)];
     self.photoRequired = UISwitch.new;
-    self.photoRequired.accessibilityLabel = @"Require profile photo";
+    self.photoRequired.accessibilityLabel = NML(@"Require profile photo");
     [self.photoRequired addTarget:self action:@selector(togglePhoto) forControlEvents:UIControlEventValueChanged];
+    photoRow.alignment=UIStackViewAlignmentCenter;
+    [self.photoRequired setContentCompressionResistancePriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
     [photoRow addArrangedSubview:self.photoRequired];
     [self.policyControls addArrangedSubview:photoRow];
     __weak typeof(self) privacySelf = self;
-    self.privacy = [NMButton button:@"Make group private"
+    self.privacy = [NMButton button:NML(@"Make group private")
                              symbol:@"lock"
                              action:^{
                                  [privacySelf makePrivate];
                              }];
     [self.policyControls addArrangedSubview:self.privacy];
-    self.welcome=[NMButton button:@"Welcome message to new members" symbol:@"sparkles" action:^{
+    self.welcome=[NMButton button:NML(@"Welcome message to new members") symbol:@"sparkles" action:^{
         [NMRouter pushController:[[NMGroupWelcomeEditorViewController alloc]initWithGroup:privacySelf.model.groupID] from:privacySelf];
     }];
     [self.policyControls addArrangedSubview:self.welcome];
-    self.tabs = [[UISegmentedControl alloc] initWithItems:@[ @"Requests", @"Invite friends", @"Invitations" ]];
+    self.tabs = [[UISegmentedControl alloc] initWithItems:@[ NML(@"Requests"), NML(@"Invite friends"), NML(@"Invitations") ]];
     self.tabs.selectedSegmentIndex = 0;
+    self.tabs.selectedSegmentTintColor=NMColor(0xffd4df);
+    [self.tabs.heightAnchor constraintEqualToConstant:44].active=YES;
+    [self.tabs setTitleTextAttributes:@{NSFontAttributeName:[UIFont systemFontOfSize:12 weight:UIFontWeightMedium]} forState:UIControlStateNormal];
     [self.tabs addTarget:self action:@selector(changeTab) forControlEvents:UIControlEventValueChanged];
     [self.ownerControls addArrangedSubview:self.tabs];
     self.search = UITextField.new;
-    self.search.placeholder = @"Search people";
-    self.search.accessibilityLabel = @"Search people";
+    self.search.placeholder = NML(@"Search people");
+    self.search.accessibilityLabel = NML(@"Search people");
     self.search.borderStyle = UITextBorderStyleRoundedRect;
     self.search.delegate = self;
     self.search.returnKeyType = UIReturnKeySearch;
@@ -79,7 +87,10 @@
     self.table = [[NMContentTableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
     self.policyHeader = UIView.new;
     [self.policyHeader addSubview:self.policyControls];
-    NMPin(self.policyControls, self.policyHeader, UIEdgeInsetsMake(12, 0, 16, 0));
+    NMPin(self.policyControls, self.policyHeader, UIEdgeInsetsMake(16, 20, 24, 20));
+    self.table.backgroundColor=UIColor.whiteColor;
+    self.table.separatorInset=UIEdgeInsetsMake(0,20,0,20);
+    self.table.cellLayoutMarginsFollowReadableWidth=YES;
     self.table.delegate = self;
     self.table.dataSource = self;
     self.table.rowHeight = 72;
@@ -91,8 +102,8 @@
         [self.head.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:20],
         [self.head.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-20],
         [self.table.topAnchor constraintEqualToAnchor:self.head.bottomAnchor constant:12],
-        [self.table.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:20],
-        [self.table.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-20],
+        [self.table.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
+        [self.table.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
         [self.table.bottomAnchor constraintEqualToAnchor:self.footer.topAnchor constant:-8]
     ]];
     self.table.refreshControl = NMRefreshControl.new;
@@ -103,7 +114,7 @@
     };
     self.model.onJoined=^(NSDictionary *welcome) {
         if (welcome.count) [NMRouter openRoute:@"groupWelcome" parameters:@{@"id":@(w.model.groupID),@"notificationId":welcome[@"notificationId"] ?: @0} from:w modal:NO];
-        else { [NMToast show:@"You're in!" inViewController:w]; [NMRouter openRoute:@"group" parameters:@{@"id":@(w.model.groupID)} from:w modal:NO]; }
+        else { [NMToast show:NML(@"You're in!") inViewController:w]; [NMRouter openRoute:@"group" parameters:@{@"id":@(w.model.groupID)} from:w modal:NO]; }
     };
     [self render];
 }
@@ -125,7 +136,7 @@
 }
 - (void)requestBack {
     if (self.model.working) {
-        [NMToast show:@"Please wait for the current request to finish." inViewController:self];
+        [NMToast show:NML(@"Please wait for the current request to finish.") inViewController:self];
         return;
     }
     [super requestBack];
@@ -148,11 +159,11 @@
     self.approval.on = !selected;
     __weak typeof(self) w = self;
     UIAlertController *a = [UIAlertController
-        alertControllerWithTitle:selected ? @"Require approval?" : @"Allow anyone to join?"
-                         message:@"Existing requests will remain pending until you approve or decline them."
+        alertControllerWithTitle:selected ? NML(@"Require approval?") : NML(@"Allow anyone to join?")
+                         message:NML(@"Existing requests will remain pending until you approve or decline them.")
                   preferredStyle:UIAlertControllerStyleAlert];
-    [a addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
-    [a addAction:[UIAlertAction actionWithTitle:@"Confirm"
+    [a addAction:[UIAlertAction actionWithTitle:NML(@"Cancel") style:UIAlertActionStyleCancel handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:NML(@"Confirm")
                                           style:UIAlertActionStyleDefault
                                         handler:^(UIAlertAction *x) {
                                             [w.model setApproval:selected];
@@ -164,12 +175,11 @@
     self.photoRequired.on = !value;
     __weak typeof(self) w = self;
     UIAlertController *a = [UIAlertController
-        alertControllerWithTitle:value ? @"Require a profile photo?" : @"Make profile photos optional?"
-                         message:@"This applies when people request to join, are approved, or accept an invitation. "
-                                 @"Existing members stay in the group."
+        alertControllerWithTitle:value ? NML(@"Require a profile photo?") : NML(@"Make profile photos optional?")
+                         message:NML(@"This applies when people request to join, are approved, or accept an invitation. Existing members stay in the group.")
                   preferredStyle:UIAlertControllerStyleAlert];
-    [a addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
-    [a addAction:[UIAlertAction actionWithTitle:@"Confirm"
+    [a addAction:[UIAlertAction actionWithTitle:NML(@"Cancel") style:UIAlertActionStyleCancel handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:NML(@"Confirm")
                                           style:UIAlertActionStyleDefault
                                         handler:^(UIAlertAction *x) {
                                             [w.model updateRules:@{@"requirePhoto" : @(value)}];
@@ -179,12 +189,11 @@
 - (void)makePrivate {
     __weak typeof(self) w = self;
     UIAlertController *a = [UIAlertController
-        alertControllerWithTitle:@"Make group private?"
-                         message:@"This cannot be undone. The name, cover and introduction stay public. Members, "
-                                 @"discussions and exact event details are restricted. Existing tickets remain valid."
+        alertControllerWithTitle:NML(@"Make group private?")
+                         message:NML(@"This cannot be undone. The name, cover and introduction stay public. Members, discussions and exact event details are restricted. Existing tickets remain valid.")
                   preferredStyle:UIAlertControllerStyleAlert];
-    [a addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
-    [a addAction:[UIAlertAction actionWithTitle:@"Make private"
+    [a addAction:[UIAlertAction actionWithTitle:NML(@"Cancel") style:UIAlertActionStyleCancel handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:NML(@"Make private")
                                           style:UIAlertActionStyleDestructive
                                         handler:^(UIAlertAction *x) {
                                             [w.model updateRules:@{@"private" : @YES, @"confirmation" : @"PRIVATE"}];
@@ -197,7 +206,7 @@
     self.ownerControls.hidden = !manager;
     self.policyControls.hidden = !owner;
     BOOL privateGroup = [self.model.result[@"group"][@"private"] boolValue];
-    [self.privacy setTitle:privateGroup ? @"Private group" : @"Make group private" forState:UIControlStateNormal];
+    [self.privacy setTitle:privateGroup ? NML(@"Private group") : NML(@"Make group private") forState:UIControlStateNormal];
     self.privacy.enabled = owner && !busy && !privateGroup;
     self.welcome.enabled = owner && !busy;
     self.photoRequired.on = [self.model.result[@"group"][@"requirePhoto"] boolValue];
@@ -215,26 +224,25 @@
         self.model.result.count
             ? [NSString
                   stringWithFormat:@"%@\n%@", name,
-                                   manager  ? [NSString stringWithFormat:@"%ld %@ in this list", (long)self.model.total,
-                                                                        self.model.total == 1 ? @"person" : @"people"]
-                                   : joined ? @"You're a member of this group."
-                                   : invite ? @"The organizer invited you. Accept to join, or decline the invitation."
-                                   : pending ? @"Your request is pending organizer approval."
-                                             : @"No pending invitation. Visit the group to join."]
-            : @"Loading group…";
+                                   manager  ? [NSString stringWithFormat:NML(@"People in this list: %ld"), (long)self.model.total]
+                                   : joined ? NML(@"You're a member of this group.")
+                                   : invite ? NML(@"The organizer invited you. Accept to join, or decline the invitation.")
+                                   : pending ? NML(@"Your request is pending organizer approval.")
+                                             : NML(@"No pending invitation. Visit the group to join.")]
+            : NML(@"Loading group…");
     for (UIView *v in self.footer.arrangedSubviews) {
         [self.footer removeArrangedSubview:v];
         [v removeFromSuperview];
     }
-    UILabel *error = NMLabel(self.model.error.localizedDescription ?: (self.model.working?@"Updating group…":self.model.loading?@"Refreshing…":@""), 12, UIFontWeightRegular);
+    UILabel *error = NMLabel(self.model.error.localizedDescription ?: (self.model.working?NML(@"Updating group…"):self.model.loading?NML(@"Refreshing…"):@""), 12, UIFontWeightRegular);
     error.textColor = NMAccent();
     [error.heightAnchor constraintGreaterThanOrEqualToConstant:20].active=YES;
     [self.footer addArrangedSubview:error];
     __weak typeof(self) w = self;
-    if (manager) {
+    if (manager && (self.model.hasMore || self.model.page > 1 || self.model.error)) {
         UIStackView *pages = NMStack(UILayoutConstraintAxisHorizontal, 12);
         pages.distribution = UIStackViewDistributionFillEqually;
-        self.previous = [NMButton button:@"Previous"
+        self.previous = [NMButton button:NML(@"Previous")
                                   symbol:nil
                                   action:^{
                                       [w.model load:w.model.page - 1];
@@ -249,11 +257,11 @@
         [pages addArrangedSubview:self.previous];
         [pages addArrangedSubview:self.next];
         [self.footer addArrangedSubview:pages];
-    } else {
+    } else if (!manager) {
         NMProfile *profile = NMAppRepository.shared.current.profile;
         if ([self.model.result[@"group"][@"requirePhoto"] boolValue] && !profile.avatar.length &&
             profile.avatarPreset < 1) {
-            [self.footer addArrangedSubview:[NMButton button:@"Add profile photo"
+            [self.footer addArrangedSubview:[NMButton button:NML(@"Add profile photo")
                                                       symbol:@"camera"
                                                       action:^{
                                                           [NMRouter openRoute:@"profilePhoto"
@@ -265,7 +273,7 @@
         if (invite && !joined) {
             for (NSString *operation in @[ @"accept", @"decline" ]) {
                 NMButton *b =
-                    [NMButton button:[operation isEqual:@"accept"] ? @"Accept invitation" : @"Decline invitation"
+                    [NMButton button:[operation isEqual:@"accept"] ? NML(@"Accept invitation") : NML(@"Decline invitation")
                               symbol:nil
                               action:^{
                                   [w confirm:operation
@@ -278,7 +286,7 @@
             }
         }
         NMButton *open =
-            [NMButton button:@"View group"
+            [NMButton button:NML(@"View group")
                       symbol:nil
                       action:^{
                           [NMRouter openRoute:@"group" parameters:@{@"id" : @(w.model.groupID)} from:w modal:NO];
@@ -294,20 +302,22 @@
     [self.table reloadData];
     if (!self.model.loading)
         [self.table.refreshControl endRefreshing];
+    self.table.tableFooterView=nil;
     if (!self.shown.count) {
         NMPageStateView *state = NMPageStateView.new;
         if (self.model.loading)
             [state showLoading];
         else
-            [state showMessage:self.model.loading ? @"Loading…"
+            [state showMessage:self.model.loading ? NML(@"Loading…")
                            : self.model.error ? self.model.error.localizedDescription
-                           : owner            ? ([self.model.tab isEqual:@"requests"] ? @"No pending join requests."
+                           : owner            ? ([self.model.tab isEqual:@"requests"] ? NML(@"No pending join requests.")
                                                  : [self.model.tab isEqual:@"friends"]
-                                                     ? @"No eligible friends. Add friends before inviting them."
-                                                     : @"No pending invitations.")
+                                                     ? NML(@"No eligible friends. Add friends before inviting them.")
+                                                     : NML(@"No pending invitations."))
                                               : @""
                      retry:nil];
-        self.table.backgroundView = state;
+        if(owner){state.frame=CGRectMake(0,0,MAX(1,self.table.bounds.size.width),140);self.table.tableFooterView=state;self.table.backgroundView=nil;}
+        else self.table.backgroundView = state;
     } else
         self.table.backgroundView = nil;
 }
@@ -338,9 +348,9 @@
     NSDictionary *p = self.shown[path.row];
     cell.textLabel.text = NMString(p[@"name"]);
     cell.textLabel.font = [UIFont systemFontOfSize:16 weight:UIFontWeightSemibold];
-    cell.detailTextLabel.text = [p[@"state"] isEqual:@"pending"]   ? @"Review join request"
-                                : [p[@"state"] isEqual:@"invited"] ? @"Invitation pending"
-                                                                   : @"Invite to group";
+    cell.detailTextLabel.text = [p[@"state"] isEqual:@"pending"]   ? NML(@"Review join request")
+                                : [p[@"state"] isEqual:@"invited"] ? NML(@"Invitation pending")
+                                                                   : NML(@"Invite to group");
     cell.detailTextLabel.textColor = NMAccent();
     cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
     cell.accessibilityIdentifier = [NSString stringWithFormat:@"numie.groupAccess.person.%@", p[@"id"]];
@@ -355,15 +365,14 @@
                           : [p[@"state"] isEqual:@"invited"]   ? @[ @"revoke" ]
                                                                : @[ @"invite" ];
     NSDictionary *labels = @{
-        @"approve" : @"Approve request",
-        @"decline" : @"Decline request",
-        @"revoke" : @"Revoke invitation",
-        @"invite" : @"Invite friend"
+        @"approve" : NML(@"Approve request"),
+        @"decline" : NML(@"Decline request"),
+        @"revoke" : NML(@"Revoke invitation"),
+        @"invite" : NML(@"Invite friend")
     };
     UIAlertController *a =
         [UIAlertController alertControllerWithTitle:NMString(p[@"name"])
-                                            message:@"Invitations expire in 7 days. Declined requests or invitations "
-                                                    @"cannot be repeated for 24 hours."
+                                            message:NML(@"Invitations expire in 7 days. Declined requests or invitations cannot be repeated for 24 hours.")
                                      preferredStyle:UIAlertControllerStyleActionSheet];
     __weak typeof(self) w = self;
     for (NSString *operation in operations)
@@ -375,32 +384,32 @@
                                                                                                   : @"invitations"
                                                          person:NMInteger(p[@"id"])];
                                             }]];
-    [a addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:NML(@"Cancel") style:UIAlertActionStyleCancel handler:nil]];
     a.popoverPresentationController.sourceView = [table cellForRowAtIndexPath:path];
     a.popoverPresentationController.sourceRect = [table cellForRowAtIndexPath:path].bounds;
     [self presentViewController:a animated:YES completion:nil];
 }
 - (void)confirm:(NSString *)operation kind:(NSString *)kind person:(NSInteger)person name:(NSString *)name {
     NSDictionary *titles = @{
-        @"approve" : @"Approve request?",
-        @"decline" : @"Decline?",
-        @"revoke" : @"Revoke invitation?",
-        @"invite" : @"Invite friend?",
-        @"accept" : @"Accept invitation?"
+        @"approve" : NML(@"Approve request?"),
+        @"decline" : NML(@"Decline?"),
+        @"revoke" : NML(@"Revoke invitation?"),
+        @"invite" : NML(@"Invite friend?"),
+        @"accept" : NML(@"Accept invitation?")
     };
     UIAlertController *a = [UIAlertController
         alertControllerWithTitle:titles[operation]
                          message:[NSString
                                      stringWithFormat:@"%@ · %@", name,
                                                       [operation isEqual:@"approve"] || [operation isEqual:@"accept"]
-                                                          ? @"Membership will be confirmed."
+                                                          ? NML(@"Membership will be confirmed.")
                                                       : [operation isEqual:@"invite"]
-                                                          ? @"This invitation expires in 7 days."
-                                                          : @"The pending request or invitation will be closed."]
+                                                          ? NML(@"This invitation expires in 7 days.")
+                                                          : NML(@"The pending request or invitation will be closed.")]
                   preferredStyle:UIAlertControllerStyleAlert];
     __weak typeof(self) w = self;
-    [a addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
-    [a addAction:[UIAlertAction actionWithTitle:@"Confirm"
+    [a addAction:[UIAlertAction actionWithTitle:NML(@"Cancel") style:UIAlertActionStyleCancel handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:NML(@"Confirm")
                                           style:UIAlertActionStyleDefault
                                         handler:^(UIAlertAction *x) {
                                             [w.model action:operation kind:kind person:person];

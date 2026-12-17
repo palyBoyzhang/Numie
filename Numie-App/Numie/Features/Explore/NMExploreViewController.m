@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMActionSheet.h"
 #import "NMEventActionsRepository.h"
 #import "NMGroupActionsRepository.h"
@@ -44,7 +45,7 @@
         UIStackView *main = NMStack(UILayoutConstraintAxisHorizontal, 13);
         main.alignment = UIStackViewAlignmentTop;
         NMButton *imageButton = [NMButton button:@"" symbol:nil action:open];
-        imageButton.accessibilityLabel = [@"Open " stringByAppendingString:event.title];
+        imageButton.accessibilityLabel = [NML(@"Open ") stringByAppendingString:event.title];
         imageButton.backgroundColor = NMColor(0xfff0ea);
         imageButton.layer.cornerRadius = 15;
         [imageButton.widthAnchor constraintEqualToConstant:112].active = YES;
@@ -58,7 +59,7 @@
         [main addArrangedSubview:imageButton];
         UIStackView *info = NMStack(UILayoutConstraintAxisVertical, 6);
         NSString *dateText=event.dateText;
-        if(event.startAt){NSDateFormatter *formatter=NSDateFormatter.new;formatter.locale=[NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];formatter.timeZone=[NSTimeZone timeZoneWithName:event.timeZone]?:NSTimeZone.localTimeZone;formatter.dateFormat=@"EEEE, MMM d";dateText=[formatter stringFromDate:event.startAt];}
+        if(event.startAt){NSDateFormatter *formatter=NSDateFormatter.new;formatter.locale=[NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];formatter.timeZone=[NSTimeZone timeZoneWithName:event.timeZone]?:NSTimeZone.localTimeZone;formatter.locale=NMAppLocale();formatter.dateFormat=[NSDateFormatter dateFormatFromTemplate:@"MMMMEEEEd" options:0 locale:NMAppLocale()];dateText=[formatter stringFromDate:event.startAt];}
         UILabel *date = NMLabel(@"", 10, UIFontWeightSemibold);date.attributedText=NMSymbolText(@"calendar",dateText,10,NMAccent());
         date.textColor = NMAccent();
         date.numberOfLines = 1;
@@ -66,7 +67,7 @@
         NMButton *copy = [NMButton button:@"" symbol:nil action:open];
         copy.backgroundColor = UIColor.clearColor;
         copy.layer.cornerRadius = 0;
-        copy.accessibilityLabel = [@"View event " stringByAppendingString:event.title];
+        copy.accessibilityLabel = [NML(@"View event ") stringByAppendingString:event.title];
         UIStackView *text = NMStack(UILayoutConstraintAxisVertical, 6);
         text.userInteractionEnabled = NO;
         UILabel *name = NMLabel(event.title, 16, UIFontWeightSemibold);
@@ -84,9 +85,9 @@
         NMPin(text, copy, UIEdgeInsetsZero);
         [info addArrangedSubview:copy];
         UIStackView *metadata=NMStack(UILayoutConstraintAxisHorizontal,5);metadata.alignment=UIStackViewAlignmentCenter;
-        UILabel *distance=NMLabel(@"",10,UIFontWeightRegular);distance.attributedText=NMSymbolText(@"mappin.circle",@"Unknown",10,NMColor(0x948078));distance.accessibilityLabel=@"Distance unknown";[metadata addArrangedSubview:distance];
+        UILabel *distance=NMLabel(@"",10,UIFontWeightRegular);distance.attributedText=NMSymbolText(@"mappin.circle",NML(@"Unknown"),10,NMColor(0x948078));distance.accessibilityLabel=NML(@"Distance unknown");[metadata addArrangedSubview:distance];
         [metadata addArrangedSubview:NMLabel(@"·",10,UIFontWeightRegular)];
-        UILabel *favorites=NMLabel(@"",10,UIFontWeightRegular);favorites.attributedText=NMSymbolText(@"heart.fill",[NSString stringWithFormat:@"%ld",(long)event.favoriteCount],10,NMColor(0xa83f57));favorites.accessibilityLabel=[NSString stringWithFormat:@"%ld saves",(long)event.favoriteCount];favorites.accessibilityIdentifier=[NSString stringWithFormat:@"numie.explore.favorites.%ld",(long)event.identifier];[metadata addArrangedSubview:favorites];[metadata addArrangedSubview:UIView.new];
+        UILabel *favorites=NMLabel(@"",10,UIFontWeightRegular);favorites.attributedText=NMSymbolText(@"heart.fill",[NSString stringWithFormat:@"%ld",(long)event.favoriteCount],10,NMColor(0xa83f57));favorites.accessibilityLabel=[NSString stringWithFormat:NML(@"%ld saves"),(long)event.favoriteCount];favorites.accessibilityIdentifier=[NSString stringWithFormat:@"numie.explore.favorites.%ld",(long)event.identifier];[metadata addArrangedSubview:favorites];[metadata addArrangedSubview:UIView.new];
         [info addArrangedSubview:metadata];
         [main addArrangedSubview:info];
         [stack addArrangedSubview:main];
@@ -99,9 +100,9 @@
         footer.alignment=UIStackViewAlignmentCenter;
         [footer.heightAnchor constraintEqualToConstant:48].active = YES;
         NSString *attendance =
-            going ? (event.count > 1 ? [NSString stringWithFormat:@"You + %ld going", (long)event.count - 1]
-                                     : @"You're going")
-                  : [NSString stringWithFormat:@"%ld going", (long)event.count];
+            going ? (event.count > 1 ? [NSString stringWithFormat:NML(@"You + %ld going"), (long)event.count - 1]
+                                     : NML(@"You're going"))
+                  : [NSString stringWithFormat:NML(@"%ld going"), (long)event.count];
         UILabel *count = NMLabel(attendance, 12, UIFontWeightRegular);
         count.textColor = NMColor(0x6f615b);
         // Avatars come from the same backend event feed and respect discussion visibility.
@@ -113,14 +114,14 @@
         [footer addArrangedSubview:count];
         NMButton *shareButton = [NMButton button:@"" symbol:@"square.and.arrow.up" action:share];
         shareButton.backgroundColor = NMColor(0xfff0ea);
-        shareButton.accessibilityLabel = [@"Share " stringByAppendingString:event.title];
+        shareButton.accessibilityLabel = [NML(@"Share ") stringByAppendingString:event.title];
         [shareButton.widthAnchor constraintEqualToConstant:44].active = YES;
         shareButton.backgroundColor=UIColor.clearColor;
         UIView *shareButtonFill=UIView.new;shareButtonFill.userInteractionEnabled=NO;shareButtonFill.layer.zPosition=-1;shareButtonFill.backgroundColor=NMColor(0xfff0ea);shareButtonFill.layer.cornerRadius=17;[shareButton insertSubview:shareButtonFill atIndex:0];shareButtonFill.translatesAutoresizingMaskIntoConstraints=NO;
         [NSLayoutConstraint activateConstraints:@[[shareButtonFill.centerXAnchor constraintEqualToAnchor:shareButton.centerXAnchor],[shareButtonFill.centerYAnchor constraintEqualToAnchor:shareButton.centerYAnchor],[shareButtonFill.widthAnchor constraintEqualToConstant:34],[shareButtonFill.heightAnchor constraintEqualToConstant:34]]];
         [footer addArrangedSubview:shareButton];
         NMButton *saveButton = [NMButton button:@"" symbol:saved ? @"heart.fill" : @"heart" action:save];
-        saveButton.accessibilityLabel = [NSString stringWithFormat:saved ? @"Unsave %@" : @"Save %@", event.title];
+        saveButton.accessibilityLabel = [NSString stringWithFormat:saved ? NML(@"Unsave %@") : NML(@"Save %@"), event.title];
         saveButton.backgroundColor = NMColor(0xe6397c);
         saveButton.tintColor=UIColor.whiteColor;
         saveButton.enabled = !busy;
@@ -129,7 +130,7 @@
         UIView *saveButtonFill=UIView.new;saveButtonFill.userInteractionEnabled=NO;saveButtonFill.layer.zPosition=-1;saveButtonFill.backgroundColor=NMColor(0xe6397c);saveButtonFill.layer.cornerRadius=17;[saveButton insertSubview:saveButtonFill atIndex:0];saveButtonFill.translatesAutoresizingMaskIntoConstraints=NO;
         [NSLayoutConstraint activateConstraints:@[[saveButtonFill.centerXAnchor constraintEqualToAnchor:saveButton.centerXAnchor],[saveButtonFill.centerYAnchor constraintEqualToAnchor:saveButton.centerYAnchor],[saveButtonFill.widthAnchor constraintEqualToConstant:34],[saveButtonFill.heightAnchor constraintEqualToConstant:34]]];
         [footer addArrangedSubview:saveButton];
-        NMButton *moreButton=[NMButton button:@"" symbol:@"ellipsis" action:more];moreButton.backgroundColor=UIColor.clearColor;moreButton.accessibilityLabel=[@"Event options " stringByAppendingString:event.title];[moreButton.widthAnchor constraintEqualToConstant:44].active=YES;
+        NMButton *moreButton=[NMButton button:@"" symbol:@"ellipsis" action:more];moreButton.backgroundColor=UIColor.clearColor;moreButton.accessibilityLabel=[NML(@"Event options ") stringByAppendingString:event.title];[moreButton.widthAnchor constraintEqualToConstant:44].active=YES;
         UIView *moreFill=UIView.new;moreFill.backgroundColor=NMColor(0xfff0ea);moreFill.layer.cornerRadius=17;moreFill.layer.zPosition=-1;moreFill.userInteractionEnabled=NO;[moreButton insertSubview:moreFill atIndex:0];moreFill.translatesAutoresizingMaskIntoConstraints=NO;[NSLayoutConstraint activateConstraints:@[[moreFill.centerXAnchor constraintEqualToAnchor:moreButton.centerXAnchor],[moreFill.centerYAnchor constraintEqualToAnchor:moreButton.centerYAnchor],[moreFill.widthAnchor constraintEqualToConstant:34],[moreFill.heightAnchor constraintEqualToConstant:34]]];[footer addArrangedSubview:moreButton];
         [stack addArrangedSubview:footer];
     }
@@ -179,16 +180,16 @@
     if((self=[super init])){_model=model;_apply=[apply copy];_kind=model.searchType;}return self;
 }
 - (void)viewDidLoad {
-    [super viewDidLoad];self.view.accessibilityIdentifier=@"numie.native.exploreSearch";[self buildFormWithTitle:@"Search" close:NO];self.form.spacing=0;
+    [super viewDidLoad];self.view.accessibilityIdentifier=@"numie.native.exploreSearch";[self buildFormWithTitle:NML(@"Search") close:NO];self.form.spacing=0;
     for(NSLayoutConstraint *c in self.scroll.constraints)if(c.firstItem==self.form&&c.firstAttribute==NSLayoutAttributeTop)c.constant=12;
     __weak typeof(self) w=self;
     UIView *segmentBox=UIView.new;segmentBox.backgroundColor=NMColor(0xf5f2f0);segmentBox.layer.cornerRadius=20;
     self.segments=NMStack(UILayoutConstraintAxisHorizontal,6);self.segments.distribution=UIStackViewDistributionFillEqually;[segmentBox addSubview:self.segments];NMPin(self.segments,segmentBox,UIEdgeInsetsMake(5,5,5,5));[self.form addArrangedSubview:segmentBox];[self.form setCustomSpacing:20 afterView:segmentBox];
-    self.query=[[NMFormField alloc]initWithLabel:@"What are you looking for?" placeholder:@"Search events or topics" password:NO];self.query.input.accessibilityLabel=@"Search";self.query.input.text=self.model.query;self.query.input.returnKeyType=UIReturnKeySearch;self.query.onReturn=^{[w submit];};[self styleField:self.query symbol:@"magnifyingglass"];[self.form addArrangedSubview:self.query];[self.form setCustomSpacing:14 afterView:self.query];
-    self.city=[[NMFormField alloc]initWithLabel:@"Location" placeholder:@"Enter a city" password:NO];self.city.input.text=self.model.city;self.city.input.returnKeyType=UIReturnKeySearch;self.city.onReturn=^{[w submit];};self.city.onChange=^(NSString *text){[w updateLocations];};[self styleField:self.city symbol:@"mappin.circle"];[self.form addArrangedSubview:self.city];[self.form setCustomSpacing:22 afterView:self.city];
-    self.topicsTitle=NMLabel(@"Popular topics",16,UIFontWeightSemibold);[self.form addArrangedSubview:self.topicsTitle];[self.form setCustomSpacing:12 afterView:self.topicsTitle];
+    self.query=[[NMFormField alloc]initWithLabel:NML(@"What are you looking for?") placeholder:NML(@"Search events or topics") password:NO];self.query.input.accessibilityLabel=NML(@"Search");self.query.input.text=self.model.query;self.query.input.returnKeyType=UIReturnKeySearch;self.query.onReturn=^{[w submit];};[self styleField:self.query symbol:@"magnifyingglass"];[self.form addArrangedSubview:self.query];[self.form setCustomSpacing:14 afterView:self.query];
+    self.city=[[NMFormField alloc]initWithLabel:NML(@"Location") placeholder:NML(@"Enter a city") password:NO];self.city.input.text=self.model.city;self.city.input.returnKeyType=UIReturnKeySearch;self.city.onReturn=^{[w submit];};self.city.onChange=^(NSString *text){[w updateLocations];};[self styleField:self.city symbol:@"mappin.circle"];[self.form addArrangedSubview:self.city];[self.form setCustomSpacing:22 afterView:self.city];
+    self.topicsTitle=NMLabel(NML(@"Popular topics"),16,UIFontWeightSemibold);[self.form addArrangedSubview:self.topicsTitle];[self.form setCustomSpacing:12 afterView:self.topicsTitle];
     NMSearchTopicsView *topics=[[NMSearchTopicsView alloc]initWithAction:^(NSString *topic){w.query.input.text=topic;[w updateTopicTitle];}];[self.form addArrangedSubview:topics];[self.form setCustomSpacing:22 afterView:topics];self.query.onChange=^(NSString *text){[w updateTopicTitle];};
-    UILabel *locationsTitle=NMLabel(@"Popular locations",16,UIFontWeightSemibold);[self.form addArrangedSubview:locationsTitle];[self.form setCustomSpacing:12 afterView:locationsTitle];
+    UILabel *locationsTitle=NMLabel(NML(@"Popular locations"),16,UIFontWeightSemibold);[self.form addArrangedSubview:locationsTitle];[self.form setCustomSpacing:12 afterView:locationsTitle];
     UIView *group=UIView.new;group.layer.cornerRadius=19;group.layer.borderWidth=1;group.layer.borderColor=NMColor(0xeee4df).CGColor;group.clipsToBounds=YES;UIStackView *rows=NMStack(UILayoutConstraintAxisVertical,0);[group addSubview:rows];NMPin(rows,group,UIEdgeInsetsZero);NSMutableArray *items=NSMutableArray.new;
     for(NSString *city in @[@"New York, NY",@"San Francisco, CA",@"Los Angeles, CA"]){
         if(items.count){UIView *line=UIView.new;line.backgroundColor=NMColor(0xf2e9e4);[line.heightAnchor constraintEqualToConstant:.5].active=YES;[rows addArrangedSubview:line];}
@@ -198,7 +199,7 @@
         UILabel *name=NMLabel(city,13,UIFontWeightRegular);name.textColor=NMColor(0x79424e);[row addArrangedSubview:name];UIImageView *arrow=[[UIImageView alloc]initWithImage:[UIImage systemImageNamed:@"chevron.right"]];arrow.tag=740;arrow.tintColor=NMAccent();arrow.contentMode=UIViewContentModeScaleAspectFit;[arrow.widthAnchor constraintEqualToConstant:16].active=YES;[arrow.heightAnchor constraintEqualToConstant:16].active=YES;[row addArrangedSubview:arrow];[button addSubview:row];NMPin(row,button,UIEdgeInsetsMake(8,12,8,12));[rows addArrangedSubview:button];[items addObject:button];
     }
     self.locationRows=items;[self.form addArrangedSubview:group];[self.form setCustomSpacing:22 afterView:group];
-    NMButton *show=[NMButton button:@"Show results" symbol:@"magnifyingglass" action:^{[w submit];}];show.gradient=YES;[show setTitleColor:NMColor(0x202124) forState:UIControlStateNormal];show.tintColor=NMColor(0x202124);[show.heightAnchor constraintEqualToConstant:48].active=YES;[self.form addArrangedSubview:show];
+    NMButton *show=[NMButton button:NML(@"Show results") symbol:@"magnifyingglass" action:^{[w submit];}];show.gradient=YES;[show setTitleColor:NMColor(0x202124) forState:UIControlStateNormal];show.tintColor=NMColor(0x202124);[show.heightAnchor constraintEqualToConstant:48].active=YES;[self.form addArrangedSubview:show];
     [self updateSegments];[self updateLocations];[self updateTopicTitle];
 }
 - (void)styleField:(NMFormField *)field symbol:(NSString *)symbol {
@@ -209,15 +210,15 @@
     [field.input addTarget:self action:@selector(fieldEditingChanged:) forControlEvents:UIControlEventEditingDidBegin|UIControlEventEditingDidEnd];
 }
 - (void)fieldEditingChanged:(UITextField *)field {self.query.input.layer.borderColor=(self.query.input.isFirstResponder?NMColor(0xd76b8b):NMColor(0xefdfd9)).CGColor;self.city.input.layer.borderColor=(self.city.input.isFirstResponder?NMColor(0xd76b8b):NMColor(0xefdfd9)).CGColor;}
-- (void)updateTopicTitle {self.topicsTitle.text=self.query.input.text.length?@"Suggested topics":@"Popular topics";}
+- (void)updateTopicTitle {self.topicsTitle.text=self.query.input.text.length?NML(@"Suggested topics"):NML(@"Popular topics");}
 - (void)updateLocations {
     NSString *city=[self.city.input.text stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
-    for(NMButton *button in self.locationRows){BOOL selected=[button.accessibilityLabel caseInsensitiveCompare:city]==NSOrderedSame;button.backgroundColor=selected?NMColor(0xfff5f0):UIColor.whiteColor;button.accessibilityTraits=UIAccessibilityTraitButton|(selected?UIAccessibilityTraitSelected:0);button.accessibilityValue=selected?@"Selected":@"Not selected";UIImageView *arrow=(id)[button viewWithTag:740];arrow.image=[UIImage systemImageNamed:selected?@"checkmark":@"chevron.right"];}
+    for(NMButton *button in self.locationRows){BOOL selected=[button.accessibilityLabel caseInsensitiveCompare:city]==NSOrderedSame;button.backgroundColor=selected?NMColor(0xfff5f0):UIColor.whiteColor;button.accessibilityTraits=UIAccessibilityTraitButton|(selected?UIAccessibilityTraitSelected:0);button.accessibilityValue=selected?NML(@"Selected"):NML(@"Not selected");UIImageView *arrow=(id)[button viewWithTag:740];arrow.image=[UIImage systemImageNamed:selected?@"checkmark":@"chevron.right"];}
 }
 - (void)updateSegments {
-    if(!self.segments.arrangedSubviews.count){__weak typeof(self) w=self;for(NSString *kind in @[@"Events",@"Groups"]){NMButton *button=[NMButton button:kind symbol:[kind isEqual:@"Events"]?@"calendar":@"person.2" action:^{w.kind=kind;[w updateSegments];}];button.layer.cornerRadius=16;button.titleLabel.font=[UIFont systemFontOfSize:14 weight:UIFontWeightSemibold];[self.segments addArrangedSubview:button];}}
-    for(NMButton *button in self.segments.arrangedSubviews){BOOL selected=[[button titleForState:UIControlStateNormal]isEqual:self.kind];button.gradient=selected;button.backgroundColor=UIColor.clearColor;UIColor *color=selected?NMColor(0x202124):NMColor(0x79424e);[button setTitleColor:color forState:UIControlStateNormal];button.tintColor=color;button.accessibilityTraits=UIAccessibilityTraitButton|(selected?UIAccessibilityTraitSelected:0);}
-    self.query.input.placeholder=[self.kind isEqual:@"Groups"]?@"Search groups or interests":@"Search events or topics";
+    if(!self.segments.arrangedSubviews.count){__weak typeof(self) w=self;for(NSString *kind in @[@"Events",@"Groups"]){NMButton *button=[NMButton button:NML(kind) symbol:[kind isEqual:@"Events"]?@"calendar":@"person.2" action:^{w.kind=kind;[w updateSegments];}];button.accessibilityIdentifier=kind;button.layer.cornerRadius=16;button.titleLabel.font=[UIFont systemFontOfSize:14 weight:UIFontWeightSemibold];[self.segments addArrangedSubview:button];}}
+    for(NMButton *button in self.segments.arrangedSubviews){BOOL selected=[button.accessibilityIdentifier isEqual:self.kind];button.gradient=selected;button.backgroundColor=UIColor.clearColor;UIColor *color=selected?NMColor(0x202124):NMColor(0x79424e);[button setTitleColor:color forState:UIControlStateNormal];button.tintColor=color;button.accessibilityTraits=UIAccessibilityTraitButton|(selected?UIAccessibilityTraitSelected:0);}
+    self.query.input.placeholder=[self.kind isEqual:@"Groups"]?NML(@"Search groups or interests"):NML(@"Search events or topics");
 }
 - (void)submit {
     self.model.query=[self.query.input.text stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];self.model.city=[self.city.input.text stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];BOOL changedType=![self.model.searchType isEqual:self.kind];self.model.searchType=self.kind;
@@ -240,30 +241,14 @@
     [super viewDidLoad];
     self.view.accessibilityIdentifier = @"numie.native.filters";
     self.source = self.model.source ?: @"All groups";
-    [self buildFormWithTitle:@"Filters" close:YES];
-    [self.form addArrangedSubview:NMLabel(@"Distance", 17, UIFontWeightSemibold)];
-    UIStackView *distance = NMStack(UILayoutConstraintAxisHorizontal, 8);
-    distance.distribution = UIStackViewDistributionFillEqually;
-    for (NSString *value in @[ @"5 miles", @"25 miles", @"50 miles" ]) {
-        NMButton *b = [NMButton button:value
-                                symbol:nil
-                                action:^{
-                                }];
-        b.enabled = NO;
-        [distance addArrangedSubview:b];
-    }
-    [self.form addArrangedSubview:distance];
-    UILabel *hint =
-        NMLabel(@"Distance filtering will be available when nearby event data is connected.", 13, UIFontWeightRegular);
-    hint.textColor = NMColor(0x96857d);
-    [self.form addArrangedSubview:hint];
-    [self.form addArrangedSubview:NMLabel(@"Event source", 17, UIFontWeightSemibold)];
+    [self buildFormWithTitle:NML(@"Filters") close:YES];
+    [self.form addArrangedSubview:NMLabel(NML(@"Event source"), 17, UIFontWeightSemibold)];
     self.choices = NMStack(UILayoutConstraintAxisHorizontal, 8);
     self.choices.distribution = UIStackViewDistributionFillEqually;
     [self.form addArrangedSubview:self.choices];
     [self updateChoices];
     __weak typeof(self) weakSelf = self;
-    NMButton *show = [NMButton button:@"Show results"
+    NMButton *show = [NMButton button:NML(@"Show results")
                                symbol:nil
                                action:^{
                                    weakSelf.model.source = weakSelf.source;
@@ -273,7 +258,7 @@
                                }];
     show.gradient = YES;
     [self.footer addArrangedSubview:show];
-    [self.footer addArrangedSubview:[NMButton button:@"Reset filters"
+    [self.footer addArrangedSubview:[NMButton button:NML(@"Reset filters")
                                               symbol:nil
                                               action:^{
                                                   weakSelf.source = @"All groups";
@@ -285,7 +270,7 @@
         [v removeFromSuperview];
     __weak typeof(self) weakSelf = self;
     for (NSString *value in @[ @"All groups", @"Your groups" ]) {
-        NMButton *button = [NMButton button:value
+        NMButton *button = [NMButton button:NML(value)
                                      symbol:nil
                                      action:^{
                                          weakSelf.source = value;
@@ -350,19 +335,19 @@
  [NSLayoutConstraint activateConstraints:@[[self.navigationHeader.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor],[self.navigationHeader.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],[self.navigationHeader.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor]]];
     UIStackView *heading = NMStack(UILayoutConstraintAxisHorizontal, 8);
     heading.alignment = UIStackViewAlignmentCenter;
-    if(self.topicContext){NMButton *back=[NMButton button:@"" symbol:@"chevron.left" action:^{[weakSelf goBack];}];back.accessibilityLabel=@"Back";[back.widthAnchor constraintEqualToConstant:44].active=YES;[heading addArrangedSubview:back];}
+    if(self.topicContext){NMButton *back=[NMButton button:@"" symbol:@"chevron.left" action:^{[weakSelf goBack];}];back.accessibilityLabel=NML(@"Back");[back.widthAnchor constraintEqualToConstant:44].active=YES;[heading addArrangedSubview:back];}
     UIStackView *copy = NMStack(UILayoutConstraintAxisVertical, 6);
-    [copy addArrangedSubview:NMLabel(@"Explore", 28, UIFontWeightBold)];
-    UILabel *subtitle = NMLabel(@"Good plans. Great company.", 11, UIFontWeightRegular);
+    [copy addArrangedSubview:NMLabel(NML(@"Explore"), 28, UIFontWeightBold)];
+    UILabel *subtitle = NMLabel(NML(@"Good plans. Great company."), 11, UIFontWeightRegular);
     subtitle.textColor = NMColor(0x8c7671);
     [copy addArrangedSubview:subtitle];
     [heading addArrangedSubview:copy];
-    NMButton *city = [NMButton button:self.model.city.length ? self.model.city : @"All locations"
+    NMButton *city = [NMButton button:self.model.city.length ? self.model.city : NML(@"All locations")
                                symbol:@"mappin.and.ellipse"
                                action:^{
                                    [weakSelf search];
                                }];
-    city.accessibilityLabel = @"Location";
+    city.accessibilityLabel = NML(@"Location");
     city.titleLabel.font = [UIFont systemFontOfSize:11];city.backgroundColor=UIColor.clearColor;city.tintColor=NMColor(0x8b5558);[city setTitleColor:NMColor(0x8b5558) forState:UIControlStateNormal];
     UIView *cityFill=UIView.new;cityFill.backgroundColor=NMColor(0xfffaf7);cityFill.layer.borderColor=NMColor(0xf0e5e0).CGColor;cityFill.layer.borderWidth=1;cityFill.layer.cornerRadius=15;cityFill.userInteractionEnabled=NO;cityFill.layer.zPosition=-1;[city insertSubview:cityFill atIndex:0];cityFill.translatesAutoresizingMaskIntoConstraints=NO;[NSLayoutConstraint activateConstraints:@[[cityFill.leadingAnchor constraintEqualToAnchor:city.leadingAnchor],[cityFill.trailingAnchor constraintEqualToAnchor:city.trailingAnchor],[cityFill.centerYAnchor constraintEqualToAnchor:city.centerYAnchor],[cityFill.heightAnchor constraintEqualToConstant:30]]];
     [city setContentHuggingPriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
@@ -405,7 +390,7 @@
         [track.topAnchor constraintEqualToAnchor:scroll.contentLayoutGuide.topAnchor],
         [track.bottomAnchor constraintEqualToAnchor:scroll.contentLayoutGuide.bottomAnchor],
         [track.heightAnchor constraintEqualToAnchor:scroll.frameLayoutGuide.heightAnchor],
-        [scroll.heightAnchor constraintEqualToConstant:categories ? 72 : 44]
+        [scroll.heightAnchor constraintEqualToConstant:categories ? 88 : 44]
     ]];
     if (!categories) {
         scroll.backgroundColor = UIColor.clearColor;
@@ -417,12 +402,12 @@
     }
     for (NSUInteger i = 0; i < values.count; i++) {
         NSString *value = values[i];
-        NMButton *button = [NMButton button:categories ? @"" : value
+        NMButton *button = [NMButton button:categories ? @"" : NML(value)
                                      symbol:nil
                                      action:^{
                                          change(value);
                                      }];
-        button.accessibilityLabel = value;
+        button.accessibilityLabel = NML(value);
         button.accessibilityTraits |= [value isEqual:selected] ? UIAccessibilityTraitSelected : 0;
         button.backgroundColor = UIColor.clearColor;
         button.titleLabel.font = [UIFont systemFontOfSize:12 weight:UIFontWeightMedium];
@@ -444,8 +429,8 @@
             [art addSubview:image];
             NMPin(image, art, UIEdgeInsetsMake(2, 2, 2, 2));
             [copy addArrangedSubview:art];
-            UILabel *label = NMLabel(value, 10, UIFontWeightMedium);
-            label.numberOfLines = 1;label.adjustsFontSizeToFitWidth=YES;label.minimumScaleFactor=.8;
+            UILabel *label = NMLabel(NML(value), 10, UIFontWeightMedium);
+            label.numberOfLines = 2;label.textAlignment=NSTextAlignmentCenter;label.lineBreakMode=NSLineBreakByWordWrapping;
             label.textColor = [value isEqual:selected] ? NMAccent() : NMColor(0x615653);
             [copy addArrangedSubview:label];
             [button addSubview:copy];
@@ -462,11 +447,11 @@
 - (void)renderContent {
     if (!self.isViewLoaded)
         return;
-    [self.cityButton setTitle:self.model.city.length?self.model.city:@"All locations" forState:UIControlStateNormal];
+    [self.cityButton setTitle:self.model.city.length?self.model.city:NML(@"All locations") forState:UIControlStateNormal];
     self.headerWidth = self.table.bounds.size.width;
     NSString *signature =
         [NSString stringWithFormat:@"%@|%@|%@|%@|%@|%@|%.1f", self.model.query, self.model.city, self.model.category,
-                                   self.model.period, self.model.source, self.model.searchType, self.headerWidth];
+                                   NML(self.model.period), self.model.source, self.model.searchType, self.headerWidth];
     self.shown = self.model.switchingFilter ? @[] :
         [self.model.searchType isEqual:@"Groups"] ? (NSArray *)self.model.groups : (NSArray *)self.model.events;
     if ([signature isEqual:self.headerSignature] && self.table.tableHeaderView) {
@@ -485,12 +470,12 @@
     [header addSubview:stack];
     NMPin(stack, header, UIEdgeInsetsMake(0, 20, 14, 20));
     UIStackView *searchRow = NMStack(UILayoutConstraintAxisHorizontal, 8);
-    NMButton *search = [NMButton button:self.model.query.length ? self.model.query : @"Search events or groups"
+    NMButton *search = [NMButton button:self.model.query.length ? self.model.query : NML(@"Search events or groups")
                                  symbol:@"magnifyingglass"
                                  action:^{
                                      [weakSelf search];
                                  }];
-    search.accessibilityLabel = @"Search events or groups";
+    search.accessibilityLabel = NML(@"Search events or groups");
     search.backgroundColor = NMColor(0xfaf7f5);search.layer.cornerRadius=15;search.titleLabel.font=[UIFont systemFontOfSize:12];[search setTitleColor:NMColor(0x655d59) forState:UIControlStateNormal];
     search.layer.borderWidth = 1;
     search.layer.borderColor = NMColor(0xeee4df).CGColor;
@@ -501,7 +486,7 @@
                                   action:^{
                                       [weakSelf filters];
                                   }];
-    filters.accessibilityLabel = @"Filters";filters.layer.cornerRadius=14;
+    filters.accessibilityLabel = NML(@"Filters");filters.layer.cornerRadius=14;
     [filters.widthAnchor constraintEqualToConstant:46].active = YES;
     [searchRow addArrangedSubview:filters];
     [stack addArrangedSubview:searchRow];
@@ -514,11 +499,11 @@
                                           }
                                       categories:NO]];
     UIStackView *activity = NMStack(UILayoutConstraintAxisHorizontal, 6);
-    UILabel *activityTitle = NMLabel(@"Activity type", 12, UIFontWeightSemibold);
+    UILabel *activityTitle = NMLabel(NML(@"Activity type"), 12, UIFontWeightSemibold);
     activityTitle.textColor = NMColor(0x89756e);
     [activity addArrangedSubview:activityTitle];
     NMButton *groups =
-        [NMButton button:[self.model.searchType isEqual:@"Groups"] ? @"Discover events ›" : @"Discover groups ›"
+        [NMButton button:[self.model.searchType isEqual:@"Groups"] ? NML(@"Discover events ›") : NML(@"Discover groups ›")
                   symbol:@"person.2"
                   action:^{
                       weakSelf.model.searchType = [weakSelf.model.searchType isEqual:@"Groups"] ? @"Events" : @"Groups";
@@ -540,9 +525,9 @@
                                       categories:YES]];
     self.shown = self.model.switchingFilter ? @[] :
         [self.model.searchType isEqual:@"Groups"] ? (NSArray *)self.model.groups : (NSArray *)self.model.events;
-    NSString *title = self.model.query.length                       ? @"Search results"
-                      : [self.model.searchType isEqual:@"Groups"]   ? @"Discover groups"
-                      : [self.model.category isEqual:@"All Events"] ? @"Find your next plan"
+    NSString *title = self.model.query.length                       ? NML(@"Search results")
+                      : [self.model.searchType isEqual:@"Groups"]   ? NML(@"Discover groups")
+                      : [self.model.category isEqual:@"All Events"] ? NML(@"Find your next plan")
                                                                     : self.model.category;
     [stack addArrangedSubview:NMLabel(title, 18, UIFontWeightBold)];
     [stack setCustomSpacing:4 afterView:stack.arrangedSubviews.lastObject];
@@ -562,35 +547,35 @@
         [self.table.refreshControl endRefreshing];
 }
 - (NSString *)resultDescription {
-    if(self.model.switchingFilter)return @"Finding your next plan…";
-    NSString *kind = [self.model.searchType isEqual:@"Groups"] ? @"group" : @"event";
+    if(self.model.switchingFilter)return NML(@"Finding your next plan…");
+    BOOL groups = [self.model.searchType isEqual:@"Groups"];
     NSString *context = [self.model.searchType isEqual:@"Groups"]
-                            ? (self.model.city.length ? self.model.city : @"All locations")
-                            : self.model.period;
-    return [NSString stringWithFormat:@"%lu %@%@ · %@%@", (unsigned long)self.shown.count, kind,
-                                      self.shown.count == 1 ? @"" : @"s", context,
-                                      [self.model.source isEqual:@"Your groups"] ? @" · Your groups" : @""];
+                            ? (self.model.city.length ? self.model.city : NML(@"All locations"))
+                            : NML(self.model.period);
+    NSString *kind = groups ? (self.shown.count == 1 ? NML(@"group") : NML(@"groups")) : (self.shown.count == 1 ? NML(@"event") : NML(@"events"));
+    return [NSString stringWithFormat:@"%lu %@ · %@%@", (unsigned long)self.shown.count, kind, context,
+                                      [self.model.source isEqual:@"Your groups"] ? NML(@" · Your groups") : @""];
 }
 - (void)showEventOptions:(NMEvent *)event {
  __weak typeof(self) w=self;
- NMActionSheetAction *report=[NMActionSheetAction action:@"Report event" detail:@"Tell us about a problem with this event." symbol:@"flag" handler:^{[NMRouter openRoute:@"composeContent" parameters:@{@"mode":@"report",@"target":@"event",@"id":@(event.identifier)} from:w modal:NO];}];report.enabled=!event.hosted&&!self.moderating;
- NMActionSheetAction *block=[NMActionSheetAction action:@"Block event" detail:event.hosted?@"You can’t block an event you organize.":@"Hide this event. Your registration and ticket stay valid." symbol:@"hand.raised" handler:^{
+ NMActionSheetAction *report=[NMActionSheetAction action:NML(@"Report event") detail:NML(@"Tell us about a problem with this event.") symbol:@"flag" handler:^{[NMRouter openRoute:@"composeContent" parameters:@{@"mode":@"report",@"target":@"event",@"id":@(event.identifier)} from:w modal:NO];}];report.enabled=!event.hosted&&!self.moderating;
+ NMActionSheetAction *block=[NMActionSheetAction action:NML(@"Block event") detail:event.hosted?NML(@"You can’t block an event you organize."):NML(@"Hide this event. Your registration and ticket stay valid.") symbol:@"hand.raised" handler:^{
   if(w.moderating)return;w.moderating=YES;
-  [NMEventActionsRepository.new setBlocked:YES event:event.identifier completion:^(NSDictionary *r,NSError *error){w.moderating=NO;[NMToast show:error?error.localizedDescription:@"Event blocked. Your registration is preserved." inViewController:w];}];
+  [NMEventActionsRepository.new setBlocked:YES event:event.identifier completion:^(NSDictionary *r,NSError *error){w.moderating=NO;[NMToast show:error?error.localizedDescription:NML(@"Event blocked. Your registration is preserved.") inViewController:w];}];
  }];block.enabled=!event.hosted&&!self.moderating;
- [NMActionSheet presentFrom:self title:@"Event options" subtitle:event.title actions:@[report,block] identifier:@"numie.explore.eventOptions"];
+ [NMActionSheet presentFrom:self title:NML(@"Event options") subtitle:event.title actions:@[report,block] identifier:@"numie.explore.eventOptions"];
 }
 - (void)showGroupOptions:(NMGroup *)group {
  __weak typeof(self) w=self;BOOL owner=group.ownerID==self.model.snapshot.userID;
- NMActionSheetAction *report=[NMActionSheetAction action:@"Report group" detail:@"Tell us about a problem with this group." symbol:@"flag" handler:^{[NMRouter openRoute:@"composeContent" parameters:@{@"mode":@"report",@"target":@"group",@"id":@(group.identifier)} from:w modal:NO];}];report.enabled=!self.moderating;
- NMActionSheetAction *change=[NMActionSheetAction action:owner?@"Dissolve group":@"Block group" detail:owner?@"Remove this group and cancel upcoming activities.":@"Hide this group and its events from your feeds." symbol:owner?@"trash":@"hand.raised" handler:^{
-  NMActionSheetAction *confirm=[NMActionSheetAction action:owner?@"Dissolve group":@"Block group" detail:owner?@"This cannot be undone. Membership and ticket history stay on record.":@"Memberships and bookings stay on record. You can unblock it in Settings → Blocked groups." symbol:owner?@"trash":@"hand.raised" handler:^{
+ NMActionSheetAction *report=[NMActionSheetAction action:NML(@"Report group") detail:NML(@"Tell us about a problem with this group.") symbol:@"flag" handler:^{[NMRouter openRoute:@"composeContent" parameters:@{@"mode":@"report",@"target":@"group",@"id":@(group.identifier)} from:w modal:NO];}];report.enabled=!self.moderating;
+ NMActionSheetAction *change=[NMActionSheetAction action:owner?NML(@"Dissolve group"):NML(@"Block group") detail:owner?NML(@"Remove this group and cancel upcoming activities."):NML(@"Hide this group and its events from your feeds.") symbol:owner?@"trash":@"hand.raised" handler:^{
+  NMActionSheetAction *confirm=[NMActionSheetAction action:owner?NML(@"Dissolve group"):NML(@"Block group") detail:owner?NML(@"This cannot be undone. Membership and ticket history stay on record."):NML(@"Memberships and bookings stay on record. You can unblock it in Settings → Blocked groups.") symbol:owner?@"trash":@"hand.raised" handler:^{
    if(w.moderating)return;w.moderating=YES;
-   NMCommunityResponse done=^(NSDictionary *r,NSError *error){w.moderating=NO;[NMToast show:error?error.localizedDescription:owner?@"Group dissolved":@"Group blocked" inViewController:w];};
+   NMCommunityResponse done=^(NSDictionary *r,NSError *error){w.moderating=NO;[NMToast show:error?error.localizedDescription:owner?NML(@"Group dissolved"):NML(@"Group blocked") inViewController:w];};
    NMGroupActionsRepository *repository=NMGroupActionsRepository.new;if(owner)[repository dissolve:group.identifier completion:done];else[repository setBlocked:YES group:group.identifier completion:done];
-  }];[NMActionSheet presentFrom:w title:owner?@"Dissolve this group?":@"Block this group?" subtitle:group.name actions:@[confirm] identifier:@"numie.explore.groupConfirm"];
+  }];[NMActionSheet presentFrom:w title:owner?NML(@"Dissolve this group?"):NML(@"Block this group?") subtitle:group.name actions:@[confirm] identifier:@"numie.explore.groupConfirm"];
  }];change.enabled=!self.moderating;
- [NMActionSheet presentFrom:self title:@"Group options" subtitle:group.name actions:owner?@[change]:@[report,change] identifier:@"numie.explore.groupOptions"];
+ [NMActionSheet presentFrom:self title:NML(@"Group options") subtitle:group.name actions:owner?@[change]:@[report,change] identifier:@"numie.explore.groupOptions"];
 }
 - (void)search {
     __weak typeof(self) weakSelf = self;
@@ -627,12 +612,12 @@
     if (!self.shown.count || path.row >= self.shown.count) {
         NMPageStateView *state = NMPageStateView.new;
         BOOL failed = self.model.error != nil;
-        state.isAccessibilityElement=self.model.switchingFilter;state.accessibilityLabel=@"Loading events";
+        state.isAccessibilityElement=self.model.switchingFilter;state.accessibilityLabel=NML(@"Loading events");
         state.accessibilityIdentifier=self.model.switchingFilter?@"numie.explore.filterLoading":@"numie.explore.resultState";
         if ((self.model.switchingFilter || self.model.loading) && !failed)
             [state showLoading];
         else
-            [state showMessage:failed?self.model.error.localizedDescription:self.model.loading?@"Loading…":@"We couldn't find any results.\nTry another category or location." retry:failed?^{[weakSelf refresh];}:self.model.loading?nil:^{weakSelf.model.query=@"";weakSelf.model.city=@"";weakSelf.model.category=@"All Events";weakSelf.model.period=@"Upcoming";weakSelf.model.source=@"All groups";[weakSelf render];}];
+            [state showMessage:failed?self.model.error.localizedDescription:self.model.loading?NML(@"Loading…"):NML(@"We couldn't find any results.\nTry another category or location.") retry:failed?^{[weakSelf refresh];}:self.model.loading?nil:^{weakSelf.model.query=@"";weakSelf.model.city=@"";weakSelf.model.category=@"All Events";weakSelf.model.period=@"Upcoming";weakSelf.model.source=@"All groups";[weakSelf render];}];
         [cell.contentView addSubview:state];
         NMPin(state, cell.contentView, UIEdgeInsetsMake(15, 20, 20, 20));
         [state.heightAnchor constraintGreaterThanOrEqualToConstant:150].active = YES;
@@ -670,7 +655,7 @@
                                                         from:weakSelf
                                                        modal:NO];
                                      }];
-        openButton.accessibilityLabel = [@"Open group " stringByAppendingString:group.name];openButton.backgroundColor=UIColor.clearColor;[button addSubview:openButton];NMPin(openButton,button,UIEdgeInsetsZero);
+        openButton.accessibilityLabel = [NML(@"Open group ") stringByAppendingString:group.name];openButton.backgroundColor=UIColor.clearColor;[button addSubview:openButton];NMPin(openButton,button,UIEdgeInsetsZero);
         button.backgroundColor = UIColor.whiteColor;
         button.layer.cornerRadius = 22;
         button.layer.borderWidth = 1;
@@ -683,7 +668,7 @@
         [stack addArrangedSubview:image];
         UIStackView *copy = NMStack(UILayoutConstraintAxisVertical, 5);
         [copy addArrangedSubview:NMLabel(group.name, 18, UIFontWeightSemibold)];
-        [copy addArrangedSubview:NMLabel([NSString stringWithFormat:@"%ld members", (long)group.members], 12,
+        [copy addArrangedSubview:NMLabel([NSString stringWithFormat:NML(@"%ld members"), (long)group.members], 12,
                                          UIFontWeightRegular)];
         UIView *wrapper = UIView.new;
         [wrapper addSubview:copy];
@@ -691,7 +676,7 @@
         [stack addArrangedSubview:wrapper];
         [button addSubview:stack];
         NMPin(stack, button, UIEdgeInsetsZero);
-        NMButton *more=[NMButton button:@"" symbol:nil action:^{[weakSelf showGroupOptions:group];}];more.backgroundColor=UIColor.clearColor;more.accessibilityLabel=[@"Group options " stringByAppendingString:group.name];more.accessibilityIdentifier=[NSString stringWithFormat:@"numie.explore.groupMore.%ld",(long)group.identifier];[button addSubview:more];more.translatesAutoresizingMaskIntoConstraints=NO;
+        NMButton *more=[NMButton button:@"" symbol:nil action:^{[weakSelf showGroupOptions:group];}];more.backgroundColor=UIColor.clearColor;more.accessibilityLabel=[NML(@"Group options ") stringByAppendingString:group.name];more.accessibilityIdentifier=[NSString stringWithFormat:@"numie.explore.groupMore.%ld",(long)group.identifier];[button addSubview:more];more.translatesAutoresizingMaskIntoConstraints=NO;
         UIImageView *icon=[[UIImageView alloc]initWithImage:[UIImage systemImageNamed:@"ellipsis" withConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:15 weight:UIImageSymbolWeightSemibold]]];icon.tintColor=NMColor(0xffb4cd);icon.backgroundColor=NMColor(0x171717);icon.layer.cornerRadius=14;icon.clipsToBounds=YES;icon.contentMode=UIViewContentModeCenter;icon.userInteractionEnabled=NO;[more addSubview:icon];icon.translatesAutoresizingMaskIntoConstraints=NO;
         [NSLayoutConstraint activateConstraints:@[[more.topAnchor constraintEqualToAnchor:button.topAnchor constant:4],[more.trailingAnchor constraintEqualToAnchor:button.trailingAnchor constant:-4],[more.widthAnchor constraintEqualToConstant:44],[more.heightAnchor constraintEqualToConstant:44],[icon.centerXAnchor constraintEqualToAnchor:more.centerXAnchor],[icon.centerYAnchor constraintEqualToAnchor:more.centerYAnchor],[icon.widthAnchor constraintEqualToConstant:28],[icon.heightAnchor constraintEqualToConstant:28]]];
         card = button;

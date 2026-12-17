@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMContentScrollView.h"
 #import "NMFormViewController.h"
 @interface NMFormViewController ()
@@ -116,18 +117,18 @@
 }
 - (void)requestBack {
     if (self.submitting) {
-        [NMToast show:@"Please wait for your changes to finish." inViewController:self];
+        [NMToast show:NML(@"Please wait for your changes to finish.") inViewController:self];
         return;
     }
     if (self.navigationController.transitionCoordinator || self.presentedViewController)
         return;
     if (self.hasUnsavedChanges) {
-        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Discard changes?"
-                                                                       message:@"Your unsaved changes will be lost."
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:NML(@"Discard changes?")
+                                                                       message:NML(@"Your unsaved changes will be lost.")
                                                                 preferredStyle:UIAlertControllerStyleAlert];
-        [alert addAction:[UIAlertAction actionWithTitle:@"Keep editing" style:UIAlertActionStyleCancel handler:nil]];
+        [alert addAction:[UIAlertAction actionWithTitle:NML(@"Keep editing") style:UIAlertActionStyleCancel handler:nil]];
         __weak typeof(self) weakSelf = self;
-        [alert addAction:[UIAlertAction actionWithTitle:@"Discard"
+        [alert addAction:[UIAlertAction actionWithTitle:NML(@"Discard")
                                                   style:UIAlertActionStyleDestructive
                                                 handler:^(UIAlertAction *a) {
                                                     weakSelf.dirtyCheck = nil;

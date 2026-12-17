@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMDateSheet.h"
 #import "NMDesign.h"
 static NSDateFormatter *NMDateFormatter(NSString *format) {
@@ -21,7 +22,12 @@ BOOL NMAdultBirthdateValid(NSString *value) {
 }
 NSString *NMDisplayBirthdate(NSString *value) {
     NSDate *date = [NMDateFormatter(@"yyyy-MM-dd") dateFromString:value];
-    return date ? [NMDateFormatter(@"MMMM d, yyyy") stringFromDate:date] : @"Choose your birth date";
+    if (!date) return NML(@"Choose your birth date");
+    NSDateFormatter *display = NSDateFormatter.new;
+    display.locale = NMAppLocale();
+    display.timeZone = [NSTimeZone timeZoneForSecondsFromGMT:0];
+    [display setLocalizedDateFormatFromTemplate:@"yyyyMMMMd"];
+    return [display stringFromDate:date];
 }
 @interface NMDateSheet ()
 @property(nonatomic, copy) NSString *value;
@@ -49,13 +55,13 @@ NSString *NMDisplayBirthdate(NSString *value) {
     self.view.backgroundColor = UIColor.systemBackgroundColor;
     self.view.accessibilityIdentifier = @"numie.native.birthdate";
     __weak typeof(self) weakSelf = self;
-    NMButton *cancel = [NMButton button:@"Cancel"
+    NMButton *cancel = [NMButton button:NML(@"Cancel")
                                  symbol:nil
                                  action:^{
                                      [weakSelf dismissViewControllerAnimated:YES completion:nil];
                                  }];
     cancel.backgroundColor = UIColor.clearColor;
-    NMButton *done = [NMButton button:@"Done"
+    NMButton *done = [NMButton button:NML(@"Done")
                                symbol:nil
                                action:^{
                                    NSString *value =
@@ -68,7 +74,7 @@ NSString *NMDisplayBirthdate(NSString *value) {
                                                                 }];
                                }];
     done.gradient = YES;
-    UILabel *title = NMLabel(@"Birth date", 16, UIFontWeightSemibold);
+    UILabel *title = NMLabel(NML(@"Birth date"), 16, UIFontWeightSemibold);
     UIStackView *bar = NMStack(UILayoutConstraintAxisHorizontal, 8);
     bar.alignment = UIStackViewAlignmentCenter;
     [bar addArrangedSubview:cancel];
@@ -86,7 +92,7 @@ NSString *NMDisplayBirthdate(NSString *value) {
     self.picker = UIDatePicker.new;
     self.picker.datePickerMode = UIDatePickerModeDate;
     self.picker.preferredDatePickerStyle = UIDatePickerStyleWheels;
-    self.picker.locale = [NSLocale localeWithLocaleIdentifier:@"en_US"];
+    self.picker.locale = NMAppLocale();
     self.picker.calendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
     self.picker.timeZone = [NSTimeZone timeZoneForSecondsFromGMT:0];
     NSCalendar *calendar = self.picker.calendar;

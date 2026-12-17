@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMDesign.h"
 #import <QuartzCore/QuartzCore.h>
 
@@ -85,13 +86,13 @@ static BOOL NMLoadingReduceMotion(void) {
 - (void)configureContent {
     if (self.surface) return;
     self.tintColor=UIColor.clearColor;
-    self.accessibilityLabel=@"Pull to refresh";
+    self.accessibilityLabel=NML(@"Pull to refresh");
     self.accessibilityIdentifier=@"numie.loading.header";
     self.surface=UIView.new; self.surface.backgroundColor=UIColor.whiteColor;
     self.surface.userInteractionEnabled=NO;
     self.surface.layer.zPosition=1;
     self.mark=NMLoadingMark.new;
-    self.captionLabel=NMLabel(@"Pull to refresh",12,UIFontWeightMedium);
+    self.captionLabel=NMLabel(NML(@"Pull to refresh"),12,UIFontWeightMedium);
     self.captionLabel.textColor=NMColor(0x96857e); self.captionLabel.textAlignment=NSTextAlignmentCenter;
     [self addSubview:self.surface]; [self.surface addSubview:self.mark]; [self.surface addSubview:self.captionLabel];
     [self addTarget:self action:@selector(refreshStarted) forControlEvents:UIControlEventValueChanged];
@@ -107,7 +108,7 @@ static BOOL NMLoadingReduceMotion(void) {
 - (void)endRefreshing { [super endRefreshing]; [self updateState]; }
 - (void)updateState {
     self.mark.animating=self.refreshing;
-    self.captionLabel.text=self.refreshing ? @"Refreshing…" : @"Pull to refresh";
+    self.captionLabel.text=self.refreshing ? NML(@"Refreshing…") : NML(@"Pull to refresh");
     self.accessibilityValue=self.captionLabel.text;
 }
 @end
@@ -145,7 +146,7 @@ static BOOL NMLoadingReduceMotion(void) {
     _state=state;
     self.mark.hidden=state!=NMLoadFooterStateLoading;
     self.mark.animating=state==NMLoadFooterStateLoading;
-    NSArray *titles=@[@"Loading more…",@"Tap to load more",@"You're all caught up",@"Couldn't load more. Tap to retry"];
+    NSArray *titles=@[NML(@"Loading more…"),NML(@"Tap to load more"),NML(@"You're all caught up"),NML(@"Couldn't load more. Tap to retry")];
     [self.button setTitle:titles[state] forState:UIControlStateNormal];
     self.button.enabled=state==NMLoadFooterStateMore || state==NMLoadFooterStateRetry;
     [self.button setTitleColor:self.button.enabled?NMAccent():NMColor(0x96857e) forState:UIControlStateNormal];

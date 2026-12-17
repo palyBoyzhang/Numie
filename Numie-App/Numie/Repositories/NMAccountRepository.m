@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMAccountRepository.h"
 #import "NMAPIClient.h"
 #import "NMAppStore.h"
@@ -8,7 +9,7 @@ NSError *NMAccountError(NSDictionary *result, NSInteger status, NSString *failur
     return [NSError
         errorWithDomain:@"Numie.Account"
                    code:status
-               userInfo:@{NSLocalizedDescriptionKey : text.length ? text : @"Something went wrong. Please try again."}];
+               userInfo:@{NSLocalizedDescriptionKey : text.length ? text : NML(@"Something went wrong. Please try again.")}];
 }
 @implementation NMAccountRepository
 - (void)request:(NSString *)path
@@ -69,7 +70,11 @@ NSError *NMAccountError(NSDictionary *result, NSInteger status, NSString *failur
                   }];
 }
 - (void)saveSettings:(NSDictionary *)settings completion:(NMRepositoryCompletion)completion {
-    [self request:@"/api/v1/me/settings" method:@"PATCH" body:settings completion:completion];
+    [NMAPIClient requestPath:@"/api/v1/me/settings" method:@"PATCH" body:settings completion:^(NSDictionary *result,NSInteger status,NSString *failure){
+        NSError *error=NMAccountError(result,status,failure);
+        if(!error){NSMutableDictionary *merged=[NMDictionary(NMAppStore.shared.snapshot[@"settings"]) mutableCopy];NSDictionary *saved=NMDictionary(result[@"settings"]);for(NSString *key in settings)if(saved[key])merged[key]=saved[key];[NMAppStore.shared acceptPatch:@{@"settings":merged}];}
+        completion(error);
+    }];
 }
 - (void)choosePortrait:(NSInteger)preset completion:(NMRepositoryCompletion)completion {
     [self request:@"/api/v1/me/avatar/preset" method:@"POST" body:@{@"preset" : @(preset)} completion:completion];

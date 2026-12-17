@@ -8,6 +8,12 @@ async function flow(mysql=false){let app,tunnel;const uploads=await mkdtemp(join
  const owner=await account('Organizer'),member=await account('Morgan'),outsider=await account('River'),applicant=await account('Casey');const to=owner.sessionToken,tm=member.sessionToken,tx=outsider.sessionToken,ta=applicant.sessionToken;
  const group=(await req('/groups','POST',{name:'Private circle '+randomUUID(),city:'New York',description:'A public introduction',rules:'Secret group rule'},to)).data,id=group.id;
  await req(`/groups/${id}/membership`,'PUT',{},tm);
+ const memberDirectory=async()=>{const result=await req(`/groups/${id}/members`,'GET',undefined,tm);assert.equal(result.status,200);return result.data;};
+ const memberCount=async()=>(await req('/bootstrap','GET',undefined,tm)).data.groups.find(g=>g.id===id).members;
+ let visible=await memberDirectory();assert.ok(visible.people.some(p=>p.id===owner.userId&&p.role==='owner'));assert.equal(Number(await memberCount()),visible.people.length);assert.equal(visible.total,visible.people.length);
+ await req(`/people/${owner.userId}/block`,'PUT',{},tm);visible=await memberDirectory();assert.ok(!visible.people.some(p=>p.id===owner.userId));assert.equal(Number(await memberCount()),visible.people.length);
+ await req(`/people/${owner.userId}/block`,'DELETE',{},tm);visible=await memberDirectory();assert.ok(visible.people.some(p=>p.id===owner.userId));assert.equal(Number(await memberCount()),visible.people.length);
+ assert.equal((await req(`/groups/${id}/members?page=0`,'GET',undefined,tm)).status,422);
  const event=(await req('/events','POST',{groupId:id,title:'A public event title',location:'Secret exact meeting place',description:'Secret detailed agenda',startAt:new Date(Date.now()+86400000).toISOString(),endAt:new Date(Date.now()+93600000).toISOString(),timeZone:'America/New_York',capacity:10},to)).data,eid=event.id;
  assert.equal((await req(`/events/${eid}/registration`,'PUT',{guests:0},tx)).status,200);
  for(let i=0;i<2;i++){const saved=(await req(`/events/${eid}/favorite`,'PUT',{},tm)).data;assert.equal(saved.events.find(e=>e.id===eid).favoriteCount,1);}

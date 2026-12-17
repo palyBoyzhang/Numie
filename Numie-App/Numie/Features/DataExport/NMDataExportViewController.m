@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMSharePresenter.h"
 #import "NMDataExportViewController.h"
 #import "NMAPIClient.h"
@@ -16,37 +17,36 @@
 @implementation NMDataExportViewController
 - (void)viewDidLoad {
     [super viewDidLoad];
-    [self buildFormWithTitle:@"Your data" close:NO];
+    [self buildFormWithTitle:NML(@"Your data") close:NO];
     self.view.accessibilityIdentifier = @"numie.native.dataExport";
     self.model = NMDataExportViewModel.new;
     [self.form
         addArrangedSubview:
-            NMLabel(@"Download a private copy of your account, activity, messages, coin records and uploaded photos.",
+            NMLabel(NML(@"Download a private copy of your account, activity, messages, coin records and uploaded photos."),
                     16, UIFontWeightSemibold)];
     [self.form
-        addArrangedSubview:NMLabel(@"Copies expire after 24 hours. Verify with your current password or an email code. "
-                                   @"Keep shared files safe; copies saved outside Numie remain until you delete them.",
+        addArrangedSubview:NMLabel(NML(@"Copies expire after 24 hours. Verify with your current password or an email code. Keep shared files safe; copies saved outside Numie remain until you delete them."),
                                    13, UIFontWeightRegular)];
-    self.password = [[NMFormField alloc] initWithLabel:@"Current password"
-                                           placeholder:@"Current password"
+    self.password = [[NMFormField alloc] initWithLabel:NML(@"Current password")
+                                           placeholder:NML(@"Current password")
                                               password:YES];
     self.password.input.accessibilityIdentifier = @"numie.export.password";
     [self.form addArrangedSubview:self.password];
     __weak typeof(self) w = self;
-    self.request = [NMButton button:@"Get verification code"
+    self.request = [NMButton button:NML(@"Get verification code")
                              symbol:@"envelope"
                              action:^{
                                  [w.view endEditing:YES];
                                  [w.model requestCode];
                              }];
     [self.form addArrangedSubview:self.request];
-    self.code = [[NMFormField alloc] initWithLabel:@"Verification code"
-                                       placeholder:@"Six-digit code (optional)"
+    self.code = [[NMFormField alloc] initWithLabel:NML(@"Verification code")
+                                       placeholder:NML(@"Six-digit code (optional)")
                                           password:NO];
     self.code.input.keyboardType = UIKeyboardTypeNumberPad;
     self.code.maximumLength = 6;
     [self.form addArrangedSubview:self.code];
-    self.create = [NMButton button:@"Create export"
+    self.create = [NMButton button:NML(@"Create export")
                             symbol:@"archivebox"
                             action:^{
                                 [w.view endEditing:YES];
@@ -58,17 +58,20 @@
                                                  }];
                             }];
     self.create.gradient = YES;
+    self.create.enabled = NO;
+    self.password.onChange=^(NSString *value){[w updateProofControls];};
+    self.code.onChange=^(NSString *value){[w updateProofControls];};
     [self.form addArrangedSubview:self.create];
     self.status = NMLabel(@"", 13, UIFontWeightRegular);
     self.status.accessibilityIdentifier = @"numie.export.status";
     [self.form addArrangedSubview:self.status];
-    self.refresh = [NMButton button:@"Refresh status"
+    self.refresh = [NMButton button:NML(@"Refresh status")
                              symbol:@"arrow.clockwise"
                              action:^{
                                  [w.model refresh];
                              }];
     [self.form addArrangedSubview:self.refresh];
-    self.support=[NMButton button:@"Contact support" symbol:@"envelope" action:^{[UIApplication.sharedApplication openURL:[NSURL URLWithString:@"mailto:numieSupport@gmail.com"] options:@{} completionHandler:nil];}];self.support.hidden=YES;[self.form addArrangedSubview:self.support];
+    self.support=[NMButton button:NML(@"Contact support") symbol:@"envelope" action:^{[UIApplication.sharedApplication openURL:[NSURL URLWithString:@"mailto:numieSupport@gmail.com"] options:@{} completionHandler:nil];}];self.support.hidden=YES;[self.form addArrangedSubview:self.support];
     self.jobs = NMStack(UILayoutConstraintAxisVertical, 16);
     [self.form addArrangedSubview:self.jobs];
     self.model.onChange = ^{
@@ -79,6 +82,12 @@
 - (void)clearProof {
     self.password.input.text = @"";
     self.code.input.text = @"";
+    [self updateProofControls];
+}
+- (void)updateProofControls {
+ BOOL busy=self.model.working||self.downloading;
+ self.create.enabled=!busy&&[self.model canVerifyWithPassword:self.password.input.text code:self.code.input.text];
+ self.password.input.enabled=!busy;self.code.input.enabled=!busy;
 }
 - (void)render {
     BOOL busy = self.model.working || self.downloading;
@@ -87,26 +96,26 @@
     self.request.hidden=!self.model.emailCodeAvailable;
     self.code.hidden=!self.model.emailCodeAvailable;
     self.support.hidden=self.model.hasPassword||self.model.emailCodeAvailable;
-    self.create.enabled = !busy&&(self.model.hasPassword||self.model.emailCodeAvailable);
+    [self updateProofControls];
     self.refresh.enabled = !busy;
     self.request.enabled = !busy;
     self.status.text = self.model.error.localizedDescription
-                           ?: busy ? @"Working…"
-                                   : @"Refresh to check a copy that is being prepared.";
+                           ?: busy ? NML(@"Working…")
+                                   : NML(@"Refresh to check a copy that is being prepared.");
     for (UIView *v in self.jobs.arrangedSubviews) {
         [self.jobs removeArrangedSubview:v];
         [v removeFromSuperview];
     }
     if (!self.model.jobs.count)
-        [self.jobs addArrangedSubview:NMLabel(@"No export copies yet.", 14, UIFontWeightRegular)];
+        [self.jobs addArrangedSubview:NMLabel(NML(@"No export copies yet."), 14, UIFontWeightRegular)];
     __weak typeof(self) w = self;
     NSDictionary *names = @{
-        @"queued" : @"Waiting to prepare",
-        @"processing" : @"Preparing your copy…",
-        @"ready" : @"Ready to share",
-        @"failed" : @"Could not prepare copy",
-        @"expired" : @"Expired",
-        @"cancelled" : @"Revoked"
+        @"queued" : NML(@"Waiting to prepare"),
+        @"processing" : NML(@"Preparing your copy…"),
+        @"ready" : NML(@"Ready to share"),
+        @"failed" : NML(@"Could not prepare copy"),
+        @"expired" : NML(@"Expired"),
+        @"cancelled" : NML(@"Revoked")
     };
     for (NSDictionary *j in self.model.jobs) {
         NSString *identifier = j[@"id"], *state = j[@"status"];
@@ -114,20 +123,20 @@
         NSDate *expires = [NSDate dateWithTimeIntervalSince1970:[j[@"expiresAt"] doubleValue] / 1000];
         NSDateFormatter *formatter = NSDateFormatter.new;
         formatter.locale = [NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];
-        formatter.dateFormat = @"MMM d, yyyy HH:mm";
+        formatter.locale=NMAppLocale();formatter.dateFormat=[NSDateFormatter dateFormatFromTemplate:@"yyyyMMMdHm" options:0 locale:NMAppLocale()];
         NSString *expiry = [formatter stringFromDate:expires];
         NSString *detail =
-            [NSString stringWithFormat:@"Expires %@ · %@ records · %@ photos", expiry, j[@"records"], j[@"mediaCount"]];
+            [NSString stringWithFormat:NML(@"Expires %@ · %@ records · %@ photos"), expiry, j[@"records"], j[@"mediaCount"]];
         [self.jobs addArrangedSubview:NMLabel(detail, 12, UIFontWeightRegular)];
         if ([j[@"missingCount"] integerValue] > 0)
             [self.jobs
                 addArrangedSubview:NMLabel(
-                                       @"Some original photos are no longer available. The export lists missing files.",
+                                       NML(@"Some original photos are no longer available. The export lists missing files."),
                                        13, UIFontWeightRegular)];
         if ([j[@"error"] length])
             [self.jobs addArrangedSubview:NMLabel(j[@"error"], 13, UIFontWeightRegular)];
         if ([state isEqual:@"ready"]) {
-            NMButton *share = [NMButton button:@"Verify and share copy"
+            NMButton *share = [NMButton button:NML(@"Verify and share copy")
                                         symbol:@"square.and.arrow.up"
                                         action:^{
                                             [w share:identifier];
@@ -136,18 +145,17 @@
             [self.jobs addArrangedSubview:share];
         }
         if ([@[ @"ready", @"queued", @"processing" ] containsObject:state]) {
-            NMButton *revoke = [NMButton button:@"Delete export copy"
+            NMButton *revoke = [NMButton button:NML(@"Delete export copy")
                                          symbol:@"trash"
                                          action:^{
                                              UIAlertController *a = [UIAlertController
-                                                 alertControllerWithTitle:@"Delete this copy?"
-                                                                  message:@"The download will stop being available. "
-                                                                          @"Your account data stays in Numie."
+                                                 alertControllerWithTitle:NML(@"Delete this copy?")
+                                                                  message:NML(@"The download will stop being available. Your account data stays in Numie.")
                                                            preferredStyle:UIAlertControllerStyleAlert];
-                                             [a addAction:[UIAlertAction actionWithTitle:@"Cancel"
+                                             [a addAction:[UIAlertAction actionWithTitle:NML(@"Cancel")
                                                                                    style:UIAlertActionStyleCancel
                                                                                  handler:nil]];
-                                             [a addAction:[UIAlertAction actionWithTitle:@"Delete copy"
+                                             [a addAction:[UIAlertAction actionWithTitle:NML(@"Delete copy")
                                                                                    style:UIAlertActionStyleDestructive
                                                                                  handler:^(UIAlertAction *x) {
                                                                                      [w.model revoke:identifier];

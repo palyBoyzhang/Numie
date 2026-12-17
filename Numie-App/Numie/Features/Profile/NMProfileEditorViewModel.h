@@ -14,6 +14,8 @@ NS_ASSUME_NONNULL_BEGIN
 @end
 @interface NMProfileSettingsViewModel : NMSnapshotViewModel
 @property(nonatomic, readonly) BOOL savingPreference;
+@property(nonatomic, readonly) NSDictionary *settings;
+- (BOOL)isSavingPreference:(NSString *)key;
 - (void)setPreference:(NSString *)key value:(BOOL)value completion:(NMRepositoryCompletion)completion;
 @end
 NS_ASSUME_NONNULL_END

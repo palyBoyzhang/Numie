@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMAPIClient.h"
 #import <Security/Security.h>
 #import "NMAppCoordinator.h"
@@ -40,7 +41,6 @@
     query[(__bridge id)kSecValueData] = [token dataUsingEncoding:NSUTF8StringEncoding];
     query[(__bridge id)kSecAttrAccessible] = (__bridge id)kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly;
     OSStatus status = SecItemAdd((__bridge CFDictionaryRef)query, NULL);
-    if (status != errSecSuccess) NSLog(@"Keychain session write failed (%d)", (int)status);
     return status == errSecSuccess;
 }
 + (NSURLSession *)session {
@@ -60,7 +60,7 @@
     NSURL *baseURL = [NSURL URLWithString:base ?: @""];
     NSURL *url = [NSURL URLWithString:[(base ?: @"") stringByAppendingString:path]];
     BOOL valid = [path hasPrefix:@"/api/v1/"] && ![path containsString:@".."] && [@[@"GET",@"POST",@"PATCH",@"PUT",@"DELETE"] containsObject:method] && baseURL.host.length && [url.host isEqual:baseURL.host];
-    if (!valid) { completion(nil,0,@"The API server is not configured."); return nil; }
+    if (!valid) { completion(nil,0,NML(@"The API server is not configured.")); return nil; }
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
     request.HTTPMethod = method;
     [request setValue:@"application/json" forHTTPHeaderField:@"Content-Type"];
@@ -72,21 +72,21 @@
         NSInteger status = [(NSHTTPURLResponse *)response statusCode];
         id json = data ? [NSJSONSerialization JSONObjectWithData:data options:0 error:nil] : nil;
         NSMutableDictionary *result = [json isKindOfClass:NSDictionary.class] ? [json mutableCopy] : nil;
-        NSString *failure = error ? @"Unable to reach the server. Please try again." : nil;
-        if (!error && !result) failure = @"The server returned an invalid response.";
+        NSString *failure = error ? NML(@"Unable to reach the server. Please try again.") : nil;
+        if (!error && !result) failure = NML(@"The server returned an invalid response.");
         BOOL sessionChanged = ![(token ?: @"") isEqual:([self token] ?: @"")];
-        if (sessionChanged && ![path hasPrefix:@"/api/v1/auth/"]) { dispatch_async(dispatch_get_main_queue(), ^{completion(nil,409,@"Your account changed. Please try again.");}); return; }
+        if (sessionChanged && ![path hasPrefix:@"/api/v1/auth/"]) { dispatch_async(dispatch_get_main_queue(), ^{completion(nil,409,NML(@"Your account changed. Please try again."));}); return; }
         BOOL expired=(status == 401 && ![path hasPrefix:@"/api/v1/auth/"]) || ([path isEqual:@"/api/v1/bootstrap"] && result && ![result[@"authenticated"] boolValue]);
         if(expired){[self clearSession];if(token.length)dispatch_async(dispatch_get_main_queue(),^{[NSNotificationCenter.defaultCenter postNotificationName:NMSessionExpired object:nil];});}
         NSString *newToken = result[@"sessionToken"];
         if ([newToken isKindOfClass:NSString.class] && newToken.length) {
-            if (![self storeToken:newToken]) failure = @"Unable to save your secure session.";
+            if (![self storeToken:newToken]) failure = NML(@"Unable to save your secure session.");
             [result removeObjectForKey:@"sessionToken"]; // Credentials are retained only by the native Keychain transport.
         }
         if ([path isEqual:@"/api/v1/auth/logout"] && status >= 200 && status < 300 && [(token?:@"")isEqual:([self token]?:@"")]) [self clearSession];
         NSString *responseIdentity=[self token]?:@"";
         dispatch_async(dispatch_get_main_queue(), ^{
-            if(![responseIdentity isEqual:([self token]?:@"")]){completion(nil,409,@"Your account changed. Please try again.");return;}
+            if(![responseIdentity isEqual:([self token]?:@"")]){completion(nil,409,NML(@"Your account changed. Please try again."));return;}
             if(status==403 && [result[@"code"]isEqual:@"PROFILE_COMPLETION_REQUIRED"])
                 [NSNotificationCenter.defaultCenter postNotificationName:NMProfileCompletionRequired object:nil];
             completion(result,status,failure);
@@ -111,7 +111,7 @@
 }
 + (NSURLSessionDownloadTask *)downloadExport:(NSString *)identifier access:(NSString *)access completion:(void (^)(NSURL *, NSString *))completion {
     NSURL *base=[NSURL URLWithString:self.baseURLString];
-    if (![[NSUUID alloc] initWithUUIDString:identifier] || access.length!=64 || !base.host.length) {completion(nil,@"Verify your identity again."); return nil;}
+    if (![[NSUUID alloc] initWithUUIDString:identifier] || access.length!=64 || !base.host.length) {completion(nil,NML(@"Verify your identity again.")); return nil;}
     NSString *identity=self.token?:@"";
     NSURL *url=[NSURL URLWithString:[NSString stringWithFormat:@"%@/api/v1/me/exports/%@/file",self.baseURLString,identifier]];
     NSMutableURLRequest *request=[NSMutableURLRequest requestWithURL:url];
@@ -122,17 +122,17 @@
     NSURLSession *session=[NSURLSession sessionWithConfiguration:config delegate:NMExportDownloadDelegate.new delegateQueue:nil];
     NSURLSessionDownloadTask *task=[session downloadTaskWithRequest:request completionHandler:^(NSURL *temporary,NSURLResponse *response,NSError *error){
         NSHTTPURLResponse *http=(id)response;NSURL *file=nil;NSString *failure=nil;
-        if(error) failure=@"Unable to download your data. Please try again.";
-        else if(![identity isEqual:(self.token?:@"")])failure=@"Your account changed. Please try again.";
-        else if(http.statusCode==401){[self clearSession];failure=@"Please log in again.";dispatch_async(dispatch_get_main_queue(),^{[NSNotificationCenter.defaultCenter postNotificationName:NMSessionExpired object:nil];});}
-        else if(http.statusCode!=200)failure=http.statusCode==403?@"Verify your identity again to download this export.":@"This export is unavailable. Refresh its status.";
-        else if(![response.MIMEType isEqual:@"application/zip"])failure=@"The server returned an invalid file.";
+        if(error) failure=NML(@"Unable to download your data. Please try again.");
+        else if(![identity isEqual:(self.token?:@"")])failure=NML(@"Your account changed. Please try again.");
+        else if(http.statusCode==401){[self clearSession];failure=NML(@"Please log in again.");dispatch_async(dispatch_get_main_queue(),^{[NSNotificationCenter.defaultCenter postNotificationName:NMSessionExpired object:nil];});}
+        else if(http.statusCode!=200)failure=http.statusCode==403?NML(@"Verify your identity again to download this export."):NML(@"This export is unavailable. Refresh its status.");
+        else if(![response.MIMEType isEqual:@"application/zip"])failure=NML(@"The server returned an invalid file.");
         if(!failure){
             NSData *bytes=[NSData dataWithContentsOfURL:temporary options:NSDataReadingMappedIfSafe error:nil];
             unsigned char digest[CC_SHA256_DIGEST_LENGTH];CC_SHA256(bytes.bytes,(CC_LONG)bytes.length,digest);NSMutableString *hex=NSMutableString.new;
             for(int i=0;i<CC_SHA256_DIGEST_LENGTH;i++)[hex appendFormat:@"%02x",digest[i]];
             NSString *expected=[http valueForHTTPHeaderField:@"X-Numie-Sha256"];
-            if(!bytes.length||bytes.length>320*1024*1024||![hex isEqual:expected])failure=@"The file could not be verified. Please try again.";
+            if(!bytes.length||bytes.length>320*1024*1024||![hex isEqual:expected])failure=NML(@"The file could not be verified. Please try again.");
             else {
                 NSURL *directory=[NSURL fileURLWithPath:[NSTemporaryDirectory() stringByAppendingPathComponent:[@"Numie-export-" stringByAppendingString:NSUUID.UUID.UUIDString]] isDirectory:YES];
                 NSFileManager *fm=NSFileManager.defaultManager;NSError *e=nil;
@@ -140,12 +140,12 @@
                 file=[directory URLByAppendingPathComponent:@"Numie-personal-data.zip"];
                 if(!e)[fm moveItemAtURL:temporary toURL:file error:&e];
                 if(!e)[fm setAttributes:@{NSFileProtectionKey:NSFileProtectionComplete} ofItemAtPath:file.path error:&e];
-                if(e){[fm removeItemAtURL:directory error:nil];file=nil;failure=@"Unable to save the export file.";}
+                if(e){[fm removeItemAtURL:directory error:nil];file=nil;failure=NML(@"Unable to save the export file.");}
             }
         }
         [session finishTasksAndInvalidate];
         dispatch_async(dispatch_get_main_queue(),^{
-            if(![identity isEqual:(self.token?:@"")]){if(file)[NSFileManager.defaultManager removeItemAtURL:file.URLByDeletingLastPathComponent error:nil];completion(nil,@"Your account changed. Please try again.");return;}
+            if(![identity isEqual:(self.token?:@"")]){if(file)[NSFileManager.defaultManager removeItemAtURL:file.URLByDeletingLastPathComponent error:nil];completion(nil,NML(@"Your account changed. Please try again."));return;}
             completion(file,failure);
         });
     }];[task resume];return task;

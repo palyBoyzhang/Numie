@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMContentViewModels.h"
 #import "NMAppStore.h"
 NSString *NMContentPhotoPath(NSDictionary *p) {
@@ -106,7 +107,7 @@ NSString *NMContentPhotoPath(NSDictionary *p) {
                  }];
 }
 - (void)postPhoto:(NSString *)url caption:(NSString *)caption completion:(void (^)(BOOL))c {
-    if(!self.canAddPhotos){self.error=[NSError errorWithDomain:@"Numie.Content" code:403 userInfo:@{NSLocalizedDescriptionKey:@"Photo uploads are not available for this event."}];[self changed];c(NO);return;}
+    if(!self.canAddPhotos){self.error=[NSError errorWithDomain:@"Numie.Content" code:403 userInfo:@{NSLocalizedDescriptionKey:NML(@"Photo uploads are not available for this event.")}];[self changed];c(NO);return;}
     if (self.working)
         return;
     self.working = YES;

@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMDesign.h"
 #import "NMAppCoordinator.h"
 #import "NMAppStore.h"
@@ -25,20 +26,20 @@ void NMLogOutFromViewController(UIViewController *source) {
 @end
 @implementation NMAccessGateController
 - (void)viewDidLoad {
-    [super viewDidLoad];[self buildFormWithTitle:self.underage?@"Account access":@"Numie" close:NO];
+    [super viewDidLoad];[self buildFormWithTitle:self.underage?NML(@"Account access"):@"Numie" close:NO];
     self.view.accessibilityIdentifier=self.underage?@"numie.native.ageRestricted":@"numie.native.sessionCheck";
-    for(UIView *v in self.toolbar.subviews)if([v.accessibilityLabel isEqual:@"Back"])v.hidden=YES;
+    for(UIView *v in self.toolbar.subviews)if([v.accessibilityLabel isEqual:NML(@"Back")])v.hidden=YES;
     __weak typeof(self) w=self;
     self.state=NMPageStateView.new;[self.form addArrangedSubview:self.state];
     if(self.underage){
-        [self.form addArrangedSubview:NMLabel(@"Numie is for adults",27,UIFontWeightBold)];
-        [self.state showMessage:@"You must be at least 18 to use Numie. If your birthday is incorrect, contact support to have it reviewed." retry:nil];
-        [self.form addArrangedSubview:[NMButton button:@"Contact support" symbol:@"envelope" action:^{[UIApplication.sharedApplication openURL:[NSURL URLWithString:@"mailto:numieSupport@gmail.com"] options:@{} completionHandler:nil];}]];
-        [self.form addArrangedSubview:[NMButton button:@"Privacy Policy" symbol:nil action:^{[NMRouter openRoute:@"legal" parameters:@{@"document":@"privacy"} from:w modal:NO];}]];
-        [self.form addArrangedSubview:[NMButton button:@"Delete account" symbol:nil action:^{[NMRouter openRoute:@"accountSecurity" parameters:@{@"mode":@"delete"} from:w modal:NO];}]];
-        [self.form addArrangedSubview:[NMButton button:@"Check again" symbol:@"arrow.clockwise" action:^{if(w.retry)w.retry();}]];
+        [self.form addArrangedSubview:NMLabel(NML(@"Numie is for adults"),27,UIFontWeightBold)];
+        [self.state showMessage:NML(@"You must be at least 18 to use Numie. If your birthday is incorrect, contact support to have it reviewed.") retry:nil];
+        [self.form addArrangedSubview:[NMButton button:NML(@"Contact support") symbol:@"envelope" action:^{[UIApplication.sharedApplication openURL:[NSURL URLWithString:@"mailto:numieSupport@gmail.com"] options:@{} completionHandler:nil];}]];
+        [self.form addArrangedSubview:[NMButton button:NML(@"Privacy Policy") symbol:nil action:^{[NMRouter openRoute:@"legal" parameters:@{@"document":@"privacy"} from:w modal:NO];}]];
+        [self.form addArrangedSubview:[NMButton button:NML(@"Delete account") symbol:nil action:^{[NMRouter openRoute:@"accountSecurity" parameters:@{@"mode":@"delete"} from:w modal:NO];}]];
+        [self.form addArrangedSubview:[NMButton button:NML(@"Check again") symbol:@"arrow.clockwise" action:^{if(w.retry)w.retry();}]];
     }else [self.state showLoading];
-    [self.footer addArrangedSubview:[NMButton button:@"Log out" symbol:nil action:^{NMLogOutFromViewController(w);}]];
+    [self.footer addArrangedSubview:[NMButton button:NML(@"Log out") symbol:nil action:^{NMLogOutFromViewController(w);}]];
 }
 - (void)showError:(NSString *)message {
     __weak typeof(self) w=self;[self.state showMessage:message retry:^{if(w.retry)w.retry();}];
@@ -56,9 +57,22 @@ void NMLogOutFromViewController(UIViewController *source) {
         [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(sessionExpired) name:NMSessionExpired object:nil];
         [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(profileRequired) name:NMProfileCompletionRequired object:nil];
         [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(stateChanged:) name:NMAppStateDidChange object:NMAppStore.shared];
+        [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(languageChanged) name:NMLanguageDidChangeNotification object:nil];
     }return self;
 }
 - (void)dealloc {[NSNotificationCenter.defaultCenter removeObserver:self];}
+- (void)languageChanged {
+    UIWindow *window = self.window;
+    [window endEditing:YES];
+    NSUInteger selected = [window.rootViewController isKindOfClass:NMTabBarController.class] ? ((NMTabBarController *)window.rootViewController).selectedIndex : 0;
+    [self setMain:[NMAPIClient hasSession] animated:YES];
+    if ([window.rootViewController isKindOfClass:NMTabBarController.class]) {
+        NMTabBarController *tabs = (id)window.rootViewController;
+        [tabs loadViewIfNeeded]; tabs.selectedIndex = selected;
+        UINavigationController *navigation = tabs.viewControllers[tabs.selectedIndex];
+        [navigation pushViewController:[NMRouter controllerForRoute:@"settings" parameters:@{}] animated:NO];
+    }
+}
 - (void)startWithMain:(BOOL)main {if(main&&[NMAPIClient hasSession])[self checkSession];else[self setMain:main animated:NO];}
 - (void)rootRequested:(NSNotification *)note {
     BOOL main=[note.userInfo[@"main"]boolValue];

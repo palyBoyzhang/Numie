@@ -49,7 +49,6 @@ NSDate *NMISODate(id v) {
         _groupID = NMInteger(j[@"groupId"]);
         _capacity = NMInteger(j[@"capacity"]);
         _waitlistCount = NMInteger(j[@"waitlistCount"]);
-        _priceCoins = NMInteger(j[@"priceCoins"] ?: j[@"price"]);
         _eventDescription = NMString(j[@"description"]);
         _category = NMString(j[@"category"]);
         _timeZone = NMString(j[@"timeZone"]);
@@ -69,6 +68,7 @@ NSDate *NMISODate(id v) {
 @implementation NMGroup
 - (instancetype)initWithJSON:(NSDictionary *)j {
     if ((self = [super init])) {
+        NSMutableDictionary *features=[@{@"messageBoard":@YES,@"photoAlbums":@YES,@"mailingList":@YES,@"memberIntroductions":@YES} mutableCopy];[features addEntriesFromDictionary:NMDictionary(j[@"features"])];_features=features.copy;
         _privateGroup = [j[@"private"] boolValue];
         _requirePhoto = [j[@"requirePhoto"] boolValue];
         _contentLocked = [j[@"contentLocked"] boolValue];

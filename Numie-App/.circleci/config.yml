@@ -1,0 +1,78 @@
+version: 2.1
+
+jobs:
+  upload app store:
+    working_directory: ~/project/Numie-App
+    macos:
+      xcode: "26.6.0"
+
+    environment:
+      BUNDLE_PATH: vendor/bundle
+      FL_OUTPUT_DIR: build
+      LC_ALL: en_US.UTF-8
+      LANG: en_US.UTF-8
+
+    steps:
+      - checkout:
+          path: ~/project
+
+      - run:
+          name: Setup environment
+          command: |
+            mkdir -p "$FL_OUTPUT_DIR"
+            xcodebuild -version
+            git config --global user.email "ci@example.com"
+            git config --global user.name "CI Bot"
+            git config --list | grep user.
+
+      - restore_cache:
+          keys:
+            - v1-bundle-{{ checksum "Gemfile.lock" }}
+            - v1-bundle-
+
+      - run:
+          name: Install Ruby 3.3.6 via rbenv
+          command: |
+            # Reuse the image's tools to avoid upgrading Homebrew dependencies.
+            if ! command -v rbenv >/dev/null 2>&1 || ! rbenv install --help >/dev/null 2>&1; then
+              HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_UPGRADE=1 brew install rbenv ruby-build
+            fi
+            rbenv install 3.3.6 --skip-existing
+            rbenv rehash
+            export RBENV_ROOT="$(rbenv root)"
+            export RBENV_VERSION=3.3.6
+            export PATH="$RBENV_ROOT/shims:$PATH"
+            # BASH_ENV is also sourced by rbenv's Bash subprocesses.
+            # Only persist static exports here, never run rbenv init.
+            printf 'export RBENV_ROOT=%q\n' "$RBENV_ROOT" >> "$BASH_ENV"
+            printf '%s\n' 'export RBENV_VERSION=3.3.6' 'export PATH="$RBENV_ROOT/shims:$PATH"' >> "$BASH_ENV"
+            ruby -v
+
+      - run:
+          name: Install Bundler & Gems
+          command: |
+            gem install bundler -v 2.7.2
+            bundle config set path vendor/bundle
+            bundle install
+
+      - save_cache:
+          paths:
+            - vendor/bundle
+          key: v1-bundle-{{ checksum "Gemfile.lock" }}
+
+      - run:
+          name: Archive and upload to App Store Connect (native Xcode project)
+          command: bundle exec fastlane release
+
+      - store_artifacts:
+          path: build/logs
+
+workflows:
+  version: 2
+  ios app store:
+    jobs:
+      - upload app store:
+          filters:
+            branches:
+              only:
+                - main

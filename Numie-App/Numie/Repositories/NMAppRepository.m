@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMAppRepository.h"
 #import "NMAPIClient.h"
 #import "NMAppStore.h"
@@ -8,7 +9,7 @@ static NSError *NMResponseError(NSDictionary *result, NSInteger status, NSString
     return [NSError
         errorWithDomain:@"Numie.API"
                    code:status
-               userInfo:@{NSLocalizedDescriptionKey : text.length ? text : @"Something went wrong. Please try again."}];
+               userInfo:@{NSLocalizedDescriptionKey : text.length ? text : NML(@"Something went wrong. Please try again.")}];
 }
 @interface NMAppRepository ()
 @property(nonatomic, copy) NSString *flightIdentity;
@@ -54,7 +55,7 @@ static NSError *NMResponseError(NSDictionary *result, NSInteger status, NSString
                  error = [NSError
                      errorWithDomain:@"Numie.API"
                                 code:409
-                            userInfo:@{NSLocalizedDescriptionKey : @"Your account changed. Please try again."}];
+                            userInfo:@{NSLocalizedDescriptionKey : NML(@"Your account changed. Please try again.")}];
              if (!error)
                  [NMAppStore.shared acceptServerSnapshot:result requestedAtVersion:version];
              if (self.callbacks == callbacks)

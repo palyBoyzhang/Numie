@@ -8,6 +8,12 @@ async function flow(mysql=false){let app,tunnel;const uploads=await mkdtemp(join
  const g=(await api('/groups','POST',{name:'Group '+randomUUID(),city:'Shanghai',description:'Good company',coverURL:cover},owner)).data.id;
  const membership=`/groups/${g}/membership`,manage=`/groups/${g}/manage`,action=(id,kind)=>`/groups/${g}/members/${id}/${kind}`;
  await api(membership,'PUT',{},next);await api(membership,'PUT',{},member);
+ // Management retains administrative entries while respecting public-profile visibility.
+ let directory=(await api(manage,'GET',undefined,owner)).data;assert.equal(directory.people.find(p=>p.id===member.userId).profileAvailable,true);
+ await api(`/people/${member.userId}/block`,'PUT',{},owner);directory=(await api(manage,'GET',undefined,owner)).data;assert.equal(directory.people.find(p=>p.id===member.userId).profileAvailable,false);assert.equal((await api(`/people/${member.userId}/profile`,'GET',undefined,owner)).status,404);
+ await api(`/people/${member.userId}/block`,'DELETE',{},owner);assert.equal((await api(`/people/${member.userId}/profile`,'GET',undefined,owner)).status,200);
+ await api('/me/settings','PATCH',{privateProfile:true},member);directory=(await api(manage,'GET',undefined,owner)).data;assert.equal(directory.people.find(p=>p.id===member.userId).profileAvailable,false);
+ await api('/me/settings','PATCH',{privateProfile:false},member);
  assert.equal((await api(manage)).status,401);assert.equal((await api(manage,'GET',undefined,other)).status,403);assert.equal((await api(manage+'?q=New','GET',undefined,owner)).data.total,1);assert.equal((await api(action(owner.userId,'ban'),'POST',{},owner)).status,409);assert.equal((await api(action(member.userId,'remove'),'POST',{},other)).status,403);
  for(let i=0;i<2;i++)assert.equal((await api(action(member.userId,'remove'),'POST',{reason:'Membership review'},owner)).status,200);assert.equal((await api(membership,'PUT',{},member)).status,200);
  const e=(await api('/events','POST',{groupId:g,title:'Group reading',localStart:'2027-05-10T14:00',localEnd:'2027-05-10T16:00',timeZone:'Asia/Shanghai',location:'Library',description:'Bring a book',capacity:1,coverURL:cover},owner)).data.id;const reg=`/events/${e}/registration`;await api(reg,'PUT',{guests:0},member);const ticket=(await api(reg,'GET',undefined,member)).data.ticket.ticket_id;await api(`/events/${e}/waitlist`,'PUT',{guests:0},next);

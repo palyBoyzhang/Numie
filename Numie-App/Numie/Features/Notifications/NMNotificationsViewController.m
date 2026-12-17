@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMContentScrollView.h"
 #import "NMActionSheet.h"
 #import "NMNotificationsViewController.h"
@@ -106,14 +107,14 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.view.accessibilityIdentifier = @"numie.native.notifications";
-    [self configureTitle:@"Notifications" close:NO];
+    [self configureTitle:NML(@"Notifications") close:NO];
     __weak typeof(self) weakSelf = self;
     NMButton *options = [NMButton button:@""
                                   symbol:@"ellipsis"
                                   action:^{
                                       [weakSelf showOptions];
                                   }];
-    options.accessibilityLabel = @"Notification options";
+    options.accessibilityLabel = NML(@"Notification options");
     [self.toolbarActions addArrangedSubview:options];
     self.table = [[NMContentTableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
     self.table.dataSource = self;
@@ -154,12 +155,12 @@
     [calendar.widthAnchor constraintEqualToConstant:40].active = YES;
     [calendar.heightAnchor constraintEqualToConstant:44].active = YES;
     UIStackView *copy = NMStack(UILayoutConstraintAxisVertical, 7);
-    [copy addArrangedSubview:NMLabel(@"Start creating amazing events", 15, UIFontWeightSemibold)];
-    UILabel *hint = NMLabel(@"Turn your passions into events that inspire.\nStart your group and make an impact now.",
+    [copy addArrangedSubview:NMLabel(NML(@"Start creating amazing events"), 15, UIFontWeightSemibold)];
+    UILabel *hint = NMLabel(NML(@"Turn your passions into events that inspire.\nStart your group and make an impact now."),
                             12, UIFontWeightRegular);
     hint.textColor = NMColor(0x796c6d);
     [copy addArrangedSubview:hint];
-    NMButton *start = [NMButton button:@"Start now"
+    NMButton *start = [NMButton button:NML(@"Start now")
                                 symbol:nil
                                 action:^{
                                     [NMRouter openRoute:@"createGroup" parameters:@{} from:weakSelf modal:NO];
@@ -203,7 +204,7 @@
     }];
 }
 - (void)render {
-    NSInteger unread=NMAppRepository.shared.current.unread;self.toolbarActions.arrangedSubviews.firstObject.accessibilityValue=unread?[NSString stringWithFormat:@"%ld unread notifications",(long)unread]:@"All read";
+    NSInteger unread=NMAppRepository.shared.current.unread;self.toolbarActions.arrangedSubviews.firstObject.accessibilityValue=unread?[NSString stringWithFormat:NML(@"%ld unread notifications"),(long)unread]:NML(@"All read");
     [self.table reloadData];
     if (!self.model.loading)
         [self.table.refreshControl endRefreshing];
@@ -222,7 +223,7 @@
                                }];
         } else
             [self.status
-                showMessage:@"You're all caught up.\nUpdates about your groups, events and friends will appear here."
+                showMessage:NML(@"You're all caught up.\nUpdates about your groups, events and friends will appear here.")
                       retry:nil];
         self.table.tableFooterView = self.status;
     } else {
@@ -236,10 +237,10 @@
 - (void)showOptions {
     __weak typeof(self) w=self;
     BOOL unread=NMAppRepository.shared.current.unread>0,busy=self.model.working||self.model.loading;
-    NMActionSheetAction *read=[NMActionSheetAction action:unread?@"Mark all read":@"All read" detail:unread?@"Clear your unread notification badges.":@"You’re all caught up." symbol:@"checkmark.circle" handler:^{if(w.view.window)[w.model markAllRead];}];
+    NMActionSheetAction *read=[NMActionSheetAction action:unread?NML(@"Mark all read"):NML(@"All read") detail:unread?NML(@"Clear your unread notification badges."):NML(@"You’re all caught up.") symbol:@"checkmark.circle" handler:^{if(w.view.window)[w.model markAllRead];}];
     read.enabled=unread&&!busy;read.primary=read.enabled;
-    NMActionSheetAction *refresh=[NMActionSheetAction action:@"Refresh" detail:busy?@"Your notifications are updating…":@"Check for your latest updates." symbol:@"arrow.clockwise" handler:^{if(w.view.window)[w refresh];}];refresh.enabled=!busy;
-    [NMActionSheet presentFrom:self title:@"Notification options" subtitle:@"Keep up with your people and plans." actions:@[read,refresh] identifier:@"numie.notifications.optionsSheet"];
+    NMActionSheetAction *refresh=[NMActionSheetAction action:NML(@"Refresh") detail:busy?NML(@"Your notifications are updating…"):NML(@"Check for your latest updates.") symbol:@"arrow.clockwise" handler:^{if(w.view.window)[w refresh];}];refresh.enabled=!busy;
+    [NMActionSheet presentFrom:self title:NML(@"Notification options") subtitle:NML(@"Keep up with your people and plans.") actions:@[read,refresh] identifier:@"numie.notifications.optionsSheet"];
 }
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
     return self.model.sections.count;

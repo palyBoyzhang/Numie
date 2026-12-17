@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMAppStore.h"
 #import "NMImageView.h"
 #import "NMProfileEditControllers.h"
@@ -14,7 +15,7 @@
 }
 - (void)viewDidLoad {
     [super viewDidLoad];
-    [self buildFormWithTitle:@"Edit profile" close:NO];
+    [self buildFormWithTitle:NML(@"Edit profile") close:NO];
     self.view.accessibilityIdentifier = @"numie.native.profileEdit";
     __weak typeof(self) weakSelf = self;
     self.model.onChange = ^{
@@ -54,7 +55,7 @@
                                 action:^{
                                     [weakSelf open:@"profilePhoto" parameters:@{} modal:YES];
                                 }];
-    photo.accessibilityLabel = @"Change profile photo";
+    photo.accessibilityLabel = NML(@"Change profile photo");
     photo.layer.cornerRadius = 43;
     photo.clipsToBounds = NO;
     [photo.widthAnchor constraintEqualToConstant:86].active = YES;
@@ -79,7 +80,7 @@
     [identity addArrangedSubview:photo];
     [identity addArrangedSubview:NMLabel(p.name, 26, UIFontWeightBold)];
     NMButton *city =
-        [NMButton button:[NSString stringWithFormat:@"%@  Change", p.city.length ? p.city : @"Location not set"]
+        [NMButton button:[NSString stringWithFormat:NML(@"%@  Change"), p.city.length ? p.city : NML(@"Location not set")]
                   symbol:@"mappin.circle"
                   action:^{
                       [weakSelf open:@"profileField" parameters:@{@"field" : @"city"} modal:NO];
@@ -89,21 +90,21 @@
     [self.form addArrangedSubview:identity];
     UIStackView *tiles = NMStack(UILayoutConstraintAxisHorizontal, 12);
     tiles.distribution = UIStackViewDistributionFillEqually;
-    NMButton *account = [NMButton button:@"Account info  ›"
+    NMButton *account = [NMButton button:NML(@"Account info  ›")
                                   symbol:@"person.badge.plus"
                                   action:^{
                                       [weakSelf open:@"profileAccount" parameters:@{} modal:YES];
                                   }];
-    account.accessibilityLabel = @"Account info";
+    account.accessibilityLabel = NML(@"Account info");
     account.backgroundColor = NMColor(0xe2edfa);
     [account setTitleColor:NMColor(0x274b71) forState:UIControlStateNormal];
     account.tintColor = NMColor(0x274b71);
-    NMButton *interests = [NMButton button:@"Interests  ›"
+    NMButton *interests = [NMButton button:NML(@"Interests  ›")
                                     symbol:@"star"
                                     action:^{
                                         [weakSelf open:@"profileInterestsEdit" parameters:@{} modal:NO];
                                     }];
-    interests.accessibilityLabel = @"Interests";
+    interests.accessibilityLabel = NML(@"Interests");
     interests.backgroundColor = NMColor(0xfff0cc);
     [interests setTitleColor:NMColor(0x6c511d) forState:UIControlStateNormal];
     for (NMButton *b in @[ account, interests ]) {
@@ -118,7 +119,7 @@
     links.clipsToBounds = YES;
     links.layer.borderWidth = 1;
     links.layer.borderColor = NMColor(0xf0e5df).CGColor;
-    NSArray *labels = @[ @"Looking to", @"Life stages", @"Bio" ], *fields = @[ @"looking", @"lifeStages", @"bio" ],
+    NSArray *labels = @[ NML(@"Looking to"), NML(@"Life stages"), NML(@"Bio") ], *fields = @[ @"looking", @"lifeStages", @"bio" ],
             *symbols = @[ @"person.2", @"leaf", @"book" ];
     for (NSUInteger i = 0; i < labels.count; i++) {
         NSString *field = fields[i];
@@ -135,8 +136,8 @@
         [links addArrangedSubview:link];
     }
     [self.form addArrangedSubview:links];
-    NSDictionary *settings = NMDictionary(NMAppStore.shared.snapshot[@"settings"]);
-    NSArray *labelsSettings = @[ @"Allow friend requests", @"Show groups on profile", @"Show interests on profile" ],
+    NSDictionary *settings = self.model.settings;
+    NSArray *labelsSettings = @[ NML(@"Allow friend requests"), NML(@"Show groups on profile"), NML(@"Show interests on profile") ],
             *keys = @[ @"allowFriendRequests", @"showGroupsOnProfile", @"showInterestsOnProfile" ],
             *defaults = @[ @YES, @NO, @YES ];
     for (NSUInteger i = 0; i < keys.count; i++) {
@@ -151,7 +152,8 @@
         UISwitch *toggle = UISwitch.new;
         toggle.on = settings[key] ? [settings[key] boolValue] : [defaults[i] boolValue];
         toggle.accessibilityLabel = labelsSettings[i];
-        toggle.enabled = !self.model.savingPreference;
+        toggle.enabled = ![self.model isSavingPreference:key];
+        [toggle setContentCompressionResistancePriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
         [toggle addAction:[UIAction actionWithHandler:^(__kindof UIAction *action) {
                     UISwitch *control = (UISwitch *)action.sender;
                     [weakSelf.model setPreference:key
@@ -167,8 +169,8 @@
         NMPin(row, box, UIEdgeInsetsMake(16, 14, 16, 14));
         [self.form addArrangedSubview:box];
         UILabel *help =
-            NMLabel(i == 0 ? @"Let people send you a friend request. Only friends can message or video call you."
-                           : @"Choose what other people can see on your profile.",
+            NMLabel(i == 0 ? NML(@"Let people send you a friend request. Only friends can message or video call you.")
+                           : NML(@"Choose what other people can see on your profile."),
                     12, UIFontWeightRegular);
         help.textColor = NMColor(0x999999);
         [self.form addArrangedSubview:help];

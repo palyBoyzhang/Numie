@@ -2,6 +2,8 @@ import {createAdminLive} from './admin-live.js';
 import {profileEligibility} from './eligibility.js';
 import {createGroupPolicy} from './group-policy.js';
 import {createGroupAccess} from './group-access.js';
+import {createGroupFeatures} from './group-features.js';
+import {createNotificationPreferences} from './notification-preferences.js';
 import {createGroupManagement} from './group-management.js';
 import {createAdmission} from './admission.js';
 import {createContent} from './content.js';
@@ -46,6 +48,8 @@ export function createAdminApi(db,media,appleSecurity,appleLifecycle) {
   const content=createAdminContent(db,audit);
   const liveCatalog=createAdminLive(db,audit);
   const groupAccess=createGroupAccess(db,{community,policy});
+  const groupFeatures=createGroupFeatures(db,{community,policy,access:groupAccess});
+  const notificationPreferences=createNotificationPreferences(db);
   const groupManagement=createGroupManagement(db,{community,media,access:groupAccess});
   const admissions=createAdmission(db,{community,availableEvent:createContent(db,{community,media,policy}).availableEvent,policy});
   const communityModeration=createAdminCommunity(db,audit);
@@ -138,15 +142,30 @@ export function createAdminApi(db,media,appleSecurity,appleLifecycle) {
         await db.withTransaction(async()=>{await db.prepare('UPDATE admin_accounts SET password_hash=? WHERE id=?').run(hash,admin.id);await db.prepare('DELETE FROM admin_sessions WHERE admin_id=?').run(admin.id);await audit(admin,'password_changed','admin',admin.id,{});});
         reply(200,{ok:true},{'set-cookie':cookie(null)});return true;
       }
-      if(path==='/media/covers'&&method==='POST'){
+      if(['/media/covers','/media/photos'].includes(path)&&method==='POST'){
        const ownerId=Number(url.searchParams.get('ownerId'));if(!Number.isSafeInteger(ownerId)||ownerId<1||!await db.prepare('SELECT id FROM users WHERE id=?').get(ownerId))fail(422,'请先选择有效的群主');
-       const result=await media.saveCover(ownerId,await readImageBody(req));await audit(admin,'cover_uploaded','user',ownerId,{});reply(200,result);return true;
+       const result=await (path==='/media/photos'?media.savePhoto(ownerId,await readImageBody(req)):media.saveCover(ownerId,await readImageBody(req)));await audit(admin,'cover_uploaded','user',ownerId,{});reply(200,result);return true;
       }
       const avatarMatch=/^\/users\/(\d+)\/avatar$/.exec(path);
       if(avatarMatch&&['POST','DELETE'].includes(method)){
         const userId=Number(avatarMatch[1]);
         const result=method==='POST'?await media.saveAvatar(userId,await readImageBody(req),info=>audit(admin,'avatar_updated','user',userId,{fileId:info.id})):await media.removeAvatar(userId,()=>audit(admin,'avatar_removed','user',userId,{}));
         reply(200,result);return true;
+      }
+      const feature=/^\/groups\/(\d+)\/(settings|entries)(?:\/(\d+))?$/.exec(path);
+      if(feature){try{const id=Number(feature[1]),actor={admin};
+       if(feature[2]==='settings'&&method==='GET'){reply(200,await groupFeatures.view(id,actor));return true;}
+       if(feature[2]==='settings'&&method==='PATCH'){const values=await body(req);await db.withTransaction(async()=>{await groupFeatures.save(id,values,actor);await audit(admin,'group_settings_updated','group',id,{fields:Object.keys(values)});});reply(200,await groupFeatures.view(id,actor));return true;}
+       if(feature[2]==='entries'&&method==='GET'){reply(200,await groupFeatures.list(id,url.searchParams.get('kind')||'board',Number(url.searchParams.get('page')||1),actor));return true;}
+       if(feature[2]==='entries'&&method==='POST'){const g=await db.prepare('SELECT owner_id FROM groups WHERE id=?').get(id);const values=await body(req);let result;await db.withTransaction(async()=>{result=await groupFeatures.post(id,values,{admin,authorId:g?.owner_id});await audit(admin,'group_content_created','group',id,{entryId:result.id,kind:values.kind});});reply(201,result);return true;}
+       if(feature[2]==='entries'&&feature[3]&&method==='PATCH'){const values=await body(req);await db.withTransaction(async()=>{await groupFeatures.moderate(id,Number(feature[3]),values,actor);await audit(admin,'group_content_moderated','group',id,{entryId:Number(feature[3]),status:values.status});});reply(200,{saved:true});return true;}
+      }catch(e){e.message=e.adminMessage||'群组设置操作失败，请检查输入。';throw e;}}
+      const pref=/^\/users\/(\d+)\/notification-preferences$/.exec(path);
+      const groupPref=/^\/users\/(\d+)\/groups\/(\d+)\/notification-preferences$/.exec(path);
+      if(groupPref&&method==='PATCH'){const userId=Number(groupPref[1]),groupId=Number(groupPref[2]);if(!await db.prepare('SELECT user_id FROM group_members WHERE group_id=? AND user_id=?').get(groupId,userId))fail(404,'用户不是该群组成员');const values=await body(req);try{await db.withTransaction(async()=>{await notificationPreferences.saveGroup(userId,groupId,values);await audit(admin,'group_notification_preferences_updated','user',userId,{groupId,values});});}catch(e){e.message='群组通知偏好参数无效';throw e;}reply(200,await notificationPreferences.view(userId));return true;}
+      if(pref){const id=Number(pref[1]);if(!await db.prepare('SELECT id FROM users WHERE id=?').get(id))fail(404,'用户不存在');
+       if(method==='GET'){reply(200,await notificationPreferences.view(id));return true;}
+       if(method==='PATCH'){const values=await body(req);try{await db.withTransaction(async()=>{await notificationPreferences.save(id,values);await audit(admin,'notification_preferences_updated','user',id,{values});});}catch(e){e.message='通知偏好参数无效';throw e;}reply(200,await notificationPreferences.view(id));return true;}
       }
       const access=/^\/groups\/(\d+)\/access$/.exec(path),accessAction=/^\/groups\/(\d+)\/(requests|invitations)\/(\d+)\/(approve|decline|invite|revoke)$/.exec(path);
       if(access||accessAction){try{
@@ -177,7 +196,7 @@ export function createAdminApi(db,media,appleSecurity,appleLifecycle) {
       }
       if(path==='/notifications'&&method==='GET'){
        const q=(url.searchParams.get('q')||'').trim().slice(0,100);const where=q?["(n.title LIKE ? OR n.body LIKE ? OR u.email LIKE ?)"]:[],args=q?['%'+q+'%','%'+q+'%','%'+q+'%']:[];
-       const result=await paged(url,'n.id,n.user_id,u.email,n.type,n.title,n.body,n.read_at,n.created_at','FROM notifications n JOIN users u ON u.id=n.user_id',where,args,'n.id DESC');reply(200,result);return true;
+       const result=await paged(url,"n.id,n.user_id,u.email,n.type,n.title,n.body,n.read_at,n.created_at,d.category,COALESCE(d.push_status,'legacy') AS push_status,COALESCE(d.email_status,'not_requested') AS email_status",'FROM notifications n JOIN users u ON u.id=n.user_id LEFT JOIN notification_delivery d ON d.notification_id=n.id',where,args,'n.id DESC');reply(200,result);return true;
       }
       if(path==='/overview'&&method==='GET'){
         const count=async(sql,...args)=>Number((await db.prepare(sql).get(...args)).value);

@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const SCHEMA_VERSION = 21;
+export const SCHEMA_VERSION = 22;
 export function mysqlConfig(env=process.env) {
   let config;
   if(env.DATABASE_URL){ const url=new URL(env.DATABASE_URL);if(url.protocol!=='mysql:')throw new Error('DATABASE_URL must use mysql://');config={host:url.hostname,port:Number(url.port||3306),user:decodeURIComponent(url.username),password:decodeURIComponent(url.password),database:decodeURIComponent(url.pathname.slice(1))}; }
@@ -87,6 +87,7 @@ export async function openDatabase(path, options={}) {
     if(migrate)await db.exec(readFileSync(new URL(pool?'./schema-live-comments.mysql.sql':'./schema-live-comments.sql',import.meta.url),'utf8'));
     if(migrate)await db.exec(readFileSync(new URL(pool?'./schema-comment-likes.mysql.sql':'./schema-comment-likes.sql',import.meta.url),'utf8'));
     if(migrate)await db.exec(readFileSync(new URL(pool?'./schema-coin-orders.mysql.sql':'./schema-coin-orders.sql',import.meta.url),'utf8'));
+    if(migrate)await db.exec(readFileSync(new URL(pool?'./schema-group-features.mysql.sql':'./schema-group-features.sql',import.meta.url),'utf8'));
     if(migrate&&pool){const [indexes]=await pool.query("SHOW INDEX FROM event_photos WHERE Key_name='event_photos_url'");if(!indexes.length)await pool.query('CREATE INDEX event_photos_url ON event_photos(url(191))');}
     const version=await db.prepare('SELECT MAX(version) AS version FROM schema_migrations').get();
     if(Number(version.version)!==SCHEMA_VERSION)throw new Error('Database migration required');

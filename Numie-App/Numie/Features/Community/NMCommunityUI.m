@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMSharePresenter.h"
 #import "NMCommunityUI.h"
 #import "NMContentSheet.h"
@@ -79,12 +80,12 @@ void NMCommunityHome(UIViewController *source) {
 }
 void NMCommunityDate(UIViewController *source, NSString *value, NSString *zone, void (^completion)(NSString *)) {
     NMContentSheet *sheet = [[NMContentSheet alloc]
-        initWithTitle:@"Date & time"
+        initWithTitle:NML(@"Date & time")
                 build:^(NMContentSheet *page) {
                     UIDatePicker *picker = UIDatePicker.new;
                     picker.datePickerMode = UIDatePickerModeDateAndTime;
                     picker.preferredDatePickerStyle = UIDatePickerStyleWheels;
-                    picker.locale = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US"];
+                    picker.locale = NMAppLocale();
                     picker.calendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
                     picker.timeZone = [NSTimeZone timeZoneWithName:zone] ?: NSTimeZone.localTimeZone;
                     NSDateFormatter *f = NSDateFormatter.new;
@@ -95,7 +96,7 @@ void NMCommunityDate(UIViewController *source, NSString *value, NSString *zone, 
                     picker.date = [f dateFromString:value] ?: [NSDate dateWithTimeIntervalSinceNow:86400];
                     [page.form addArrangedSubview:picker];
                     __weak NMContentSheet *weakPage = page;
-                    NMButton *done = [NMButton button:@"Done"
+                    NMButton *done = [NMButton button:NML(@"Done")
                                                symbol:@"checkmark"
                                                action:^{
                                                    NSString *chosen = [f stringFromDate:picker.date];

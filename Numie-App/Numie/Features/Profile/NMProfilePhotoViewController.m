@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMContentScrollView.h"
 #import "NMAccountRepository.h"
 #import "NMAppStore.h"
@@ -46,7 +47,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.view.accessibilityIdentifier = @"numie.native.profilePhoto";
-    [self configureTitle:@"Profile photo" close:YES];
+    [self configureTitle:NML(@"Profile photo") close:YES];
     self.repository = NMAccountRepository.new;
     UICollectionViewFlowLayout *layout = UICollectionViewFlowLayout.new;
     layout.minimumInteritemSpacing = 12;
@@ -95,7 +96,7 @@
     cell.layer.borderColor = NMColor(0xff8b56).CGColor;
     cell.layer.borderWidth = selected ? 2 : 0;
     cell.check.hidden = !selected;
-    cell.accessibilityLabel = [NSString stringWithFormat:@"Use profile photo %ld", (long)index];
+    cell.accessibilityLabel = [NSString stringWithFormat:NML(@"Use profile photo %ld"), (long)index];
     cell.accessibilityIdentifier = [NSString stringWithFormat:@"numie.portrait.%ld", (long)index];
     return cell;
 }
@@ -113,10 +114,10 @@
     if (header) {
         UIStackView *row = NMStack(UILayoutConstraintAxisHorizontal, 8);
         row.alignment = UIStackViewAlignmentCenter;
-        UILabel *hint = NMLabel(@"Choose your profile photo.", 13, UIFontWeightRegular);
+        UILabel *hint = NMLabel(NML(@"Choose your profile photo."), 13, UIFontWeightRegular);
         hint.textColor = NMColor(0x777777);
         [row addArrangedSubview:hint];
-        self.upload = [NMButton button:@"Upload photo"
+        self.upload = [NMButton button:NML(@"Upload photo")
                                 symbol:nil
                                 action:^{
                                     [weakSelf uploadPhoto];
@@ -127,7 +128,7 @@
         [view addSubview:row];
         NMPin(row, view, UIEdgeInsetsMake(8, 20, 0, 20));
     } else if (NMAppRepository.shared.current.profile.avatar.length) {
-        self.remove = [NMButton button:@"Remove photo"
+        self.remove = [NMButton button:NML(@"Remove photo")
                                 symbol:nil
                                 action:^{
                                     [weakSelf removePhoto];
@@ -193,7 +194,7 @@
 }
 - (void)goBack {
     if (self.working) {
-        [NMToast show:@"Please wait for your photo to finish uploading." inViewController:self];
+        [NMToast show:NML(@"Please wait for your photo to finish uploading.") inViewController:self];
         return;
     }
     [super goBack];

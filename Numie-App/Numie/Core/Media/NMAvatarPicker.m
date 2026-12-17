@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMActionSheet.h"
 #import "NMAvatarPicker.h"
 #import "NMAPIClient.h"
@@ -18,13 +19,13 @@
 - (void)startCoverIn:(UIViewController *)presenter completion:(void (^)(NSDictionary *,NSString *))completion { [self startImageIn:presenter cover:YES photo:NO completion:completion]; }
 - (void)startEventPhotoIn:(UIViewController *)presenter completion:(void (^)(NSDictionary *,NSString *))completion { [self startImageIn:presenter cover:YES photo:YES completion:completion]; }
 - (void)startImageIn:(UIViewController *)presenter cover:(BOOL)cover photo:(BOOL)photo completion:(void (^)(NSDictionary *,NSString *))completion {
-    if(self.completion||presenter.presentedViewController){completion(nil,@"Please finish the current operation first.");return;}
-    if(![NMAPIClient hasSession]){completion(nil,@"Please log in to upload a photo.");return;}
+    if(self.completion||presenter.presentedViewController){completion(nil,NML(@"Please finish the current operation first."));return;}
+    if(![NMAPIClient hasSession]){completion(nil,NML(@"Please log in to upload a photo."));return;}
     self.isCover=cover;self.isEventPhoto=photo;self.completion=completion;
     __weak typeof(self) w=self;__weak UIViewController *source=presenter;
-    NMActionSheetAction *library=[NMActionSheetAction action:@"Choose Photo" detail:@"Pick an image from your photo library." symbol:@"photo.on.rectangle" handler:^{if(source.view.window)[w showPhotosIn:source];else[w finish:@{@"cancelled":@YES} error:nil];}];library.primary=YES;
-    NMActionSheetAction *camera=[NMActionSheetAction action:@"Take Photo" detail:@"Use your camera to capture a new photo." symbol:@"camera" handler:^{if(source.view.window)[w showCameraIn:source];else[w finish:@{@"cancelled":@YES} error:nil];}];
-    [NMActionSheet presentFrom:presenter title:self.isEventPhoto?@"Event photo":self.isCover?@"Cover photo":@"Profile photo" subtitle:@"Choose how you’d like to add your photo." actions:@[library,camera] identifier:@"numie.media.sourceSheet" cancelled:^{[w finish:@{@"cancelled":@YES} error:nil];}];
+    NMActionSheetAction *library=[NMActionSheetAction action:NML(@"Choose Photo") detail:NML(@"Pick an image from your photo library.") symbol:@"photo.on.rectangle" handler:^{if(source.view.window)[w showPhotosIn:source];else[w finish:@{@"cancelled":@YES} error:nil];}];library.primary=YES;
+    NMActionSheetAction *camera=[NMActionSheetAction action:NML(@"Take Photo") detail:NML(@"Use your camera to capture a new photo.") symbol:@"camera" handler:^{if(source.view.window)[w showCameraIn:source];else[w finish:@{@"cancelled":@YES} error:nil];}];
+    [NMActionSheet presentFrom:presenter title:self.isEventPhoto?NML(@"Event photo"):self.isCover?NML(@"Cover photo"):NML(@"Profile photo") subtitle:NML(@"Choose how you’d like to add your photo.") actions:@[library,camera] identifier:@"numie.media.sourceSheet" cancelled:^{[w finish:@{@"cancelled":@YES} error:nil];}];
 }
 - (void)showPhotosIn:(UIViewController *)presenter {
     // All upload entry points explicitly request permission after Choose Photo.
@@ -32,7 +33,7 @@
     [NMMediaPermissions request:@"photos" presenter:presenter completion:^(NSDictionary *result){
         if(!self.completion)return;
         if(![result[@"granted"] boolValue]){
-            if([result[@"status"] isEqual:@"restricted"])[self finish:nil error:@"Photo library access is restricted on this device."];
+            if([result[@"status"] isEqual:@"restricted"])[self finish:nil error:NML(@"Photo library access is restricted on this device.")];
             else [self finish:@{@"cancelled":@YES,@"permissionStatus":result[@"status"]?:@"denied"} error:nil];
             return;
         }
@@ -50,12 +51,12 @@
     if(!results.count){[picker dismissViewControllerAnimated:YES completion:^{[self finish:@{@"cancelled":@YES} error:nil];}];return;}
     [picker dismissViewControllerAnimated:YES completion:^{
     NSItemProvider *provider=results.firstObject.itemProvider;
-    if(![provider hasItemConformingToTypeIdentifier:UTTypeImage.identifier]){[self finish:nil error:@"Please choose a photo."];return;}
+    if(![provider hasItemConformingToTypeIdentifier:UTTypeImage.identifier]){[self finish:nil error:NML(@"Please choose a photo.")];return;}
     [provider loadFileRepresentationForTypeIdentifier:UTTypeImage.identifier completionHandler:^(NSURL *url,NSError *error){
         CGImageSourceRef source=url?CGImageSourceCreateWithURL((__bridge CFURLRef)url,NULL):NULL;
         CGImageRef thumbnail=source?CGImageSourceCreateThumbnailAtIndex(source,0,(__bridge CFDictionaryRef)@{(__bridge NSString *)kCGImageSourceCreateThumbnailFromImageAlways:@YES,(__bridge NSString *)kCGImageSourceCreateThumbnailWithTransform:@YES,(__bridge NSString *)kCGImageSourceThumbnailMaxPixelSize:@1024}):NULL;
         if(source)CFRelease(source);
-        if(!thumbnail){dispatch_async(dispatch_get_main_queue(),^{[self finish:nil error:@"Unable to open this photo. Please choose another."];});return;}
+        if(!thumbnail){dispatch_async(dispatch_get_main_queue(),^{[self finish:nil error:NML(@"Unable to open this photo. Please choose another.")];});return;}
         UIImage *image=[UIImage imageWithCGImage:thumbnail];CGImageRelease(thumbnail);
         [self prepareAndUpload:image];
     }];
@@ -66,10 +67,10 @@
  if([presentationController.presentedViewController isKindOfClass:PHPickerViewController.class])[self finish:@{@"cancelled":@YES} error:nil];
 }
 - (void)showCameraIn:(UIViewController *)presenter {
-    if(![UIImagePickerController isSourceTypeAvailable:UIImagePickerControllerSourceTypeCamera]){[self finish:nil error:@"The camera is not available on this device."];return;}
+    if(![UIImagePickerController isSourceTypeAvailable:UIImagePickerControllerSourceTypeCamera]){[self finish:nil error:NML(@"The camera is not available on this device.")];return;}
     [NMMediaPermissions request:@"camera" presenter:presenter completion:^(NSDictionary *result){
         if(![result[@"granted"] boolValue]){
-            if([result[@"status"] isEqual:@"restricted"])[self finish:nil error:@"Camera access is restricted on this device."];
+            if([result[@"status"] isEqual:@"restricted"])[self finish:nil error:NML(@"Camera access is restricted on this device.")];
             else [self finish:@{@"cancelled":@YES,@"permissionStatus":result[@"status"]} error:nil];
             return;
         }
@@ -86,7 +87,7 @@
 - (void)imagePickerController:(UIImagePickerController *)picker didFinishPickingMediaWithInfo:(NSDictionary<UIImagePickerControllerInfoKey,id> *)info {
     UIImage *image=info[UIImagePickerControllerOriginalImage];
     [picker dismissViewControllerAnimated:YES completion:^{
-        if(!image){[self finish:nil error:@"Unable to open this photo."];return;}
+        if(!image){[self finish:nil error:NML(@"Unable to open this photo.")];return;}
         dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0),^{[self prepareAndUpload:image];});
     }];
 }
@@ -103,9 +104,9 @@
     }];
     NSData *jpeg=UIImageJPEGRepresentation(square,0.88);
     dispatch_async(dispatch_get_main_queue(),^{
-        if(!jpeg){[self finish:nil error:@"Unable to prepare this photo."];return;}
+        if(!jpeg){[self finish:nil error:NML(@"Unable to prepare this photo.")];return;}
         [NMAPIClient requestPath:self.isEventPhoto?@"/api/v1/media/photos":self.isCover?@"/api/v1/media/covers":@"/api/v1/me/avatar" method:@"POST" body:@{@"image":[jpeg base64EncodedStringWithOptions:0]} completion:^(NSDictionary *result,NSInteger status,NSString *failure){
-            [self finish:result error:failure?:((status>=200&&status<300)?nil:result[@"error"]?:@"Unable to upload your photo.")];
+            [self finish:result error:failure?:((status>=200&&status<300)?nil:result[@"error"]?:NML(@"Unable to upload your photo."))];
         }];
     });
 }

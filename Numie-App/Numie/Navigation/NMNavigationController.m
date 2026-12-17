@@ -16,6 +16,7 @@
 - (BOOL)gestureRecognizerShouldBegin:(UIGestureRecognizer *)gestureRecognizer {
     if (self.viewControllers.count < 2 || self.transitioning || self.presentedViewController) return NO;
     UIViewController *page = self.topViewController;
+    [page.viewIfLoaded endEditing:YES];
     if ([page conformsToProtocol:@protocol(NMNavigationGuard)] && [(id<NMNavigationGuard>)page hasUnsavedChanges]) {
         [(id<NMNavigationGuard>)page requestBack];
         return NO;
@@ -24,6 +25,8 @@
 }
 - (void)navigationController:(UINavigationController *)navigationController willShowViewController:(UIViewController *)viewController animated:(BOOL)animated {
     self.transitioning = YES;
+    UIViewController *leaving=[self.transitionCoordinator viewControllerForKey:UITransitionContextFromViewControllerKey];
+    [leaving.viewIfLoaded endEditing:YES];
     NMTabBarController *tabs = (NMTabBarController *)self.parentViewController;
     if ([tabs isKindOfClass:NMTabBarController.class]) [tabs navigationController:self willShowPage:viewController animated:animated];
 }

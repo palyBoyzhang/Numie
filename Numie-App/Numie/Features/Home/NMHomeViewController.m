@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMSharePresenter.h"
 #import "NMActionSheet.h"
 #import "NMEventActionsRepository.h"
@@ -32,6 +33,7 @@
 @property(nonatomic, strong) NSDate *refreshedAt;
 @property(nonatomic, strong) NMButton *bellButton;
 @property(nonatomic, strong) UILabel *unreadBadge;
+@property(nonatomic, strong) NSLayoutConstraint *unreadBadgeWidth;
 @property(nonatomic, strong) NMImageView *avatarView;
 @property(nonatomic, strong) UILabel *initialLabel;
 @property(nonatomic, copy) NSArray<NMEvent *> *renderedEvents;
@@ -44,20 +46,20 @@
 }
 - (void)showEventOptions:(NMEvent *)event {
     __weak typeof(self) weakSelf = self;
-    NMActionSheetAction *report = [NMActionSheetAction action:@"Report event" detail:@"Tell us about a problem with this event." symbol:@"flag" handler:^{
+    NMActionSheetAction *report = [NMActionSheetAction action:NML(@"Report event") detail:NML(@"Tell us about a problem with this event.") symbol:@"flag" handler:^{
         [weakSelf open:@"composeContent" parameters:@{@"mode":@"report", @"target":@"event", @"id":@(event.identifier)}];
     }];
     report.enabled = !event.hosted && !self.blockingEvent;
-    NMActionSheetAction *block = [NMActionSheetAction action:@"Block event" detail:event.hosted ? @"Events you organize can’t be blocked." : @"Hide this event. Your registration and ticket stay valid." symbol:@"hand.raised" handler:^{
+    NMActionSheetAction *block = [NMActionSheetAction action:NML(@"Block event") detail:event.hosted ? NML(@"Events you organize can’t be blocked.") : NML(@"Hide this event. Your registration and ticket stay valid.") symbol:@"hand.raised" handler:^{
         if (weakSelf.blockingEvent) return;
         weakSelf.blockingEvent = YES;
         [weakSelf.eventActions setBlocked:YES event:event.identifier completion:^(NSDictionary *result, NSError *error) {
             weakSelf.blockingEvent = NO;
-            [NMToast show:error ? error.localizedDescription : @"Event blocked. Your registration is preserved." inViewController:weakSelf];
+            [NMToast show:error ? error.localizedDescription : NML(@"Event blocked. Your registration is preserved.") inViewController:weakSelf];
         }];
     }];
     block.enabled = !event.hosted && !self.blockingEvent;
-    [NMActionSheet presentFrom:self title:@"Event options" subtitle:event.title actions:@[report,block] identifier:@"numie.home.eventOptions"];
+    [NMActionSheet presentFrom:self title:NML(@"Event options") subtitle:event.title actions:@[report,block] identifier:@"numie.home.eventOptions"];
 }
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -136,24 +138,27 @@
                                        parameters:@{}];
                                }];
     bell.backgroundColor = [UIColor.whiteColor colorWithAlphaComponent:.7];
-    bell.accessibilityLabel = @"Notifications";
+    bell.clipsToBounds = NO;
+    bell.accessibilityLabel = NML(@"Notifications");
     [bell.widthAnchor constraintEqualToConstant:46].active = YES;
     [bell.heightAnchor constraintEqualToConstant:46].active = YES;
-    [identity addArrangedSubview:bell];
     {
         UILabel *badge = NMLabel(@"0", 9, UIFontWeightBold);
         badge.textColor = UIColor.whiteColor;
         badge.backgroundColor = NMAccent();
         badge.layer.cornerRadius = 7;
         badge.clipsToBounds = YES;
+        badge.numberOfLines = 1;
+        badge.userInteractionEnabled = NO;
         badge.textAlignment = NSTextAlignmentCenter;
         self.unreadBadge = badge;
         [bell addSubview:badge];
         badge.translatesAutoresizingMaskIntoConstraints = NO;
+        self.unreadBadgeWidth = [badge.widthAnchor constraintEqualToConstant:16];
         [NSLayoutConstraint activateConstraints:@[
             [badge.trailingAnchor constraintEqualToAnchor:bell.trailingAnchor],
             [badge.topAnchor constraintEqualToAnchor:bell.topAnchor],
-            [badge.widthAnchor constraintGreaterThanOrEqualToConstant:16],
+            self.unreadBadgeWidth,
             [badge.heightAnchor constraintEqualToConstant:15]
         ]];
     }
@@ -162,7 +167,7 @@
                                   action:^{
                                       [weakSelf open:@"profile" parameters:@{}];
                                   }];
-    profile.accessibilityLabel = @"My profile";
+    profile.accessibilityLabel = NML(@"My profile");
     profile.backgroundColor = UIColor.clearColor;
     [profile.widthAnchor constraintEqualToConstant:46].active = YES;
     [profile.heightAnchor constraintEqualToConstant:46].active = YES;
@@ -180,6 +185,7 @@
     self.initialLabel = initial;
     self.bellButton = bell;
     [identity addArrangedSubview:profile];
+    [identity addArrangedSubview:bell];
     [self.navigationHeader addSubview:identity];
     NMPin(identity, self.navigationHeader, UIEdgeInsetsMake(8, 20, 8, 20));
 }
@@ -321,7 +327,7 @@
         for (NSString *kind in @[ @"event", @"group" ]) {
             BOOL event = [kind isEqual:@"event"];
             NMButton *button =
-                [NMButton button:event ? @"New event" : @"New group"
+                [NMButton button:event ? NML(@"New event") : NML(@"New group")
                           symbol:nil
                           action:^{
                               [weakSelf open:event ? @"create" : @"createGroup"
@@ -349,9 +355,10 @@
         }
     }
     self.bellButton.accessibilityLabel =
-        s.unread ? [NSString stringWithFormat:@"Notifications, %ld unread", (long)s.unread] : @"Notifications";
+        s.unread ? [NSString stringWithFormat:NML(@"Notifications, %ld unread"), (long)s.unread] : NML(@"Notifications");
     self.unreadBadge.hidden = s.unread == 0;
     self.unreadBadge.text = s.unread > 99 ? @"99+" : [NSString stringWithFormat:@"%ld", (long)s.unread];
+    self.unreadBadgeWidth.constant = MAX(16, ceil([self.unreadBadge.text sizeWithAttributes:@{NSFontAttributeName:self.unreadBadge.font}].width) + 8);
     NSString *avatarPath = NMProfilePath(s.profile.avatar, s.profile.avatarPreset);
     [self.avatarView loadPath:avatarPath];
     self.initialLabel.hidden = avatarPath.length > 0;
@@ -359,7 +366,18 @@
     self.renderedEvents = self.model.shownEvents.copy;
     self.renderedUpcoming = self.model.upcoming.copy;
     self.renderedGroups = self.model.joinedGroups.copy;
-    [self.headerStack addArrangedSubview:[self heading:@"Coming up" count:self.renderedUpcoming.count]];
+    UIStackView *upcomingHeading = (UIStackView *)[self heading:NML(@"Coming up") count:self.renderedUpcoming.count];
+    if (self.renderedUpcoming.count) {
+        NMButton *seeAll = [NMButton button:NML(@"See all") symbol:nil action:^{
+            [weakSelf open:@"profileRSVPs" parameters:@{@"upcoming":@YES}];
+        }];
+        seeAll.backgroundColor = UIColor.clearColor;
+        seeAll.accessibilityLabel = NML(@"See all upcoming events");
+        seeAll.accessibilityIdentifier = @"numie.home.seeUpcoming";
+        seeAll.titleLabel.font = [UIFont systemFontOfSize:12 weight:UIFontWeightMedium];
+        [upcomingHeading addArrangedSubview:seeAll];
+    }
+    [self.headerStack addArrangedSubview:upcomingHeading];
     if (self.renderedUpcoming.count) {
         if (!self.upcomingCollection)
             self.upcomingCollection = [self collectionWithSize:CGSizeMake(268, 246)
@@ -368,7 +386,7 @@
         [self.headerStack addArrangedSubview:self.upcomingCollection];
         [self.upcomingCollection reloadData];
     }
-    UIView *groupsHeading=[self heading:@"Your groups" count:self.renderedGroups.count];[self.headerStack addArrangedSubview:groupsHeading];[self.headerStack setCustomSpacing:10 afterView:groupsHeading];
+    UIView *groupsHeading=[self heading:NML(@"Your groups") count:self.renderedGroups.count];[self.headerStack addArrangedSubview:groupsHeading];[self.headerStack setCustomSpacing:10 afterView:groupsHeading];
     if (self.renderedGroups.count) {
         if (!self.groupsCollection)
             self.groupsCollection = [self collectionWithSize:CGSizeMake(76, 78)
@@ -379,15 +397,15 @@
     }
     UIStackView *eventsTitle = NMStack(UILayoutConstraintAxisHorizontal, 0);
     eventsTitle.alignment = UIStackViewAlignmentCenter;
-    [eventsTitle addArrangedSubview:NMLabel(@"Your events", 18, UIFontWeightBold)];
+    [eventsTitle addArrangedSubview:NMLabel(NML(@"Your events"), 18, UIFontWeightBold)];
     [eventsTitle addArrangedSubview:UIView.new];
-    UIButton *explore=[UIButton buttonWithType:UIButtonTypeSystem];[explore setTitle:@"Explore ›" forState:UIControlStateNormal];explore.titleLabel.font=[UIFont systemFontOfSize:11];explore.tintColor=NMAccent();[explore.heightAnchor constraintGreaterThanOrEqualToConstant:28].active=YES;[explore addAction:[UIAction actionWithHandler:^(UIAction *action){[NMRouter selectTab:3 from:weakSelf];}] forControlEvents:UIControlEventTouchUpInside];
+    UIButton *explore=[UIButton buttonWithType:UIButtonTypeSystem];[explore setTitle:NML(@"Explore ›") forState:UIControlStateNormal];explore.titleLabel.font=[UIFont systemFontOfSize:11];explore.tintColor=NMAccent();[explore.heightAnchor constraintGreaterThanOrEqualToConstant:28].active=YES;[explore addAction:[UIAction actionWithHandler:^(UIAction *action){[NMRouter selectTab:3 from:weakSelf];}] forControlEvents:UIControlEventTouchUpInside];
     [eventsTitle addArrangedSubview:explore];
     [self.headerStack addArrangedSubview:eventsTitle];
     [self.headerStack setCustomSpacing:4 afterView:eventsTitle];
     UIStackView *filters = NMStack(UILayoutConstraintAxisHorizontal, 8);
     for (NSString *filter in @[ @"Your groups", @"Hosting", @"Going", @"Saved", @"Past", @"Drafts" ]) {
-        NMButton *chip = [NMHomeFilterButton button:filter
+        NMButton *chip = [NMHomeFilterButton button:NML(filter)
                                    symbol:nil
                                    action:^{
                                        weakSelf.model.filter = filter;
@@ -413,9 +431,9 @@
     BOOL draft = [self.model.filter isEqual:@"Drafts"] && s.draft.count;
     if (draft) {
         NMButton *resume =
-            [NMButton button:[NSString stringWithFormat:@"%@ · Continue editing", NMString(s.draft[@"title"]).length
+            [NMButton button:[NSString stringWithFormat:NML(@"%@ · Continue editing"), NMString(s.draft[@"title"]).length
                                                                                       ? s.draft[@"title"]
-                                                                                      : @"Untitled event"]
+                                                                                      : NML(@"Untitled event")]
                       symbol:@"calendar"
                       action:^{
                           [weakSelf open:@"create" parameters:@{}];
@@ -445,13 +463,13 @@
             [art.heightAnchor constraintEqualToConstant:110].active = YES;
             [art loadPath:@"meetup/empty-events.webp"];
             [empty addArrangedSubview:art];
-            [empty addArrangedSubview:NMLabel([NSString stringWithFormat:@"No %@ events yet",
-                                                                         self.model.filter.lowercaseString],
+            [empty addArrangedSubview:NMLabel([NSString stringWithFormat:NML(@"No %@ events yet"),
+                                                                         NML(self.model.filter)],
                                               15, UIFontWeightSemibold)];
-            UILabel *hint = NMLabel(@"Find your next good plan in Explore.", 13, UIFontWeightRegular);
+            UILabel *hint = NMLabel(NML(@"Find your next good plan in Explore."), 13, UIFontWeightRegular);
             hint.textColor = NMColor(0x96857e);
             [empty addArrangedSubview:hint];
-            [empty addArrangedSubview:[NMButton button:@"Explore events"
+            [empty addArrangedSubview:[NMButton button:NML(@"Explore events")
                                                 symbol:nil
                                                 action:^{
                                                     [NMRouter selectTab:3 from:weakSelf];

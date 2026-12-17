@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMKeyboardAccessory.h"
 #import "NMDateSheet.h"
 #import "NMFormField.h"
@@ -28,15 +29,15 @@
     [super viewDidLoad];
     BOOL account = [self.model.field isEqual:@"account"];
     NSString *title = @{
-        @"account" : @"Account info",
+        @"account" : NML(@"Account info"),
         @"interests" : @"Interests",
-        @"looking" : @"Looking to",
-        @"lifeStages" : @"Life stages",
-        @"bio" : @"Bio",
+        @"looking" : NML(@"Looking to"),
+        @"lifeStages" : NML(@"Life stages"),
+        @"bio" : NML(@"Bio"),
         @"city" : @"Location"
     }[self.model.field]
-                          ?: @"Edit profile";
-    [self buildFormWithTitle:title close:account];
+                          ?: NML(@"Edit profile");
+    [self buildFormWithTitle:NML(title) close:account];
     self.view.accessibilityIdentifier = [@"numie.native.profileEditor." stringByAppendingString:self.model.field];
     __weak typeof(self) weakSelf = self;
     self.dirtyCheck = ^BOOL {
@@ -48,20 +49,20 @@
                                     [weakSelf save];
                                 }];
     self.saveButton.gradient = YES;
-    self.saveButton.accessibilityLabel = account ? @"Save account info" : @"Save changes";
+    self.saveButton.accessibilityLabel = account ? NML(@"Save account info") : NML(@"Save changes");
     [self.toolbarActions addArrangedSubview:self.saveButton];
     if (account)
         [self buildAccount];
     else if ([self.model.value isKindOfClass:NSArray.class]) {
         UILabel *hint = NMLabel([self.model.field isEqual:@"interests"]
-                                    ? @"Introduce yourself to others on Numie. This can be short and simple."
-                                    : @"Help people get to know you and find things you have in common.",
+                                    ? NML(@"Introduce yourself to others on Numie. This can be short and simple.")
+                                    : NML(@"Help people get to know you and find things you have in common."),
                                 14, UIFontWeightRegular);
         hint.textColor = NMColor(0x999999);
         [self.form addArrangedSubview:hint];
         if ([self.model.field isEqual:@"interests"]) {
-            NMFormField *search = [[NMFormField alloc] initWithLabel:@"Search interests"
-                                                         placeholder:@"Search interests"
+            NMFormField *search = [[NMFormField alloc] initWithLabel:NML(@"Search interests")
+                                                         placeholder:NML(@"Search interests")
                                                             password:NO];
             search.onChange = ^(NSString *text) {
                 weakSelf.query = text;
@@ -77,13 +78,13 @@
         NMInstallKeyboardAccessory(self.bio);
         self.bio.font = [UIFont systemFontOfSize:16];
         self.bio.text = NMString(self.model.value);
-        self.bio.accessibilityLabel = @"Bio";
+        self.bio.accessibilityLabel = NML(@"Bio");
         self.bio.delegate = self;
         self.bio.textContainerInset = UIEdgeInsetsZero;
         self.bio.textContainer.lineFragmentPadding = 0;
         [self.bio.heightAnchor constraintEqualToConstant:240].active = YES;
         [self.form addArrangedSubview:self.bio];
-        self.bioPlaceholder = NMLabel(@"Introduce yourself to others on Numie.", 16, UIFontWeightRegular);
+        self.bioPlaceholder = NMLabel(NML(@"Introduce yourself to others on Numie."), 16, UIFontWeightRegular);
         self.bioPlaceholder.textColor = NMColor(0x999999);
         self.bioPlaceholder.userInteractionEnabled = NO;
         self.bioPlaceholder.isAccessibilityElement = NO;
@@ -95,8 +96,8 @@
             [self.bioPlaceholder.widthAnchor constraintEqualToAnchor:self.bio.widthAnchor]
         ]];
     } else {
-        [self.form addArrangedSubview:NMLabel(@"Location", 27, UIFontWeightBold)];
-        NMFormField *city = [[NMFormField alloc] initWithLabel:@"Location" placeholder:@"Your city" password:NO];
+        [self.form addArrangedSubview:NMLabel(NML(@"Location"), 27, UIFontWeightBold)];
+        NMFormField *city = [[NMFormField alloc] initWithLabel:NML(@"Location") placeholder:NML(@"Your city") password:NO];
         city.input.text = NMString(self.model.value);
         city.input.textContentType = UITextContentTypeAddressCity;
         city.maximumLength = 120;
@@ -110,7 +111,7 @@
     self.failure.textColor = NMAccent();
     [self.form addArrangedSubview:self.failure];
     if ([self.model.field isEqual:@"interests"] || [self.model.field isEqual:@"city"]) {
-        NMButton *save = [NMButton button:[self.model.field isEqual:@"interests"] ? @"Save interests" : @"Save"
+        NMButton *save = [NMButton button:[self.model.field isEqual:@"interests"] ? NML(@"Save interests") : NML(@"Save")
                                    symbol:nil
                                    action:^{
                                        [weakSelf save];
@@ -128,7 +129,7 @@
     self.view.backgroundColor = NMColor(0xf2f4f1);
     self.toolbar.backgroundColor = self.view.backgroundColor;
     __weak typeof(self) weakSelf = self;
-    NMFormField *name = [[NMFormField alloc] initWithLabel:@"Name" placeholder:@"Your name" password:NO];
+    NMFormField *name = [[NMFormField alloc] initWithLabel:NML(@"Name") placeholder:NML(@"Your name") password:NO];
     name.input.text = self.model.account[@"name"];
     name.input.textContentType = UITextContentTypeName;
     name.maximumLength = 80;
@@ -136,7 +137,7 @@
         weakSelf.model.account[@"name"] = value;
         [weakSelf.model inputDidChange];
     };
-    NMFormField *email = [[NMFormField alloc] initWithLabel:@"Email address"
+    NMFormField *email = [[NMFormField alloc] initWithLabel:NML(@"Email address")
                                                 placeholder:@"you@example.com"
                                                    password:NO];
     email.input.text = self.model.account[@"email"];
@@ -154,11 +155,11 @@
     [self.form addArrangedSubview:name];
     [self.form addArrangedSubview:email];
     if (!self.model.hasPassword) {
-        UILabel *help = NMLabel(@"Contact support to update the email address for this account.", 12, UIFontWeightRegular);
+        UILabel *help = NMLabel(NML(@"Contact support to update the email address for this account."), 12, UIFontWeightRegular);
         help.textColor = NMColor(0x999999);
         [self.form addArrangedSubview:help];
     }
-    [self.form addArrangedSubview:NMLabel(@"Birthdate", 13, UIFontWeightSemibold)];
+    [self.form addArrangedSubview:NMLabel(NML(@"Birthdate"), 13, UIFontWeightSemibold)];
     self.birthdate = [NMButton button:@""
                                symbol:@"calendar"
                                action:^{
@@ -169,18 +170,18 @@
                                                      [weakSelf.model inputDidChange];
                                                  }];
                                }];
-    self.birthdate.accessibilityLabel = @"Birthdate";
+    self.birthdate.accessibilityLabel = NML(@"Birthdate");
     [self.form addArrangedSubview:self.birthdate];
-    [self.form addArrangedSubview:NMLabel(@"Gender", 13, UIFontWeightSemibold)];
+    [self.form addArrangedSubview:NMLabel(NML(@"Gender"), 13, UIFontWeightSemibold)];
     self.gender = [NMButton button:@""
                             symbol:@"chevron.up.chevron.down"
                             action:^{
                                 [weakSelf chooseGender];
                             }];
-    self.gender.accessibilityLabel = @"Gender";
+    self.gender.accessibilityLabel = NML(@"Gender");
     [self.form addArrangedSubview:self.gender];
-    self.currentPassword = [[NMFormField alloc] initWithLabel:@"Current password"
-                                                  placeholder:@"Verify your current password"
+    self.currentPassword = [[NMFormField alloc] initWithLabel:NML(@"Current password")
+                                                  placeholder:NML(@"Verify your current password")
                                                      password:YES];
     self.currentPassword.onChange = ^(NSString *value) {
         weakSelf.model.account[@"currentPassword"] = value;
@@ -191,19 +192,19 @@
 }
 - (void)chooseGender {
     [self.view endEditing:YES];
-    UIAlertController *sheet = [UIAlertController alertControllerWithTitle:@"Gender"
+    UIAlertController *sheet = [UIAlertController alertControllerWithTitle:NML(@"Gender")
                                                                    message:nil
                                                             preferredStyle:UIAlertControllerStyleActionSheet];
     __weak typeof(self) weakSelf = self;
     for (NSString *gender in @[ @"Female", @"Male", @"Non-binary", @"Prefer not to say", @"Not specified" ])
-        [sheet addAction:[UIAlertAction actionWithTitle:gender
+        [sheet addAction:[UIAlertAction actionWithTitle:NML(gender)
                                                   style:UIAlertActionStyleDefault
                                                 handler:^(UIAlertAction *a) {
                                                     weakSelf.model.account[@"gender"] =
                                                         [gender isEqual:@"Not specified"] ? @"" : gender;
                                                     [weakSelf.model inputDidChange];
                                                 }]];
-    [sheet addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [sheet addAction:[UIAlertAction actionWithTitle:NML(@"Cancel") style:UIAlertActionStyleCancel handler:nil]];
     sheet.popoverPresentationController.sourceView = self.gender;
     [self presentViewController:sheet animated:YES completion:nil];
 }
@@ -251,10 +252,10 @@
         [self.birthdate setTitle:NMDisplayBirthdate(self.model.account[@"birthdate"]) forState:UIControlStateNormal];
         self.birthdate.accessibilityValue = NMDisplayBirthdate(self.model.account[@"birthdate"]);
         NSString *gender = self.model.account[@"gender"];
-        [self.gender setTitle:[gender isEqual:@"Woman"] ? @"Female"
-                              : [gender isEqual:@"Man"] ? @"Male"
-                              : gender.length           ? gender
-                                                        : @"Not specified"
+        [self.gender setTitle:[gender isEqual:@"Woman"] ? NML(@"Female")
+                              : [gender isEqual:@"Man"] ? NML(@"Male")
+                              : gender.length           ? NML(gender)
+                                                        : NML(@"Not specified")
                      forState:UIControlStateNormal];
         self.currentPassword.hidden = !self.model.emailChanged;
     }

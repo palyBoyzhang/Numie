@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMContentScrollView.h"
 #import "NMAppStore.h"
 #import "NMFriendsViewControllers.h"
@@ -9,7 +10,6 @@
 @property(nonatomic, copy) NSArray<NMPerson *> *shownAccepted, *shownReceived, *shownSent;
 @property(nonatomic, strong) UITableView *table;
 @property(nonatomic, copy) NSString *tab;
-@property(nonatomic, strong) NMButton *friendsButton, *requestsButton;
 @end
 @implementation NMConnectionsViewController
 - (instancetype)initWithTab:(NSString *)tab {
@@ -26,7 +26,7 @@
                                                name:NMAppStateDidChange
                                              object:nil];
     self.view.accessibilityIdentifier = @"numie.native.myFriends";
-    [self configureTitle:@"My friends" close:NO];
+    [self configureTitle:NML(@"My friends") close:NO];
     self.table = [[NMContentTableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
     self.table.separatorStyle = UITableViewCellSeparatorStyleNone;
     self.table.delaysContentTouches = NO;
@@ -85,14 +85,14 @@
     for (NSString *tab in @[ @"Friends", @"Requests" ]) {
         NMButton *button = [NMButton
             button:[tab isEqual:@"Requests"] && self.model.received.count
-                       ? [NSString stringWithFormat:@"Requests  %lu", (unsigned long)self.model.received.count]
-                       : tab
+                       ? [NSString stringWithFormat:NML(@"Requests  %lu"), (unsigned long)self.model.received.count]
+                       : NML(tab)
             symbol:nil
             action:^{
                 weakSelf.tab = tab;
                 [weakSelf render];
             }];
-        button.accessibilityLabel = tab;
+        button.accessibilityLabel = NML(tab);
         button.accessibilityTraits |= [self.tab isEqual:tab] ? UIAccessibilityTraitSelected : 0;
         button.gradient = [self.tab isEqual:tab];
         button.backgroundColor = NMColor(0xf3f2f2);
@@ -127,8 +127,8 @@
     [view addSubview:stack];
     NMPin(stack, view, UIEdgeInsetsMake(12, 0, 12, 0));
     UIStackView *row = NMStack(UILayoutConstraintAxisHorizontal, 6);
-    [row addArrangedSubview:NMLabel(section ? @"Sent" : @"Received", 17, UIFontWeightSemibold)];
-    UILabel *count = NMLabel([NSString stringWithFormat:@"%lu pending", (unsigned long)[self items:section].count], 11,
+    [row addArrangedSubview:NMLabel(section ? NML(@"Sent") : NML(@"Received"), 17, UIFontWeightSemibold)];
+    UILabel *count = NMLabel([NSString stringWithFormat:NML(@"%lu pending"), (unsigned long)[self items:section].count], 11,
                              UIFontWeightRegular);
     count.textColor = NMColor(0x95817b);
     count.textAlignment = NSTextAlignmentRight;
@@ -136,7 +136,7 @@
     [stack addArrangedSubview:row];
     if (!section) {
         UILabel *hint =
-            NMLabel(@"Accept to become friends and unlock messages and video calls.", 12, UIFontWeightRegular);
+            NMLabel(NML(@"Accept to become friends and unlock messages and video calls."), 12, UIFontWeightRegular);
         hint.textColor = NMColor(0x95817b);
         [stack addArrangedSubview:hint];
     }
@@ -154,11 +154,11 @@
     if (!items.count) {
         NMPageStateView *state = NMPageStateView.new;
         NSString *text = self.model.error     ? self.model.error.localizedDescription
-                         : self.model.loading ? @"Loading…"
+                         : self.model.loading ? NML(@"Loading…")
                          : [self.tab isEqual:@"Friends"]
-                             ? @"See where your friends are going.\nFind people and add them as friends."
-                         : path.section ? @"You haven't sent any friend requests."
-                                        : @"You're all caught up.\nNew friend requests will appear here.";
+                             ? NML(@"See where your friends are going.\nFind people and add them as friends.")
+                         : path.section ? NML(@"You haven't sent any friend requests.")
+                                        : NML(@"You're all caught up.\nNew friend requests will appear here.");
         if (self.model.loading && !self.model.error)
             [state showLoading];
         else
@@ -187,7 +187,7 @@
                       [NMRouter openRoute:@"person" parameters:@{@"id" : @(person.identifier)} from:weakSelf modal:NO];
                   }];
     open.backgroundColor = UIColor.clearColor;
-    open.accessibilityLabel = [@"View " stringByAppendingString:person.name];
+    open.accessibilityLabel = [NML(@"View ") stringByAppendingString:person.name];
     [row addArrangedSubview:open];
     UIStackView *identity = NMStack(UILayoutConstraintAxisHorizontal, 10);
     identity.userInteractionEnabled = NO;
@@ -200,7 +200,7 @@
     UIStackView *text = NMStack(UILayoutConstraintAxisVertical, 4);
     [text addArrangedSubview:NMLabel(person.name, 14, UIFontWeightSemibold)];
     if (incoming) {
-        UILabel *hint = NMLabel(@"Wants to be your friend", 11, UIFontWeightRegular);
+        UILabel *hint = NMLabel(NML(@"Wants to be your friend"), 11, UIFontWeightRegular);
         hint.textColor = NMColor(0x95817b);
         [text addArrangedSubview:hint];
     }
@@ -211,7 +211,7 @@
     if (!incoming) {
         BOOL accepted = [self.tab isEqual:@"Friends"];
         NMButton *action = [NMButton
-            button:accepted ? @"" : @"Cancel"
+            button:accepted ? @"" : NML(@"Cancel")
             symbol:accepted ? @"bubble.left" : nil
             action:^{
                 if (accepted)
@@ -220,27 +220,29 @@
                     [weakSelf act:person method:@"DELETE"];
             }];
         action.accessibilityLabel =
-            [NSString stringWithFormat:accepted ? @"Message %@" : @"Cancel request to %@", person.name];
-        action.enabled = !self.model.working && !self.model.loading;
+            [NSString stringWithFormat:accepted ? NML(@"Message %@") : NML(@"Cancel request to %@"), person.name];
+        action.enabled = ![self.model isWorkingForPerson:person.identifier] && !self.model.loading;
+        action.loading=[[self.model operationForPerson:person.identifier]isEqual:@"DELETE"];
         [action.widthAnchor constraintEqualToConstant:accepted ? 44 : 76].active = YES;
         [row addArrangedSubview:action];
     } else {
         UIStackView *decisions = NMStack(UILayoutConstraintAxisHorizontal, 9);
         decisions.distribution = UIStackViewDistributionFillEqually;
         for (NSNumber *accept in @[ @NO, @YES ]) {
-            NMButton *button = [NMButton button:accept.boolValue ? @"Accept" : @"Decline"
+            NMButton *button = [NMButton button:accept.boolValue ? NML(@"Accept") : NML(@"Decline")
                                          symbol:accept.boolValue ? @"checkmark" : @"xmark"
                                          action:^{
                                              [weakSelf act:person method:accept.boolValue ? @"PUT" : @"DELETE"];
                                          }];
             button.accessibilityLabel =
-                [NSString stringWithFormat:accept.boolValue ? @"Accept request from %@" : @"Decline request from %@",
+                [NSString stringWithFormat:accept.boolValue ? NML(@"Accept request from %@") : NML(@"Decline request from %@"),
                                            person.name];
             button.backgroundColor = accept.boolValue ? NMColor(0xe63179) : NMColor(0xf3f1ef);
             [button setTitleColor:accept.boolValue ? UIColor.whiteColor : NMColor(0x6e625d)
                          forState:UIControlStateNormal];
             button.tintColor = accept.boolValue ? UIColor.whiteColor : NMColor(0x6e625d);
-            button.enabled = !self.model.working && !self.model.loading;
+            button.enabled = ![self.model isWorkingForPerson:person.identifier] && !self.model.loading;
+            button.loading=[[self.model operationForPerson:person.identifier]isEqual:accept.boolValue?@"PUT":@"DELETE"];
             [decisions addArrangedSubview:button];
         }
         [stack addArrangedSubview:decisions];

@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMContentScrollView.h"
 #import "NMAdmissionViewControllers.h"
 #import "NMAdmissionViewModel.h"
@@ -6,6 +7,10 @@
 #import "NMImageView.h"
 #import "NMQRCodeScannerViewController.h"
 #import "NMRouter.h"
+static BOOL NMValidManualTicket(NSString *code) {
+ NSString *value=[code stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+ return value.length==36&&[[NSUUID alloc]initWithUUIDString:value]!=nil;
+}
 @interface NMAdmissionViewController () <UITableViewDataSource, UITableViewDelegate, UITextFieldDelegate>
 @property(nonatomic, strong) NMAdmissionViewModel *model;
 @property(nonatomic, strong) UITableView *table;
@@ -24,7 +29,7 @@
 }
 - (void)viewDidLoad {
     [super viewDidLoad];
-    [self buildFormWithTitle:@"Manage attendees" close:NO];
+    [self buildFormWithTitle:NML(@"Manage attendees") close:NO];
     self.view.accessibilityIdentifier = @"numie.native.admissions";
     self.scroll.hidden = YES;
     __weak typeof(self) w = self;
@@ -33,7 +38,7 @@
                                action:^{
                                    [w scan];
                                }];
-    scan.accessibilityLabel = @"Scan ticket";
+    scan.accessibilityLabel = NML(@"Scan ticket");
     [scan.widthAnchor constraintEqualToConstant:44].active = YES;
     [self.toolbarActions addArrangedSubview:scan];
     NMButton *manual = [NMButton button:@""
@@ -41,20 +46,20 @@
                                  action:^{
                                      [w manual];
                                  }];
-    manual.accessibilityLabel = @"Enter ticket code";
+    manual.accessibilityLabel = NML(@"Enter ticket code");
     [manual.widthAnchor constraintEqualToConstant:44].active = YES;
     [self.toolbarActions addArrangedSubview:manual];
     UIStackView *head = NMStack(UILayoutConstraintAxisVertical, 12);
-    self.summaryLabel = NMLabel(@"Loading guest list…", 13, UIFontWeightRegular);
+    self.summaryLabel = NMLabel(NML(@"Loading guest list…"), 13, UIFontWeightRegular);
     self.summaryLabel.accessibilityIdentifier = @"numie.admissions.summary";
     [head addArrangedSubview:self.summaryLabel];
-    self.tabs = [[UISegmentedControl alloc] initWithItems:@[ @"Attendees", @"Checked in", @"Waitlist" ]];
+    self.tabs = [[UISegmentedControl alloc] initWithItems:@[ NML(@"Attendees"), NML(@"Checked in"), NML(@"Waitlist") ]];
     self.tabs.selectedSegmentIndex = 0;
     [self.tabs addTarget:self action:@selector(changeTab) forControlEvents:UIControlEventValueChanged];
     [head addArrangedSubview:self.tabs];
     self.search = UITextField.new;
-    self.search.placeholder = @"Search guests";
-    self.search.accessibilityLabel = @"Search guests";
+    self.search.placeholder = NML(@"Search guests");
+    self.search.accessibilityLabel = NML(@"Search guests");
     self.search.borderStyle = UITextBorderStyleRoundedRect;
     self.search.returnKeyType = UIReturnKeySearch;
     self.search.delegate = self;
@@ -86,7 +91,7 @@
     [self.footer addArrangedSubview:self.errorLabel];
     UIStackView *pages = NMStack(UILayoutConstraintAxisHorizontal, 10);
     pages.distribution = UIStackViewDistributionFillEqually;
-    self.previous = [NMButton button:@"Previous"
+    self.previous = [NMButton button:NML(@"Previous")
                               symbol:@"chevron.left"
                               action:^{
                                   [w.model loadPage:w.model.page - 1];
@@ -117,7 +122,7 @@
 }
 - (void)requestBack {
     if (self.model.working) {
-        [NMToast show:@"Please wait for the current request to finish." inViewController:self];
+        [NMToast show:NML(@"Please wait for the current request to finish.") inViewController:self];
         return;
     }
     [super requestBack];
@@ -145,11 +150,10 @@
     self.shown = self.model.people.copy;
     NSDictionary *s = self.model.summary;
     self.summaryLabel.text =
-        s.count ? [NSString stringWithFormat:@"%@\n%@ checked in · %@ registered · %@ seats · %@ waiting\n%@ places "
-                                             @"available. Check-in includes the ticket’s guests.",
+        s.count ? [NSString stringWithFormat:NML(@"%@\n%@ checked in · %@ registered · %@ seats · %@ waiting\n%@ places available. Check-in includes the ticket’s guests."),
                                              NMString(self.model.event[@"title"]), s[@"checkedIn"], s[@"registered"],
                                              s[@"seats"], s[@"waiting"], s[@"available"]]
-                : @"Loading guest list…";
+                : NML(@"Loading guest list…");
     self.tabs.enabled = !self.model.working;
     self.search.enabled = !self.model.working;
     self.previous.enabled = self.model.page > 1 && !self.model.loading && !self.model.working;
@@ -168,7 +172,7 @@
         if (self.model.loading)
             [state showLoading];
         else
-            [state showMessage:self.model.loading?@"Loading…":self.model.error?self.model.error.localizedDescription:@"No guests match this list." retry:self.model.error?^{[w refresh];}:nil];
+            [state showMessage:self.model.loading?NML(@"Loading…"):self.model.error?self.model.error.localizedDescription:NML(@"No guests match this list.") retry:self.model.error?^{[w refresh];}:nil];
         self.table.backgroundView = state;
     } else
         self.table.backgroundView = nil;
@@ -199,16 +203,16 @@
                                                               waiting ? [NSString stringWithFormat:@"#%@ · ",
                                                                                                    person[@"position"]]
                                                                       : @"",
-                                                              waiting   ? @"Waiting"
-                                                              : checked ? @"Checked in"
-                                                                        : @"Not checked in",
-                                                              (long)NMInteger(person[@"guests"]) + 1, @"seats"],
+                                                              waiting   ? NML(@"Waiting")
+                                                              : checked ? NML(@"Checked in")
+                                                                        : NML(@"Not checked in"),
+                                                              (long)NMInteger(person[@"guests"]) + 1, NMInteger(person[@"guests"])==0?@"seat":@"seats"],
                                    11, UIFontWeightRegular)];
     [row addArrangedSubview:copy];
     __weak typeof(self) w = self;
-    NMButton *action = [NMButton button:waiting   ? @"Confirm"
-                                        : checked ? @"Undo"
-                                                  : @"Check in"
+    NMButton *action = [NMButton button:waiting   ? NML(@"Confirm")
+                                        : checked ? NML(@"Undo")
+                                                  : NML(@"Check in")
                                  symbol:nil
                                  action:^{
                                      if (waiting)
@@ -218,14 +222,14 @@
                                                    undo:checked
                                              completion:^(BOOL ok, NSDictionary *result) {
                                                  if (ok)
-                                                     [NMToast show:checked ? @"Check-in removed" : @"User checked in"
+                                                     [NMToast show:checked ? NML(@"Check-in removed") : NML(@"User checked in")
                                                          inViewController:w];
                                              }];
                                  }];
     action.accessibilityLabel = [NSString stringWithFormat:@"%@ %@",
-                                                           waiting   ? @"Confirm waitlist for"
-                                                           : checked ? @"Undo check-in for"
-                                                                     : @"Check in",
+                                                           waiting   ? NML(@"Confirm waitlist for")
+                                                           : checked ? NML(@"Undo check-in for")
+                                                                     : NML(@"Check in"),
                                                            NMString(person[@"name"])];
     action.enabled = !self.model.working && !self.model.loading && (!waiting || [person[@"canPromote"] boolValue]);
     [action.widthAnchor constraintEqualToConstant:100].active = YES;
@@ -237,18 +241,18 @@
 - (void)confirmPromotion:(NSDictionary *)person {
     __weak typeof(self) w = self;
     UIAlertController *a = [UIAlertController
-        alertControllerWithTitle:@"Confirm this place?"
-                         message:@"This creates a ticket for this person and their guests. No coins are charged."
+        alertControllerWithTitle:NML(@"Confirm this place?")
+                         message:NML(@"This creates a ticket for this person and their guests. No coins are charged.")
                   preferredStyle:UIAlertControllerStyleAlert];
-    [a addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:NML(@"Cancel") style:UIAlertActionStyleCancel handler:nil]];
     [a addAction:[UIAlertAction
-                     actionWithTitle:@"Confirm"
+                     actionWithTitle:NML(@"Confirm")
                                style:UIAlertActionStyleDefault
                              handler:^(UIAlertAction *x) {
                                  [w.model promote:NMInteger(person[@"id"])
                                        completion:^(BOOL ok) {
                                            if (ok)
-                                               [NMToast show:@"Place confirmed. The attendee has been notified."
+                                               [NMToast show:NML(@"Place confirmed. The attendee has been notified.")
                                                    inViewController:w];
                                        }];
                              }]];
@@ -259,11 +263,11 @@
         return;
     __weak typeof(self) w = self;
     NMContentSheet *sheet = [[NMContentSheet alloc]
-        initWithTitle:@"Enter ticket code"
+        initWithTitle:NML(@"Enter ticket code")
                 build:^(NMContentSheet *s) {
                     __weak NMContentSheet *weakSheet = s;
-                    NMFormField *field = [[NMFormField alloc] initWithLabel:@"Ticket code"
-                                                                placeholder:@"Full ticket code"
+                    NMFormField *field = [[NMFormField alloc] initWithLabel:NML(@"Ticket code")
+                                                                placeholder:NML(@"Full ticket code")
                                                                    password:NO];
                     field.input.clearButtonMode = UITextFieldViewModeWhileEditing;
                     field.input.autocorrectionType = UITextAutocorrectionTypeNo;
@@ -272,23 +276,29 @@
                     UILabel *error = NMLabel(@"", 13, UIFontWeightRegular);
                     error.textColor = NMAccent();
                     [s.form addArrangedSubview:error];
-                    NMButton *check = [NMButton button:@"Check in ticket"
+                    NMButton *check = [NMButton button:NML(@"Check in ticket")
                                                 symbol:@"checkmark"
                                                 action:^{
                                                 }];
                     __weak NMButton *weakButton = check;
+                    __weak NMFormField *weakField = field;
+                    check.enabled=NO;
+                    field.onChange=^(NSString *value){weakButton.enabled=!w.model.working&&NMValidManualTicket(value);error.text=@"";};
                     [check addAction:[UIAction actionWithHandler:^(UIAction *action) {
+                               if(w.model.working||!NMValidManualTicket(weakField.input.text))return;
                                [weakSheet.view endEditing:YES];
+                               weakField.input.enabled=NO;
                                weakButton.enabled = NO;
                                [w.model check:field.input.text ?: @""
                                          undo:NO
                                    completion:^(BOOL ok, NSDictionary *result) {
-                                       weakButton.enabled = YES;
+                                       weakField.input.enabled=YES;
+                                       weakButton.enabled = NMValidManualTicket(weakField.input.text);
                                        if (ok)
                                            [weakSheet closeThen:^{
                                                [NMToast show:[result[@"alreadyCheckedIn"] boolValue]
-                                                                 ? @"This ticket is already checked in."
-                                                                 : @"Ticket checked in"
+                                                                 ? NML(@"This ticket is already checked in.")
+                                                                 : NML(@"Ticket checked in")
                                                    inViewController:w];
                                            }];
                                        else
@@ -313,8 +323,8 @@
         [w.model check:code
                   undo:NO
             completion:^(BOOL ok, NSDictionary *result) {
-                [NMToast show:ok ? ([result[@"alreadyCheckedIn"] boolValue] ? @"This ticket is already checked in."
-                                                                            : @"Ticket checked in")
+                [NMToast show:ok ? ([result[@"alreadyCheckedIn"] boolValue] ? NML(@"This ticket is already checked in.")
+                                                                            : NML(@"Ticket checked in"))
                                  : w.model.error.localizedDescription
                     inViewController:w];
             }];

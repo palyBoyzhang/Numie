@@ -31,6 +31,20 @@ async function flow(mysql=false){
  for(let i=0;i<2;i++){const liked=await api(likePath,'PUT',{},other);assert.equal(liked.status,200);assert.equal(liked.data.comments.find(c=>c.id===cid).likeCount,1);assert.equal(liked.data.comments.find(c=>c.id===cid).liked,true);}
  assert.equal((await api(likePath,'PUT',{},member)).data.comments.find(c=>c.id===cid).likeCount,2);
  assert.equal((await api(likePath,'DELETE',{},other)).data.comments.find(c=>c.id===cid).likeCount,1);
+ // Likes are scoped to one comment and one viewer, including after reload/unlike.
+ const second=await api(`/events/${id}/comments`,'POST',{text:'Bringing another book.',clientId:randomUUID()},member);const secondID=second.data.id;
+ let independent=await api(`/comments/${secondID}/like`,'PUT',{},other);
+ assert.equal(independent.data.comments.find(c=>c.id===secondID).liked,true);
+ assert.equal(independent.data.comments.find(c=>c.id===cid).liked,false);
+ assert.equal(independent.data.comments.find(c=>c.id===cid).likeCount,1);
+ independent=await api(`/events/${id}/content`,'GET',undefined,member);
+ assert.equal(independent.data.comments.find(c=>c.id===cid).liked,true);
+ assert.equal(independent.data.comments.find(c=>c.id===secondID).liked,false);
+ await api(`/comments/${secondID}/like`,'DELETE',{},other);
+ independent=await api(`/events/${id}/content`,'GET',undefined,other);
+ assert.equal(independent.data.comments.find(c=>c.id===secondID).liked,false);
+ assert.equal(independent.data.comments.find(c=>c.id===secondID).likeCount,0);
+ await api(`/comments/${secondID}`,'DELETE',undefined,member);
  const author=comment.data.comments.find(c=>c.id===cid).userId;await api(`/people/${author}/block`,'PUT',{},other);assert.equal((await api(likePath,'PUT',{},other)).status,404);await api(`/people/${author}/block`,'DELETE',{},other);
 
  assert.equal((await api(`/events/${id}/comments`,'POST',post,member)).data.id,cid);

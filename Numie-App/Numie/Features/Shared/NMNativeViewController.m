@@ -1,11 +1,29 @@
+#import "NMLocalization.h"
 #import "NMNativeViewController.h"
 #import "NMImageView.h"
 #import "NMModels.h"
+// A separate delegate keeps subclasses' own gesture policies independent.
+@interface NMBackgroundKeyboardDismissal : NSObject <UIGestureRecognizerDelegate>
+@property(nonatomic,weak) UIView *root;
+@end
+@implementation NMBackgroundKeyboardDismissal
+- (void)dismissKeyboard { [self.root endEditing:YES]; }
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gesture shouldReceiveTouch:(UITouch *)touch {
+    // Leave caret movement, selection, clear/eye buttons and controls untouched.
+    for(UIView *view=touch.view;view;view=view.superview){
+        if([view isKindOfClass:UITextField.class]||[view isKindOfClass:UITextView.class]||[view isKindOfClass:UIControl.class])return NO;
+        if(view==self.root)break;
+    }
+    return YES;
+}
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gesture shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)other {return YES;}
+@end
 @interface NMNativeViewController ()
 @property(nonatomic, strong, readwrite) UIView *toolbar;
 @property(nonatomic, strong, readwrite) UIStackView *toolbarActions;
 @property(nonatomic, copy) void (^pendingContentUpdate)(void);
 @property(nonatomic) BOOL contentUpdateScheduled;
+@property(nonatomic,strong) NMBackgroundKeyboardDismissal *keyboardDismissal;
 @end
 @implementation NMNativeViewController
 - (BOOL)hasTrackingControl:(UIView *)view {
@@ -44,6 +62,16 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.view.backgroundColor = UIColor.whiteColor;
+    self.keyboardDismissal=NMBackgroundKeyboardDismissal.new;
+    self.keyboardDismissal.root=self.view;
+    UITapGestureRecognizer *tap=[[UITapGestureRecognizer alloc]initWithTarget:self.keyboardDismissal action:@selector(dismissKeyboard)];
+    tap.delegate=self.keyboardDismissal;tap.cancelsTouchesInView=NO;
+    tap.delaysTouchesBegan=NO;tap.delaysTouchesEnded=NO;
+    [self.view addGestureRecognizer:tap];
+}
+- (void)viewWillDisappear:(BOOL)animated {
+    [self.view endEditing:YES];
+    [super viewWillDisappear:animated];
 }
 - (void)configureTitle:(NSString *)title close:(BOOL)close {
     self.toolbar = UIView.new;
@@ -62,11 +90,12 @@
                                action:^{
                                    [weakSelf goBack];
                                }];
-    back.accessibilityLabel = close ? @"Close" : @"Back";
+    back.accessibilityLabel = close ? NML(@"Close") : NML(@"Back");
     UILabel *label = NMLabel(title, 15, UIFontWeightSemibold);
     label.textAlignment = NSTextAlignmentCenter;
     label.isAccessibilityElement = YES;
     self.toolbarActions = NMStack(UILayoutConstraintAxisHorizontal, 6);
+    self.toolbarActions.alignment=UIStackViewAlignmentCenter;
     for (UIView *v in @[ back, label, self.toolbarActions ]) {
         [self.toolbar addSubview:v];
         v.translatesAutoresizingMaskIntoConstraints = NO;
@@ -75,12 +104,15 @@
     [NSLayoutConstraint activateConstraints:@[
         [back.leadingAnchor constraintEqualToAnchor:self.toolbar.leadingAnchor constant:14],
         [back.widthAnchor constraintEqualToConstant:44],
+        [back.heightAnchor constraintEqualToConstant:44],
+        [self.toolbarActions.heightAnchor constraintEqualToConstant:44],
         [label.centerXAnchor constraintEqualToAnchor:self.toolbar.centerXAnchor],
         [label.widthAnchor constraintLessThanOrEqualToAnchor:self.toolbar.widthAnchor multiplier:.6],
         [self.toolbarActions.trailingAnchor constraintEqualToAnchor:self.toolbar.trailingAnchor constant:-14]
     ]];
 }
 - (void)goBack {
+    [self.view endEditing:YES];
     if (self.navigationController.transitionCoordinator)
         return;
     if (self.presentingViewController)
@@ -100,9 +132,9 @@ static NSAttributedString *NMCardDate(NMEvent *event) {
     NSString *value=event.dateText;
     NSDateFormatter *parser=NSDateFormatter.new;
     parser.locale=[NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];
-    parser.dateFormat=@"EEEE, MMMM d, yyyy";
+    parser.locale=NMAppLocale();parser.dateFormat=[NSDateFormatter dateFormatFromTemplate:@"yyyyMMMMEEEEd" options:0 locale:NMAppLocale()];
     NSDate *date=[parser dateFromString:value];
-    if (date) { parser.dateFormat=@"EEE, MMM d"; value=[parser stringFromDate:date]; }
+    if (date) { parser.locale=NMAppLocale();parser.dateFormat=[NSDateFormatter dateFormatFromTemplate:@"MMMEEEd" options:0 locale:NMAppLocale()]; value=[parser stringFromDate:date]; }
     return NMSymbolText(@"calendar",value,11,NMAccent());
 }
 @interface NMEventCardView ()
@@ -119,7 +151,7 @@ static NSAttributedString *NMCardDate(NMEvent *event) {
         self.moreButton = [NMButton button:@"" symbol:@"ellipsis" action:^{
             if (weakSelf.moreAction) weakSelf.moreAction();
         }];
-        self.moreButton.accessibilityLabel = @"Event options";
+        self.moreButton.accessibilityLabel = NML(@"Event options");
         self.moreButton.accessibilityIdentifier = @"numie.event.more";
         self.moreButton.backgroundColor = NMColor(0xfff0ea);
         [self addSubview:self.moreButton];
@@ -140,7 +172,7 @@ static NSAttributedString *NMCardDate(NMEvent *event) {
         self.clipsToBounds = YES;
         self.layer.borderColor = NMColor(0xf0e5df).CGColor;
         self.layer.borderWidth = 1;
-        self.accessibilityLabel = [@"Open " stringByAppendingString:event.title];
+        self.accessibilityLabel = [NML(@"Open ") stringByAppendingString:event.title];
         self.accessibilityTraits = UIAccessibilityTraitButton;
         self.isAccessibilityElement = NO;
         self.shareAction = share;
@@ -217,7 +249,7 @@ static NSAttributedString *NMCardDate(NMEvent *event) {
                                               if (weakSelf.shareAction)
                                                   weakSelf.shareAction();
                                           }];
-        shareButton.accessibilityLabel = @"Share event";
+        shareButton.accessibilityLabel = NML(@"Share event");
         [self addSubview:shareButton];
         shareButton.translatesAutoresizingMaskIntoConstraints = NO;
         [NSLayoutConstraint activateConstraints:@[
@@ -236,6 +268,6 @@ static NSAttributedString *NMCardDate(NMEvent *event) {
     self.timeLabel.text = [event.timeText componentsSeparatedByString:@" – "].firstObject ?: @"";
     self.eventTitleLabel.text = event.title;
     self.groupLabel.text = event.groupName;
-    self.accessibilityLabel = [@"Open " stringByAppendingString:event.title];
+    self.accessibilityLabel = [NML(@"Open ") stringByAppendingString:event.title];
 }
 @end

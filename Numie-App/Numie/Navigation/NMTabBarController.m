@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMTabBarController.h"
 #import "NMNavigationController.h"
 #import "NMRouter.h"
@@ -42,13 +43,13 @@
     self.material.layer.borderColor = [UIColor colorWithWhite:1 alpha:0.85].CGColor;
     self.material.layer.borderWidth = 1;
     [self.pill addSubview:self.material];
-    NSArray *titles = @[@"Home", @"Live", @"Friends", @"Explore", @"Messages"];
+    NSArray *titles = @[NML(@"Home"), NML(@"Live"), NML(@"Friends"), NML(@"Explore"), NML(@"Messages")];
     NSMutableArray *buttons = NSMutableArray.array;
     for (NSUInteger index = 0; index < titles.count; index++) {
         UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
         button.tag = index;
         button.accessibilityLabel = titles[index];
-        button.accessibilityIdentifier = [@"numie.tab." stringByAppendingString:[titles[index] lowercaseString]];
+        button.accessibilityIdentifier = [@"numie.tab." stringByAppendingString:@[@"home", @"live", @"friends", @"explore", @"messages"][index]];
         [button addTarget:self action:@selector(selectTab:) forControlEvents:UIControlEventTouchUpInside];
         [button addTarget:self action:@selector(pressTab:) forControlEvents:UIControlEventTouchDown];
         [button addTarget:self action:@selector(releaseTab:) forControlEvents:UIControlEventTouchCancel | UIControlEventTouchUpOutside];
@@ -108,12 +109,18 @@
     next.view.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
     [self.view insertSubview:next.view belowSubview:self.pill];
     [next didMoveToParentViewController:self];
-    NSArray *titles = @[@"Home", @"Live", @"Friends", @"Explore", @"Messages"];
+    NSArray *iconNames = @[
+        @[@"TabHome", @"TabHomeSelected"],
+        @[@"TabLive", @"TabLiveSelected"],
+        @[@"TabFriends", @"TabFriendsSelected"],
+        @[@"TabExplore", @"TabExploreSelected"],
+        @[@"TabMessages", @"TabMessagesSelected"]
+    ];
     for (NSUInteger index = 0; index < self.buttons.count; index++) {
         BOOL selected = index == selectedIndex;
         self.buttons[index].accessibilityTraits = UIAccessibilityTraitButton | (selected ? UIAccessibilityTraitSelected : 0);
         UIImageView *icon = (UIImageView *)[self.buttons[index] viewWithTag:101];
-        icon.image = [UIImage imageNamed:[NSString stringWithFormat:@"Tab%@%@", titles[index], selected ? @"Selected" : @""]];
+        icon.image = [UIImage imageNamed:iconNames[index][selected ? 1 : 0]];
     }
     self.messageDot.hidden = !self.hasUnread || selectedIndex == 4;
     [self navigationControllerDidFinish:next];

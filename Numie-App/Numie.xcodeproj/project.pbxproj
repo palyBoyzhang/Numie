@@ -8,6 +8,7 @@
 
 /* Begin PBXFileReference section */
 		19CF773830A31C5B00D0D0FC /* Numie.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Numie.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DDF2D5AB2026121500000001 /* ../Numie-Develop/StoreKit/numieStore.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = "../Numie-Develop/StoreKit/numieStore.storekit"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -49,6 +50,7 @@
 			isa = PBXGroup;
 			children = (
 				19CF773A30A31C5B00D0D0FC /* Numie */,
+				DDF2D5AB2026121500000001 /* ../Numie-Develop/StoreKit/numieStore.storekit */,
 				19CF773930A31C5B00D0D0FC /* Products */,
 			);
 			sourceTree = "<group>";
@@ -105,6 +107,8 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				es,
+				"zh-Hans",
 				Base,
 			);
 			mainGroup = 19CF772F30A31C5B00D0D0FC;
@@ -147,14 +151,18 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Numie/Numie.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = Numie/Simulator.entitlements;
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 989CM2LH2W;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Numie/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Numie;
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "On iOS 16, Numie requests calendar access only when you choose to add an event to your calendar.";
+				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Numie adds the events you choose to your calendar. It does not read your existing calendar events.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Numie uses the camera for your video call, taking profile or event photos, and scanning event tickets as their organizer.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Numie requests microphone access when you open a video call or choose an audio feature. ";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Numie requests photo library access when you choose a profile photo, a group or event cover, or photos to share with an event.";
 				INFOPLIST_KEY_NumieAPIBaseURL = "$(NUMIE_API_BASE_URL)";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -168,10 +176,9 @@
 				MARKETING_VERSION = 1.0;
 				NUMIE_API_BASE_URL = "https://numieapi.numiesprout.store";
 				"NUMIE_API_BASE_URL[sdk=iphoneos*]" = "https://numieapi.numiesprout.store";
-				PRODUCT_BUNDLE_IDENTIFIER = com.zww.app.cn.com;
+				PRODUCT_BUNDLE_IDENTIFIER = com.numieapps.cn;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = zww_dev;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -188,14 +195,18 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Numie/Numie.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = Numie/Simulator.entitlements;
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 989CM2LH2W;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Numie/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Numie;
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "On iOS 16, Numie requests calendar access only when you choose to add an event to your calendar.";
+				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Numie adds the events you choose to your calendar. It does not read your existing calendar events.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Numie uses the camera for your video call, taking profile or event photos, and scanning event tickets as their organizer.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Numie requests microphone access when you open a video call or choose an audio feature. ";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Numie requests photo library access when you choose a profile photo, a group or event cover, or photos to share with an event.";
 				INFOPLIST_KEY_NumieAPIBaseURL = "$(NUMIE_API_BASE_URL)";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -208,10 +219,9 @@
 				);
 				MARKETING_VERSION = 1.0;
 				NUMIE_API_BASE_URL = "https://numieapi.numiesprout.store";
-				PRODUCT_BUNDLE_IDENTIFIER = com.zww.app.cn.com;
+				PRODUCT_BUNDLE_IDENTIFIER = com.numieapps.cn;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = zww_dev;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;

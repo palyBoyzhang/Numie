@@ -1,3 +1,4 @@
+#import "NMLocalization.h"
 #import "NMContentScrollView.h"
 #import "NMProfileViewController.h"
 #import "NMImageView.h"
@@ -110,19 +111,19 @@
                                 action:^{
                                     [weakSelf goBack];
                                 }];
-    close.accessibilityLabel = @"Close profile";
+    close.accessibilityLabel = NML(@"Close profile");
     NMButton *edit = [NMButton button:@""
                                symbol:@"pencil"
                                action:^{
                                    [weakSelf open:@"profileEdit" parameters:@{}];
                                }];
-    edit.accessibilityLabel = @"Edit profile";
+    edit.accessibilityLabel = NML(@"Edit profile");
     NMButton *settings = [NMButton button:@""
                                    symbol:@"gearshape"
                                    action:^{
                                        [weakSelf open:@"settings" parameters:@{}];
                                    }];
-    settings.accessibilityLabel = @"Settings";
+    settings.accessibilityLabel = NML(@"Settings");
     settings.backgroundColor = NMColor(0x171717);
     settings.tintColor = UIColor.whiteColor;
     [controls addArrangedSubview:close];
@@ -143,10 +144,10 @@
     UILabel *title = NMLabel(p.name, 29, UIFontWeightBold);
     title.textColor = UIColor.whiteColor;
     UILabel *city =
-        NMLabel([@"⌖ " stringByAppendingString:p.city.length ? p.city : @"Location not set"], 15, UIFontWeightRegular);
+        NMLabel([@"⌖ " stringByAppendingString:p.city.length ? p.city : NML(@"Location not set")], 15, UIFontWeightRegular);
     city.textColor = UIColor.whiteColor;
     city.attributedText =
-        NMSymbolText(@"mappin.circle", p.city.length ? p.city : @"Location not set", 15, UIColor.whiteColor);
+        NMSymbolText(@"mappin.circle", p.city.length ? p.city : NML(@"Location not set"), 15, UIColor.whiteColor);
     [name addArrangedSubview:title];
     [name addArrangedSubview:city];
     [self.hero addSubview:name];
@@ -182,14 +183,14 @@
                                        [weakSelf open:route parameters:@{}];
                                    }];
         stat.backgroundColor = UIColor.clearColor;
-        stat.accessibilityLabel = labels[i];
+        stat.accessibilityLabel = NML(labels[i]);
         stat.accessibilityValue = [counts[i] stringValue];
         [stat.heightAnchor constraintEqualToConstant:58].active = YES;
         UIStackView *copy = NMStack(UILayoutConstraintAxisVertical, 4);
         copy.alignment = UIStackViewAlignmentCenter;
         copy.userInteractionEnabled = NO;
         UILabel *count = NMLabel([counts[i] stringValue], 24, UIFontWeightBold);
-        UILabel *label = NMLabel(labels[i], 13, UIFontWeightRegular);
+        UILabel *label = NMLabel(NML(labels[i]), 13, UIFontWeightRegular);
         label.textColor = NMAccent();
         [copy addArrangedSubview:count];
         [copy addArrangedSubview:label];
@@ -202,7 +203,7 @@
     line.backgroundColor = NMColor(0xeeeeee);
     [line.heightAnchor constraintEqualToConstant:1].active = YES;
     [stack addArrangedSubview:line];
-    [stack addArrangedSubview:NMLabel(@"I'm looking to ☆", 17, UIFontWeightSemibold)];
+    [stack addArrangedSubview:NMLabel(NML(@"I'm looking to ☆"), 17, UIFontWeightSemibold)];
     if (p.looking.count) {
         [stack addArrangedSubview:[[NMTagListView alloc] initWithTags:p.looking
                                                                action:^(NSString *tag) {
@@ -210,12 +211,12 @@
                                                                        parameters:@{@"field" : @"looking"}];
                                                                }]];
     } else
-        [stack addArrangedSubview:[NMButton button:@"Add what you're looking for"
+        [stack addArrangedSubview:[NMButton button:NML(@"Add what you're looking for")
                                             symbol:nil
                                             action:^{
                                                 [weakSelf open:@"profileField" parameters:@{@"field" : @"looking"}];
                                             }]];
-    [stack addArrangedSubview:NMLabel([NSString stringWithFormat:@"Interests  %lu", (unsigned long)p.interests.count],
+    [stack addArrangedSubview:NMLabel([NSString stringWithFormat:NML(@"Interests  %lu"), (unsigned long)p.interests.count],
                                       17, UIFontWeightSemibold)];
     if (p.interests.count) {
         [stack addArrangedSubview:[[NMTagListView alloc] initWithTags:p.interests
@@ -224,7 +225,7 @@
                                                                        parameters:@{}];
                                                                }]];
     } else
-        [stack addArrangedSubview:[NMButton button:@"Add your interests"
+        [stack addArrangedSubview:[NMButton button:NML(@"Add your interests")
                                             symbol:nil
                                             action:^{
                                                 [weakSelf open:@"profileInterestsEdit" parameters:@{}];
@@ -235,8 +236,8 @@
     about.layer.borderColor = NMColor(0xf6e7e0).CGColor;
     about.layer.borderWidth = 1;
     UIStackView *aboutCopy = NMStack(UILayoutConstraintAxisVertical, 9);
-    [aboutCopy addArrangedSubview:NMLabel(@"About me", 17, UIFontWeightSemibold)];
-    UILabel *bio = NMLabel(p.bio.length ? p.bio : @"Tell people a little about yourself.", 14, UIFontWeightRegular);
+    [aboutCopy addArrangedSubview:NMLabel(NML(@"About me"), 17, UIFontWeightSemibold)];
+    UILabel *bio = NMLabel(p.bio.length ? p.bio : NML(@"Tell people a little about yourself."), 14, UIFontWeightRegular);
     bio.textColor = NMColor(0x726963);
     NSMutableParagraphStyle *paragraph = NSMutableParagraphStyle.new;
     paragraph.lineSpacing = 4;

@@ -1,0 +1,93 @@
+# Numie – Política de privacidad
+
+**Fecha de entrada en vigor: 7 de diciembre de 2026**
+
+Numie («nosotros») respeta tu privacidad y se compromete a proteger tu información personal. Esta Política explica cómo recopilamos, utilizamos, almacenamos y protegemos tu información al usar la aplicación Numie y los servicios relacionados.
+
+## 1. Información que recopilamos
+
+Según cómo uses Numie, podemos recopilar:
+
+- **Datos de la cuenta:** nombre de usuario, foto de perfil, fecha de nacimiento, género y otra información que decidas proporcionar.
+- **Perfil e intereses:** descripciones personales, aficiones, intereses y preferencias.
+- **Ubicación:** datos de ubicación, si das permiso, para descubrir actividades, eventos y grupos cercanos.
+- **Contenido del usuario:** fotos, vídeos, comentarios, publicaciones, información de eventos y contenido en directo que subas o compartas.
+- **Comunicaciones:** mensajes y otras interacciones al usar funciones sociales y de comunicación.
+- **Dispositivo y uso:** tipo de dispositivo, sistema operativo, dirección IP, versión de la app, registros y actividad de uso.
+- **Eventos:** eventos que crees, a los que te unas, que guardes o a los que asistas.
+
+Puedes decidir no proporcionar cierta información, aunque algunas funciones podrían no estar disponibles.
+
+## 2. Cómo utilizamos tu información
+
+Utilizamos la información para:
+
+- Crear y gestionar tu cuenta.
+- Ofrecer servicios de red social, grupos, eventos y emisiones en directo.
+- Recomendar actividades, intereses y comunidades relevantes.
+- Facilitar mensajes, amistades y videollamadas.
+- Procesar inscripciones y gestionar la asistencia.
+- Mantener la seguridad y prevenir fraudes, abusos y actividades prohibidas.
+- Mejorar nuestros servicios y la experiencia de uso.
+- Responder a solicitudes de ayuda y cumplir obligaciones legales.
+
+## 3. Información compartida
+
+No vendemos tu información personal.
+
+Parte del perfil, las publicaciones, los comentarios, los detalles de eventos y el contenido en directo pueden ser visibles para otros usuarios según tus ajustes y las funciones que utilices.
+
+Podemos compartir la información necesaria con proveedores de confianza que nos ayudan a operar la plataforma, como servicios de alojamiento en la nube, análisis, comunicación y seguridad.
+
+También podemos revelar información cuando la ley lo exija o sea necesario para proteger los derechos y la seguridad de Numie, nuestros usuarios u otras personas.
+
+## 4. Ubicación y permisos
+
+Numie puede solicitar acceso a la ubicación, la cámara, el micrófono y la fototeca del dispositivo.
+
+- Ubicación: para descubrir actividades cercanas y funciones basadas en ubicación.
+- Cámara y fototeca: para subir fotos de perfil, fotos y vídeos.
+- Micrófono: para emisiones en directo, funciones de voz y videollamadas.
+
+Puedes gestionar o revocar estos permisos en los ajustes del dispositivo. Algunas funciones podrían no funcionar correctamente sin los permisos correspondientes.
+
+## 5. Almacenamiento y seguridad
+
+Adoptamos medidas técnicas y organizativas razonables para proteger tu información frente a acceso no autorizado, pérdida, uso indebido o divulgación.
+
+Tu información puede procesarse y almacenarse fuera de tu país o región de residencia, con sujeción a las leyes de protección de datos aplicables.
+
+Solo conservamos los datos personales durante el tiempo necesario para prestar los servicios, cumplir fines empresariales legítimos y atender obligaciones legales.
+
+## 6. Tus derechos y opciones
+
+Según tu ubicación y la legislación aplicable, puedes tener derecho a:
+
+- Acceder a la información personal que conservamos sobre ti.
+- Corregir información inexacta.
+- Solicitar que se elimine tu información personal.
+- Retirar el consentimiento cuando el tratamiento se base en él.
+- Oponerte a determinados tratamientos o limitarlos.
+- Solicitar una copia de tus datos personales.
+
+También puedes solicitar la eliminación de tu cuenta mediante los ajustes disponibles en la app o poniéndote en contacto con nosotros.
+
+## 7. Privacidad de los menores
+
+Numie está dirigido a adultos de 18 años o más. No recopilamos a sabiendas datos personales de menores de 18 años. Si descubrimos que una cuenta pertenece a un menor, podemos eliminarla junto con la información asociada.
+
+## 8. Servicios de terceros
+
+Numie puede utilizar servicios, SDK o integraciones de terceros para funciones de la app, análisis, comunicación y seguridad. Estos terceros pueden tratar cierta información de acuerdo con sus políticas de privacidad y la legislación aplicable.
+
+## 9. Cambios en esta Política
+
+Podemos actualizar esta Política periódicamente. Los cambios se publicarán en la app con la nueva fecha de entrada en vigor. Te recomendamos revisarla de vez en cuando.
+
+## 10. Contacto
+
+Si tienes preguntas, solicitudes o inquietudes sobre esta Política o tus datos personales, contacta con nosotros:
+
+**Correo:** [numieSupport@gmail.com](mailto:numieSupport@gmail.com)
+
+Al usar Numie, confirmas que has leído y comprendido esta Política de privacidad.

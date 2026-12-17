@@ -93,27 +93,21 @@
 @end
 @interface NMProfileSettingsViewModel ()
 @property(nonatomic, strong) id<NMAccountRepositoryProtocol> accountRepository;
-@property(nonatomic, readwrite) BOOL savingPreference;
+@property(nonatomic,strong) NSMutableDictionary *pendingPreferences;
 @end
 @implementation NMProfileSettingsViewModel
 - (instancetype)init {
-    if ((self = [super initWithRepository:NMAppRepository.shared]))
+    if ((self = [super initWithRepository:NMAppRepository.shared])) {
         _accountRepository = NMAccountRepository.new;
+        _pendingPreferences=NSMutableDictionary.new;
+    }
     return self;
 }
+- (BOOL)savingPreference {return self.pendingPreferences.count>0;}
+- (BOOL)isSavingPreference:(NSString *)key {return self.pendingPreferences[key]!=nil;}
+- (NSDictionary *)settings {NSMutableDictionary *settings=[NMDictionary(NMAppStore.shared.snapshot[@"settings"]) mutableCopy];[settings addEntriesFromDictionary:self.pendingPreferences];return settings;}
 - (void)setPreference:(NSString *)key value:(BOOL)value completion:(NMRepositoryCompletion)completion {
-    if (self.savingPreference)
-        return;
-    self.savingPreference = YES;
-    if (self.onChange)
-        self.onChange();
-    __weak typeof(self) weakSelf = self;
-    [self.accountRepository saveSettings:@{key : @(value)}
-                              completion:^(NSError *error) {
-                                  weakSelf.savingPreference = NO;
-                                  if (weakSelf.onChange)
-                                      weakSelf.onChange();
-                                  completion(error);
-                              }];
+ if([self isSavingPreference:key])return;self.pendingPreferences[key]=@(value);if(self.onChange)self.onChange();__weak typeof(self) w=self;
+ [self.accountRepository saveSettings:@{key:@(value)} completion:^(NSError *error){[w.pendingPreferences removeObjectForKey:key];if(w.onChange)w.onChange();completion(error);}];
 }
 @end

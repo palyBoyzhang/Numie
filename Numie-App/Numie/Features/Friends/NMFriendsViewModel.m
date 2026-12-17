@@ -5,7 +5,8 @@
 @property(nonatomic, strong, readwrite) NSError *error;
 @property(nonatomic, readwrite) BOOL loading, working;
 @property(nonatomic) NSUInteger generation;
-@property(nonatomic) BOOL discovering;
+@property(nonatomic) BOOL discovering,pendingRefresh;
+@property(nonatomic,strong) NSMutableDictionary<NSNumber *,NSString *> *operations;
 @property(nonatomic, copy) NSString *lastQuery;
 @property(nonatomic, strong) NSURLSessionDataTask *discoverTask, *connectionsTask;
 @end
@@ -17,6 +18,7 @@
         _age = @"any";
         _groupID = @"";
         _people = @[];
+        _operations=NSMutableDictionary.new;
         _connections = @[];
     }
     return self;
@@ -45,6 +47,8 @@
     return [self relationship:@"sent"];
 }
 - (void)refreshDiscover:(BOOL)discover {
+    if(self.working){self.pendingRefresh=YES;self.discovering=discover;return;}
+    self.pendingRefresh=NO;
     self.discovering = discover;
     NSString *query = [NSString stringWithFormat:@"%@|%@|%@", self.scope, self.age, self.groupID];
     if (discover && ![query isEqual:self.lastQuery])
@@ -94,38 +98,32 @@
         [model changed];
     });
 }
+- (BOOL)isWorkingForPerson:(NSInteger)identifier {return self.operations[@(identifier)]!=nil;}
+- (NSString *)operationForPerson:(NSInteger)identifier {return self.operations[@(identifier)]?:@"";}
 - (void)block:(NMPerson *)person completion:(NMRepositoryCompletion)completion {
- if(self.working)return;
- self.working=YES;++self.generation;[self.discoverTask cancel];[self.connectionsTask cancel];self.loading=NO;[self changed];
+ if([self isWorkingForPerson:person.identifier])return;
+ self.operations[@(person.identifier)]=@"block";self.working=YES;++self.generation;[self.discoverTask cancel];[self.connectionsTask cancel];self.loading=NO;[self changed];
  __weak typeof(self) w=self;
  [self.repository block:person.identifier completion:^(NSError *error){
-  w.working=NO;
+  [w.operations removeObjectForKey:@(person.identifier)];w.working=w.operations.count>0;
   if(!error){NSPredicate *keep=[NSPredicate predicateWithBlock:^BOOL(NMPerson *p,NSDictionary *bindings){return p.identifier!=person.identifier;}];w.people=[w.people filteredArrayUsingPredicate:keep];w.connections=[w.connections filteredArrayUsingPredicate:keep];}
-  [w changed];completion(error);
+  [w changed];completion(error);if(!w.working&&w.pendingRefresh)[w refreshDiscover:w.discovering];
  }];
 }
 - (void)changeFriend:(NMPerson *)person method:(NSString *)method completion:(NMRepositoryCompletion)completion {
-    if (self.working)
-        return;
-    self.working = YES;
-    ++self.generation;
-    [self.discoverTask cancel];
-    [self.connectionsTask cancel];
-    [self changed];
-    __weak typeof(self) weakSelf = self;
-    [self.repository changeFriend:person.identifier
-                           method:method
-                       completion:^(NSError *error) {
-                           NMFriendsViewModel *model = weakSelf;
-                           model.working = NO;
-                           if (!error)
-                               [model refreshDiscover:model.discovering];
-                           else {
-                               model.loading = NO;
-                               [model changed];
-                           }
-                           completion(error);
-                       }];
+ if([self isWorkingForPerson:person.identifier])return;
+ self.operations[@(person.identifier)]=method;self.working=YES;++self.generation;[self.discoverTask cancel];[self.connectionsTask cancel];self.loading=NO;[self changed];__weak typeof(self) w=self;
+ [self.repository changeFriend:person.identifier method:method completion:^(NSError *error){
+  [w.operations removeObjectForKey:@(person.identifier)];w.working=w.operations.count>0;w.error=error;
+  if(!error){NSString *relationship=[method isEqual:@"PUT"]?@"friends":[method isEqual:@"POST"]?@"sent":@"none";
+   for(NMPerson *p in [w.people arrayByAddingObjectsFromArray:w.connections])if(p.identifier==person.identifier)p.relationship=relationship;
+   person.relationship=relationship;
+   NSMutableArray *connections=w.connections.mutableCopy;
+   if([relationship isEqual:@"none"])[connections removeObjectsAtIndexes:[connections indexesOfObjectsPassingTest:^BOOL(NMPerson *p,NSUInteger idx,BOOL *stop){return p.identifier==person.identifier;}]];
+   else if(![connections filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(NMPerson *p,NSDictionary *bindings){return p.identifier==person.identifier;}]].count)[connections addObject:person];
+   w.connections=connections;
+  }[w changed];completion(error);if(!w.working&&w.pendingRefresh)[w refreshDiscover:w.discovering];
+ }];
 }
 @end
 @interface NMPersonViewModel ()

@@ -1,8 +1,10 @@
+#import "NMLocalization.h"
 #import "NMModels.h"
 #import "NMCallPreviewViewController.h"
 #import "NMGroupEventViews.h"
 #import "NMLiveVideoViewController.h"
 #import "NMBlockedEventsViewController.h"
+#import "NMBlockedPeopleViewController.h"
 #import "NMRouter.h"
 #import "NMBlockedGroupsViewController.h"
 #import "NMGroupWelcomeViewController.h"
@@ -18,6 +20,8 @@
 #import "NMExploreViewControllers.h"
 #import "NMFriendsViewControllers.h"
 #import "NMGroupManagementViewController.h"
+#import "NMGroupSettingsViewController.h"
+#import "NMGroupContentViewController.h"
 #import "NMHomeViewController.h"
 #import "NMLegalViewController.h"
 #import "NMLiveViewController.h"
@@ -35,9 +39,9 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.view.accessibilityIdentifier = @"numie.native.unavailable";
-    [self configureTitle:@"Page unavailable" close:NO];
+    [self configureTitle:NML(@"Page unavailable") close:NO];
     NMPageStateView *state = NMPageStateView.new;
-    [state showMessage:@"This page is unavailable. Please go back and try again." retry:nil];
+    [state showMessage:NML(@"This page is unavailable. Please go back and try again.") retry:nil];
     [self.view addSubview:state];
     state.translatesAutoresizingMaskIntoConstraints = NO;
     [NSLayoutConstraint activateConstraints:@[
@@ -57,6 +61,8 @@
     if ([route isEqual:@"groupEvents"]) return [[NMGroupEventsViewController alloc]initWithGroup:[parameters[@"id"]integerValue]];
     if ([route isEqual:@"callPreview"]) return [[NMCallPreviewViewController alloc]initWithPerson:[parameters[@"id"]integerValue]];
     if ([route isEqual:@"liveRoom"]) return [[NMLiveVideoViewController alloc]initWithRoom:[parameters[@"id"] integerValue]];
+    if ([route isEqual:@"blockedUsers"]) return [[NMBlockedPeopleViewController alloc]initWithLiveHosts:NO];
+    if ([route isEqual:@"blockedLive"]) return [[NMBlockedPeopleViewController alloc]initWithLiveHosts:YES];
     if ([route isEqual:@"blockedEvents"]) return NMBlockedEventsViewController.new;
     if ([route isEqual:@"blockedGroups"]) return NMBlockedGroupsViewController.new;
     if ([route isEqual:@"groupWelcome"])
@@ -67,6 +73,10 @@
         return NMDataExportViewController.new;
     if ([route isEqual:@"groupManagement"])
         return [[NMGroupManagementViewController alloc] initWithGroup:[parameters[@"id"] integerValue]];
+    if ([route isEqual:@"groupSettings"])
+        return [[NMGroupSettingsViewController alloc] initWithGroup:[parameters[@"id"] integerValue] mode:parameters[@"mode"]?:@"overview"];
+    if ([route isEqual:@"groupFeatures"])
+        return [[NMGroupContentViewController alloc] initWithGroup:[parameters[@"id"] integerValue] kind:parameters[@"kind"]?:@"board"];
     if ([route isEqual:@"waitlist"])
         return [[NMWaitlistViewController alloc] initWithEvent:[parameters[@"id"] integerValue]];
     if ([route isEqual:@"admissions"])
@@ -82,7 +92,7 @@
                                                             photos:[parameters[@"kind"] isEqual:@"photos"]];
     if ([route isEqual:@"composeContent"]) {
         NMContentComposerViewController *composer=[[NMContentComposerViewController alloc] initWithMode:parameters[@"mode"] ?: @"feedback" target:parameters[@"target"] ?: @"event" identifier:[parameters[@"id"] integerValue]];
-        composer.initialText=NMString(parameters[@"initialText"]);return composer;
+        composer.initialText=NMString(parameters[@"initialText"]);composer.replyName=NMString(parameters[@"replyName"]);return composer;
     }
     if ([route isEqual:@"archive"])
         return [[NMInboxViewController alloc] initWithArchived:YES];
@@ -152,7 +162,7 @@
     if ([route isEqual:@"profileInterests"])
         return [[NMProfileCollectionViewController alloc] initWithKind:@"Interests"];
     if ([route isEqual:@"profileRSVPs"])
-        return [[NMProfileCollectionViewController alloc] initWithKind:@"RSVPs"];
+        return [[NMProfileCollectionViewController alloc] initWithKind:[parameters[@"upcoming"] boolValue] ? @"Coming up" : @"RSVPs"];
     if ([route isEqual:@"home"])
         return NMHomeViewController.new;
     if ([route isEqual:@"profile"])

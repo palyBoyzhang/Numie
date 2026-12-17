@@ -21,7 +21,21 @@ await req(`/people/${a.userId}/messages`,'POST',{text:'A second greeting',client
 for(let i=0;i<2;i++)assert.equal((await req(`/conversations/${b.userId}/archive`,'DELETE',{},ta)).data.conversations.find(v=>v.id===b.userId).archived,false);
 assert.equal((await req(`/people/${b.userId}/messages`,'GET',undefined,ta)).data.messages.at(-1).text,'A second greeting');
 await db.prepare('INSERT INTO live_rooms(host_id,title,category,cover,status) VALUES(?,?,?,?,?)').run(b.userId,'Reading together','Books',4,'live');await db.prepare('INSERT INTO live_rooms(host_id,title,category,cover,status) VALUES(?,?,?,?,?)').run(c.userId,'Outdoor plans','Outdoors',2,'live');const nearby=(await req('/live-rooms?scope=Nearby','GET',undefined,ta)).data.rooms;assert.ok(nearby.some(r=>r.hostId===b.userId));assert.ok(!nearby.some(r=>r.hostId===c.userId));assert.ok(nearby.every(r=>r.playbackAvailable===false));assert.ok((await req('/live-rooms?scope=Following','GET',undefined,ta)).data.rooms.some(r=>r.hostId===b.userId));assert.equal((await req('/live-rooms?scope=Following')).status,401);assert.equal((await req('/live-rooms?category=Invalid','GET',undefined,ta)).status,422);assert.ok((await req('/live-rooms?category=Books','GET',undefined,ta)).data.rooms.every(r=>r.category==='Books'));
-await req(`/people/${b.userId}/block`,'PUT',{},ta);assert.equal((await req(`/conversations/${b.userId}/archive`,'PUT',{},ta)).status,403);assert.equal((await req(`/people/${b.userId}/messages`,'GET',undefined,ta)).status,403);assert.ok(!(await req('/conversations','GET',undefined,ta)).data.conversations.some(i=>i.id===b.userId));assert.ok(!(await req('/live-rooms','GET',undefined,ta)).data.rooms.some(r=>r.hostId===b.userId));
+await req(`/people/${b.userId}/block`,'PUT',{},ta);
+assert.equal((await req('/me/blocked-users')).status,401);
+assert.equal((await req('/me/blocked-users?before=bad','GET',undefined,ta)).status,422);
+assert.equal((await req('/me/blocked-live?before=9999999999999999','GET',undefined,ta)).status,422);
+for(const path of ['/me/blocked-users','/me/blocked-live']){
+ const own=await req(path,'GET',undefined,ta);assert.equal(own.status,200,JSON.stringify(own.data));assert.ok(own.data.people.some(p=>p.id===b.userId));assert.equal(own.data.hasMore,false);assert.equal(own.data.nextCursor,null);assert.ok(!own.data.people.some(p=>'email' in p||'password' in p));
+ assert.ok(!(await req(path,'GET',undefined,tb)).data.people.some(p=>p.id===a.userId));
+ assert.ok(!(await req(path+'?before='+b.userId,'GET',undefined,ta)).data.people.some(p=>p.id===b.userId));
+}
+await req(`/people/${b.userId}/block`,'DELETE',{},ta);
+assert.ok(!(await req('/me/blocked-users','GET',undefined,ta)).data.people.some(p=>p.id===b.userId));
+assert.ok(!(await req('/me/blocked-live','GET',undefined,ta)).data.people.some(p=>p.id===b.userId));
+assert.ok((await req('/live-rooms','GET',undefined,ta)).data.rooms.some(r=>r.hostId===b.userId));
+await req(`/people/${b.userId}/block`,'PUT',{},ta);
+assert.equal((await req(`/conversations/${b.userId}/archive`,'PUT',{},ta)).status,403);assert.equal((await req(`/people/${b.userId}/messages`,'GET',undefined,ta)).status,403);assert.ok(!(await req('/conversations','GET',undefined,ta)).data.conversations.some(i=>i.id===b.userId));assert.ok(!(await req('/live-rooms','GET',undefined,ta)).data.rooms.some(r=>r.hostId===b.userId));
 assert.equal((await req('/me/settings','PATCH',{emailUpdates:false,privateProfile:true},ta)).status,200);const state=(await req('/bootstrap','GET',undefined,ta)).data;assert.equal(state.settings.emailUpdates,false);assert.equal(state.settings.privateProfile,true);assert.equal((await req('/auth/logout','POST',{},ta)).status,200);assert.equal((await req('/conversations','GET',undefined,ta)).status,401);
 }finally{if(app)await new Promise(r=>app.close(r));tunnel?.close();}}
 test('communication history pagination, unread state, live filters and settings',()=>flow());test('real MySQL communication flow',{skip:process.env.NUMIE_MYSQL_TEST!=='1'},()=>flow(true));

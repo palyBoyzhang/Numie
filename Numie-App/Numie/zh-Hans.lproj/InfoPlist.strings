@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Numie 使用相机进行本机视频通话预览、拍摄头像或活动照片，以及供组织者扫描活动票券。";
+"NSPhotoLibraryUsageDescription" = "选择头像、群组或活动封面，或分享活动照片时，Numie 需要访问相册。";
+"NSCalendarsUsageDescription" = "在 iOS 16 上，仅当你选择将活动添加到日历时，Numie 才会请求日历权限。";
+"NSCalendarsWriteOnlyAccessUsageDescription" = "Numie 只会将你选择的活动添加到日历，不会读取已有日历活动。";
+"NSMicrophoneUsageDescription" = "打开视频通话预览或选择音频功能时，Numie 会请求麦克风权限；通话预览不会录制或发送音频。";
